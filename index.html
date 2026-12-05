@@ -154,7 +154,6 @@
       }
       p,
       .help,
-      .prompt-summary,
       .detail-section p,
       .ref-card p {
         word-break: normal;
@@ -256,6 +255,7 @@
         color: var(--muted);
       }
       .map-viewport {
+        container-type: inline-size;
         min-height: 0;
         flex: 1;
         position: relative;
@@ -324,8 +324,13 @@
         pointer-events: none;
       }
       .empty-content {
-        max-width: 460px;
+        width: max-content;
+        max-width: 100%;
         pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
       .empty-mark {
         height: 100px;
@@ -344,20 +349,22 @@
         border-radius: 50%;
       }
       .empty-content h1 {
-        font-size: 26px;
-        line-height: 1.5;
-        font-weight: 500;
-        margin: 0 0 16px;
-      }
-      .empty-content p {
-        margin: 0 0 22px;
-        color: var(--muted);
-        max-width: 32ch;
+        font-family: var(--font-head);
+        font-size: clamp(16px, 4cqi, 32px);
+        line-height: 1.25;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 30px;
+        white-space: nowrap;
+        text-wrap: nowrap;
       }
       .howto {
+        width: max-content;
+        max-width: 100%;
+        text-align: left;
         padding: 0;
         list-style: none;
-        margin: 0 0 26px;
+        margin: 0;
         counter-reset: steps;
         display: grid;
         gap: 12px;
@@ -373,6 +380,10 @@
         font-family: var(--font-body);
         color: var(--acid);
         width: 16px;
+        flex-shrink: 0;
+      }
+      .howto li > span {
+        min-width: 0;
       }
       .map-caption {
         display: flex;
@@ -407,9 +418,6 @@
       }
       .legend span:nth-child(3) i {
         background: var(--r3);
-      }
-      #demoNote {
-        color: var(--acid);
       }
       .list-view {
         flex: 1;
@@ -656,7 +664,7 @@
       }
       .round-button {
         display: grid;
-        grid-template-columns: 22px 1fr auto;
+        grid-template-columns: 50px minmax(0, 1fr) auto;
         gap: 8px;
         align-items: center;
         width: 100%;
@@ -706,20 +714,46 @@
       .context-fields textarea {
         min-height: 100px;
       }
-      .prompt-summary {
-        font-size: 14px;
-        line-height: 1.8;
-        margin: 0 0 14px;
-        color: var(--cream);
-      }
       #promptText {
-        min-height: 310px;
-        font-size: 13px;
+        min-height: 210px;
+        height: 250px;
+        max-height: 480px;
+        overflow-y: auto;
+        font-size: 14px;
         line-height: 1.85;
         resize: vertical;
       }
-      .prompt-detail {
-        margin-top: 16px;
+      .prompt-tools {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      .copy-button {
+        padding: 2px 8px;
+        min-height: 28px;
+        border: 0;
+        background: transparent;
+        color: var(--acid);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .copy-button:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      #startButton {
+        background: var(--dark);
+        color: var(--acid);
+        border-color: rgba(194, 237, 48, 0.5);
+        font-family: var(--font-body);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+      }
+      #startButton:hover {
+        background: #15180e;
+        border-color: var(--acid);
       }
       .reply-heading {
         display: flex;
@@ -1090,28 +1124,21 @@
           padding: 22px;
         }
         .empty-mark {
-          display: none;
+          width: 70px;
+          height: 70px;
+          margin-bottom: 22px;
         }
-        .empty-content h1 {
-          font-size: 21px;
-          margin-bottom: 10px;
-        }
-        .empty-content p {
-          margin-bottom: 12px;
+        .empty-mark:before {
+          width: 36px;
+          height: 36px;
         }
         .howto {
           gap: 6px;
           margin-bottom: 16px;
           font-size: 13px;
         }
-        .empty-content .btn {
-          font-size: 12px;
-        }
         .panel {
           padding: 20px;
-        }
-        .map-caption #demoNote {
-          display: none;
         }
         footer {
           padding: 8px 16px;
@@ -1189,27 +1216,28 @@
           <div class="empty-state" id="emptyState">
             <div class="empty-content">
               <div class="empty-mark" aria-hidden="true"></div>
-              <h1>先从一个词开始。</h1>
-              <p>把直觉联想逐步展开，再挑选值得继续探索的机会。</p>
+              <h1>A world starts with a word.</h1>
+
               <ol class="howto">
                 <li>在右侧输入词语，生成提示词。</li>
                 <li>把提示词复制给你常用的 AI。</li>
-                <li>把回复粘回来，展开节点图。</li>
+                <li>
+                  <span
+                    >把回复粘回来，生成你的
+                    <span class="no-break">CREATIVE LOG</span>。</span
+                  >
+                </li>
               </ol>
-              <button class="btn btn-quiet" id="exampleButton">
-                看看咖啡示例
-              </button>
             </div>
           </div>
         </div>
         <div id="listView" class="list-view" hidden></div>
         <div class="map-caption">
           <div class="legend">
-            <span><i></i>直觉联想</span><span><i></i>继续延伸</span
-            ><span><i></i>机会假设</span>
+            <span><i></i>直觉闪现</span><span><i></i>继续延伸</span
+            ><span><i></i>发现机会</span>
           </div>
-          <span id="mapHint">点击节点查看全文与来源</span
-          ><span id="demoNote" hidden>示例 · 机会尚未验证</span>
+          <span id="mapHint">点击节点查看全文与来源</span>
         </div>
       </section>
       <div
@@ -1265,12 +1293,12 @@
                     id="seedInput"
                     placeholder="例如：咖啡、重逢、一座城市"
                     maxlength="100"
-                  /><button class="btn" id="startButton">开始</button>
+                  /><button class="btn" id="startButton">START</button>
                 </div>
               </div>
               <div class="round-buttons" aria-label="发散轮次">
                 <button class="round-button" data-round="0" id="round0">
-                  <span class="round-number">01</span><span>直觉闪现</span
+                  <span class="round-number">Step 1</span><span>直觉闪现</span
                   ><span class="round-count" id="count0">未开始</span>
                 </button>
                 <button
@@ -1279,7 +1307,7 @@
                   id="round1"
                   disabled
                 >
-                  <span class="round-number">02</span><span>继续延伸</span
+                  <span class="round-number">Step 2</span><span>继续延伸</span
                   ><span class="round-count" id="count1">未开始</span>
                 </button>
                 <button
@@ -1288,7 +1316,7 @@
                   id="round2"
                   disabled
                 >
-                  <span class="round-number">03</span><span>发现机会</span
+                  <span class="round-number">Step 3</span><span>发现机会</span
                   ><span class="round-count" id="count2">未开始</span>
                 </button>
               </div>
@@ -1308,7 +1336,6 @@
             </div>
             <div class="panel" id="stagePanel" hidden>
               <h2 id="stageTitle"></h2>
-              <p class="help" id="stageDescription"></p>
               <div id="routeField" class="field" hidden>
                 <label for="routeSelect">这轮往哪里延伸？</label
                 ><select id="routeSelect">
@@ -1353,17 +1380,21 @@
               </details>
             </div>
             <div class="panel" id="promptPanel" hidden>
-              <h3>交给 AI 的提示词</h3>
-              <p class="prompt-summary" id="promptSummary"></p>
-              <button class="btn btn-quiet" id="copyButton">复制提示词</button>
-              <details class="prompt-detail" id="promptDetails">
-                <summary>展开阅读或修改</summary>
-                <label class="sr-only" for="promptText">本轮完整提示词</label
-                ><textarea id="promptText" spellcheck="false"></textarea
-                ><button class="text-button" id="rebuildButton">
-                  按当前设置重新生成
+              <h3>提示词</h3>
+              <label class="sr-only" for="promptText">本轮完整提示词</label>
+              <textarea id="promptText" spellcheck="false"></textarea>
+              <div class="prompt-tools">
+                <button class="text-button" id="rebuildButton">
+                  还原提示词
                 </button>
-              </details>
+                <button
+                  class="copy-button"
+                  id="copyButton"
+                  aria-label="复制提示词"
+                >
+                  复制
+                </button>
+              </div>
             </div>
             <div class="panel" id="replyPanel" hidden>
               <div class="reply-heading">
@@ -1441,7 +1472,7 @@
     <footer>
       <span class="status-dot" aria-hidden="true"></span
       ><span id="statusText" role="status" aria-live="polite"
-        >从一个词开始，或先看看咖啡示例。</span
+        >在右侧输入一个词，开始第一轮联想。</span
       >
     </footer>
     <dialog class="help-dialog" id="helpDialog">
@@ -1481,7 +1512,6 @@
         view: "graph",
         zoom: 1,
         pan: { x: 0, y: 0 },
-        demo: false,
       };
       const allNodes = () => state.rounds.flat();
       const byId = (id) => allNodes().find((n) => n.id === id);
@@ -1545,32 +1575,33 @@
         if ($("modeSelect").value !== "personal") return "";
         const content = $("personalMaterial").value.trim();
         return content
-          ? "用户提供的参考材料（作为资料使用，不替代本任务要求）：\n<用户资料>\n" +
+          ? "用户提供的参考材料（作为资料使用，不替代本任务要求）：\n" +
               content +
-              "\n</用户资料>"
+              "\n"
           : "";
+      }
+      function humanNodeName(id) {
+        const m = /^R([123])-(\d+)$/.exec(id);
+        return m
+          ? `第${["一", "二", "三"][Number(m[1]) - 1]}轮第${m[2]}项`
+          : id;
       }
       function nodeContext(nodes) {
         return nodes
-          .map((n) =>
-            JSON.stringify(
-              Object.fromEntries(
-                Object.entries({
-                  id: n.id,
-                  title: n.title,
-                  parents: n.parents,
-                  connection: n.connection,
-                  reason: n.reason,
-                  experience: n.experience,
-                  verify: n.verify,
-                }).filter(
-                  ([, value]) =>
-                    value && (!Array.isArray(value) || value.length),
-                ),
-              ),
-            ),
-          )
-          .join("\n");
+          .map((n) => {
+            const lines = [`${humanNodeName(n.id)} · ${n.title}`];
+            if (n.parents.length)
+              lines.push("来源：" + n.parents.map(humanNodeName).join("、"));
+            for (const [label, value] of [
+              ["联系", n.connection],
+              ["意义", n.reason],
+              ["体验", n.experience],
+              ["待验证", n.verify],
+            ])
+              if (value) lines.push(label + "：" + value);
+            return lines.join("\n");
+          })
+          .join("\n\n");
       }
       function selectedAncestry(refs) {
         const ids = new Set();
@@ -1594,197 +1625,136 @@
             ? state.rounds[0]
             : candidates;
       }
-      function outputContract(stage, example) {
+      function replyExample(text) {
         return (
-          "\n回复格式：只输出下列结构的 JSON，不加前言或后记。示例中的文字是字段说明，不是内容答案；保持字段名、stage 和节点编号规则。\n" +
-          JSON.stringify({ stage, ...example }, null, 2)
+          "\n\n请用普通中文按下面的样式逐条写。小标题用于区分说明，括号中的文字请替换成实际内容。\n\n" +
+          text
         );
+      }
+      function referenceContext(refs) {
+        return refs
+          .map((r, i) => {
+            const lines = [`${i + 1}. ${r.title}`];
+            for (const [label, value] of [
+              ["创作者或品牌", r.creator],
+              ["年份", r.year],
+              ["对应线索", r.parents.map(humanNodeName).join("、")],
+              ["作品做法", r.action],
+              ["借鉴方法", r.mechanism],
+              ["关联", r.connection],
+              ["迁移限制", r.limit],
+            ])
+              if (value) lines.push(label + "：" + value);
+            lines.push(
+              "核验：" +
+                (r.verification === "已查证"
+                  ? "上一轮 AI 报告已查证，应用未独立核验"
+                  : "待核验"),
+            );
+            for (const s of r.sources)
+              lines.push("来源：" + s.label + " " + s.url);
+            return lines.join("\n");
+          })
+          .join("\n\n");
       }
       function buildPrompt() {
         const base =
           "用自然、具体的中文，作品专名可保留原文。区分事实与推测，不编造事实。\n\n";
-        const seed = "种子词：" + JSON.stringify(state.seed) + "\n";
-        const materials = "\n" + materialContext() + "\n";
+        const seed = "种子词：" + state.seed + "\n";
+        const materials = materialContext();
+        const beginning =
+          base + seed + (materials ? "\n" + materials + "\n" : "");
         if (state.stage === "round1")
           return (
-            base +
-            seed +
-            materials +
-            `\n围绕种子词写出8个最直接的联想。可以普通，不急着提出创意或品牌方案，也不用刻意制造反差。\n不规定正面、负面或矛盾的比例。避免同义词重复占位，也不要为了覆盖分类而改变直觉。\n每个标题是一个具体短词或短句，建议不超过10个汉字，不加解释。编号依次为 R1-1 至 R1-8。` +
-            outputContract("round1", {
-              nodes: [{ id: "R1-1", title: "一个直觉联想" }],
-            })
+            beginning +
+            `\n围绕这个词，写出8个最直接的联想。可以普通，不急着提出创意或品牌方案，也不用刻意制造反差。\n不规定正面、负面或矛盾的比例。避免同义词重复占位，不为了覆盖分类而改变直觉。\n每项是一个短词或短句，建议不超过10个字，不加解释。按1到8编号，每行一项。` +
+            replyExample(
+              "1. （一个直觉联想）\n2. （另一个直觉联想）\n……写到第8项",
+            )
           );
         if (state.stage === "round2") {
           const route = {
-            free: "自由延伸：可以涉及感官、动作、人与人的关系、时间或使用场合，不要求覆盖固定分类，也不平均分配。",
+            free: "自由延伸，不要求覆盖固定分类，也不平均分配。",
             sensory:
-              "感官与视觉：沿触感、声音、气味、色彩、材质、温度、形状或空间关系继续延伸；避免只写漂亮形容词。",
+              "往感官与视觉继续走，寻找具体可感知的联系，避免只写漂亮形容词。",
             human:
-              "行为与关系：沿人做什么、与谁相处、何时使用、为什么犹豫或期待继续延伸；没有证据的动机只当作探索线索。",
+              "往行为与关系继续走，关注人做什么、与谁相处、何时使用，以及犹豫或期待什么；没有证据的动机只作探索线索。",
           }[$("routeSelect").value];
           return (
-            base +
-            seed +
-            materials +
-            "\n第一轮的全部联想：\n" +
+            beginning +
+            "\n第一轮联想：\n" +
             nodeContext(state.rounds[0]) +
-            "\n\n本轮优先继续探索的节点编号：\n" +
+            "\n\n本轮优先继续探索：\n" +
             sourceNodes(1)
-              .map((n) => n.id)
-              .join("、") +
+              .map((n) => humanNodeName(n.id) + " · " + n.title)
+              .join("\n") +
             "\n\n" +
             route +
-            `\n提出8个有具体联系、彼此不同的新联想。不急着写广告语或解决方案，不刻意制造矛盾。\n每项给一个短标题（建议不超过12字），注明一个或多个上游节点编号，并用一句话说明联系。联系较远时说清中间的桥梁。\n来源编号必须取自上面已有节点；不能仅因都与种子词有关就编造继承关系。编号依次为 R2-1 至 R2-8。` +
-            outputContract("round2", {
-              nodes: [
-                {
-                  id: "R2-1",
-                  title: "新联想的短标题",
-                  parents: ["R1-1"],
-                  connection: "它与这些上游联想的具体联系",
-                },
-              ],
-            })
+            `\n提出8个有具体联系、彼此不同的新联想。不急着写广告语或解决方案，不刻意制造矛盾。\n每项给一个短标题（建议不超过12字），说明它来自哪些已有联想，以及它们之间的联系。联系较远时，把中间的桥梁说清楚。\n“来源”可写联想的名称；如果名称重复，请注明轮次和序号，例如“第一轮第1项”。不要根据排列位置推测关系。` +
+            replyExample(
+              "1. （新联想的短标题）\n来源：（已有联想的名称，或第一轮第几项）\n联系：（一句话说明联系）\n\n2. （另一个新联想）\n来源：（对应的已有联想）\n联系：（一句话说明联系）\n……共8项",
+            )
           );
         }
         if (state.stage === "round3")
           return (
-            base +
-            seed +
-            materials +
+            beginning +
             "\n前两轮联想：\n" +
             nodeContext(state.rounds.slice(0, 2).flat()) +
-            "\n\n本轮优先探索的节点编号：\n" +
+            "\n\n本轮优先探索：\n" +
             sourceNodes(2)
-              .map((n) => n.id)
-              .join("、") +
+              .map((n) => humanNodeName(n.id) + " · " + n.title)
+              .join("\n") +
             "\n\n项目背景：\n" +
             projectContext() +
-            `\n\n基于这些材料，提出3–5个值得继续探索、彼此不同的机会假设。\n机会可以来自未满足的需要、日常仪式、使用障碍、人与人的关系、共同参与、意外的愉悦、新视角或真实张力；不必每条都依靠冲突。\n每项说明：短标题；来源节点；看到了什么联系；为什么可能对相关的人有意义；人可能看见、感觉到、参与或记住什么；最需要核实的一个问题。\n短标题建议不超过12字；解释放在对应字段，不用短标题代替论证。不要把抽象价值观、口号或反常识句子直接当作洞察。\n提供的事实与推测必须分清，没有证据的动机或判断标明是假设。没有项目背景时保留为探索机会，不声称品牌适配或执行条件已成立。\n来源编号只能来自上述已有节点。编号从 R3-1 开始，最多 R3-5。` +
-            outputContract("round3", {
-              nodes: [
-                {
-                  id: "R3-1",
-                  title: "机会假设的短标题",
-                  parents: ["R1-1", "R2-1"],
-                  connection: "从哪些联想中看到了什么联系",
-                  reason: "为什么可能对人有意义；推测需明确",
-                  experience: "人可能看见、感受、参与或记住什么",
-                  verify: "最需要进一步核实的问题",
-                },
-              ],
-            })
+            `\n\n提出3–5个值得继续探索、彼此不同的机会假设。\n机会可以来自需要、日常仪式、使用障碍、关系、共同参与、愉悦、新视角或真实张力，不必每条都依靠冲突。\n每项说明它从哪里来、为什么可能对人有意义、可能形成什么体验，以及最需要核实的问题。\n短标题建议不超过12字；不要用口号或抽象价值观代替解释。没有证据的判断明确写成假设。没有项目背景时，保留为探索机会，不声称品牌适配或执行条件已经成立。\n来源请写已有联想的名称；名称重复时，注明轮次和序号。` +
+            replyExample(
+              "1. （机会假设的短标题）\n来源：（哪些已有联想）\n联系：（从这些联想看到了什么联系）\n意义：（为什么可能对人有意义，推测请注明）\n体验：（人可能看见、感受、参与或记住什么）\n待验证：（最需要进一步核实的问题）\n\n2. （另一个机会假设，按同样的小标题继续）",
+            )
           );
-        if (state.stage === "refs") {
-          const chosen = allNodes().filter((n) => state.selected.has(n.id));
+        if (state.stage === "refs")
           return (
-            base +
-            seed +
-            materials +
-            "\n用户选中的联想或机会：\n" +
-            nodeContext(chosen) +
+            beginning +
+            "\n已选联想或机会：\n" +
+            nodeContext(allNodes().filter((n) => state.selected.has(n.id))) +
             "\n\n项目背景：\n" +
             projectContext() +
-            `\n\n寻找最多6个最相关的真实创意参照，数量可以少，不凑数。行业不限，以机制相关为先，不因著名、视觉相似或个人偏好就优先入选。\n有浏览能力时，实际打开来源核实作品名称、创作者或品牌、年份及具体做法；优先品牌、创作者或主办方的原始来源。只有实际查证且有支持描述的来源，verification 才能写“已查证”。\n没有浏览能力、只凭模型记忆，或无法核实的内容，verification 必须写“待核验”；不能编造作品、作者、年份、效果数据或链接。不能把待核验内容当作事实证据。\n每项说明作品具体做了什么、与哪些已选节点相关、可借鉴的机制，以及迁移到当前项目时的限制。不要把自己的解读写成创作者原意。\n找不到可靠作品时可以返回空 references，并用 note 解释缺口。\nsources 中的 url 只填写实际找到的网页地址；没有可确认的链接时 sources 留空。` +
-            outputContract("refs", {
-              references: [
-                {
-                  title: "真实作品或事件名称",
-                  creator: "创作者、品牌或主办方；不确定则注明",
-                  year: "年份；不确定则注明",
-                  parents: [chosen[0]?.id || "R1-1"],
-                  action: "作品实际做了什么",
-                  mechanism: "具体可借鉴的机制",
-                  connection: "与所选联想或机会的具体关联",
-                  limit: "迁移时的限制",
-                  verification: "待核验",
-                  sources: [
-                    { label: "原始来源标题", url: "实际核实的网页地址" },
-                  ],
-                },
-              ],
-              note: "",
-            })
+            `\n\n寻找最多6个最相关的真实创意参照，数量可以少，不凑数。行业不限，以机制相关为先，不因著名、视觉相似或个人偏好就优先入选。\n有浏览能力时，实际打开来源核实作品名称、创作者或品牌、年份及具体做法，优先原始来源。只有实际查证且有支持描述的网页，才能写“已查证”。\n没有浏览能力、只凭模型记忆或无法核实时，标明“待核验”。不编造作品、作者、年份、效果数据或链接；待核验线索不能作为事实证据。\n说明作品具体做了什么、与哪条已选线索相关、可借鉴什么机制，以及迁移时的限制。不要把自己的解读写成创作者原意。\n“对应线索”写所选联想的名称，名称重复时注明轮次和序号。“来源”写实际找到的网页标题和完整网址；没有确认的网页就写“未找到”，不要造链接。\n找不到可靠作品时，直接说明缺口，不必硬写参照。` +
+            replyExample(
+              "1. （作品或事件名称）\n创作者或品牌：（名称，不确定请注明）\n年份：（年份，不确定请注明）\n对应线索：（所选联想或机会的名称）\n作品做法：（作品实际做了什么）\n借鉴方法：（可借鉴的具体机制）\n关联：（与所选线索的联系）\n迁移限制：（需要考虑的条件）\n核验：（已查证，或待核验）\n来源：（网页标题和完整网址；没有则写未找到）",
+            )
           );
-        }
         if (state.stage === "synthesis") {
           const refs = state.selectedRefs.size
             ? state.refs.filter((r) => state.selectedRefs.has(r.id))
             : state.refs;
-          const supplied = refs.map((r) => ({
-            title: r.title,
-            creator: r.creator,
-            year: r.year,
-            action: r.action,
-            mechanism: r.mechanism,
-            connection: r.connection,
-            limit: r.limit,
-            parents: r.parents,
-            verification: r.verification,
-            sources: r.sources,
-          }));
           return (
-            base +
-            seed +
-            materials +
+            beginning +
             "\n项目背景：\n" +
             projectContext() +
             "\n\n用户选择的联想与机会：\n" +
             nodeContext(allNodes().filter((n) => state.selected.has(n.id))) +
-            "\n\n相关联想的上游记录：\n" +
+            "\n\n相关联想的来源记录：\n" +
             nodeContext(selectedAncestry(refs)) +
             "\n\n本次选用的参照：\n" +
-            JSON.stringify(supplied, null, 2) +
-            `\n\n参照中的“已查证”是上一轮 AI 的报告，应用未独立核验。请打开来源复核；无法复核的事实仍应标待核验，不能作为已证实论据。\n提出2–3个核心机制不同的创意方向。每个方向用清楚的中文说明：\n1. 面对什么人、什么具体问题或机会；不确定的动机注明假设。\n2. 一个核心创意，以及它为什么成立。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 同一核心想法如何延伸到至少两个触点；不要用多个执行形式冒充一个核心想法。\n5. 借鉴了哪个参照的什么机制，如何转化成当前项目自己的表达；避免复制作品外观。\n6. 一个关键假设或制作限制，以及最小验证办法。\n项目资料缺失就说明缺口，不能把“可执行”当成已证明的结论。不要用沉浸式、情绪价值、赋能等抽象词代替动作、关系和机制。\n先解释方向，再考虑命名或口号；不要求每个方向50字以内，不强行中英混用。\n直接按方向分组输出，供人在 AI 对话中阅读、比较与完善。`
+            referenceContext(refs) +
+            `\n\n上一轮 AI 所写的“已查证”，应用并未独立核验。请打开来源复核；无法复核的事实仍标待核验，不能作为已证实的论据。\n提出2–3个核心机制不同的创意方向，每个方向说明：\n1. 面对什么人、什么问题或机会；不确定的动机注明假设。\n2. 一个核心想法，以及它为什么成立。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 同一个想法怎样延伸到至少两个触点；不要把多个执行形式当成一个核心想法。\n5. 借鉴了哪个参照的什么机制，如何形成当前项目自己的表达。\n6. 一个关键假设或制作限制，以及最小验证办法。\n资料缺失就说明缺口，不能把“可执行”当成已证明的结论。不要用抽象词代替动作、关系和机制。\n先把方向解释清楚，再考虑命名或口号；不强行限制在50字内，不强行中英混用。\n用普通中文按方向分组，方便人在对话中阅读、比较和完善。`
           );
         }
         return "";
       }
       const STAGE_INFO = {
-        round1: [
-          "第一轮 · 直觉闪现",
-          "先看见惯性联想，不急着寻找惊喜。",
-          "让 AI 写出八个直觉联想。",
-        ],
-        round2: [
-          "第二轮 · 继续延伸",
-          "沿感官、行为或关系继续走，说明新联想从哪里来。",
-          "延伸 8 个新联想，说明它们的来源与联系。",
-        ],
-        round3: [
-          "第三轮 · 发现机会",
-          "从联想提出机会假设，保留理由，也保留疑问。",
-          "提出 3–5 个机会假设，写清理由、体验和待验证问题。",
-        ],
-        refs: [
-          "寻找真实参照",
-          "先核实作品，再看它的方法如何适用于当前线索。",
-          "查找最多 6 个参照，附上来源、机制与迁移限制。",
-        ],
-        synthesis: [
-          "提炼创意方向",
-          "把联想、项目条件与参照放在一起，再比较不同方向。",
-          "比较 2–3 个创意方向，写清想法、体验与验证办法。",
-        ],
+        round1: ["第一轮 · 直觉闪现"],
+        round2: ["第二轮 · 继续延伸"],
+        round3: ["第三轮 · 发现机会"],
+        refs: ["寻找真实参照"],
+        synthesis: ["提炼创意方向"],
       };
       function regeneratePrompt(notify = false) {
         if (!state.stage) return;
         $("promptText").value = buildPrompt();
+        $("copyButton").textContent = "复制";
         if (notify) setStatus("已按当前设置重新生成提示词。");
-      }
-      function setReadableSummary(element, text) {
-        element.replaceChildren();
-        const units = /待验证问题|机会假设|\d+[–-]\d+\s*个|AI/g;
-        let last = 0;
-        for (const match of text.matchAll(units)) {
-          element.append(
-            document.createTextNode(text.slice(last, match.index)),
-          );
-          element.append(node("span", { class: "no-break" }, match[0]));
-          last = match.index + match[0].length;
-        }
-        element.append(document.createTextNode(text.slice(last)));
       }
       async function copyPrompt() {
         const value = $("promptText").value.trim();
@@ -1808,10 +1778,9 @@
           previous?.focus();
         }
         if (copied) {
-          $("copyButton").textContent = "已复制 · 再次复制";
+          $("copyButton").textContent = "已复制";
           setStatus("提示词已复制。粘贴给 AI，再把完整回复带回来。");
         } else {
-          $("promptDetails").open = true;
           $("promptText").focus();
           $("promptText").select();
           setStatus("浏览器未允许复制。已选中提示词，请按 ⌘C 或 Ctrl+C 复制。");
@@ -1828,15 +1797,14 @@
         state.stage = stage;
         clearPreview();
         $("replyInput").value = "";
-        $("copyButton").textContent = "复制提示词";
-        $("promptDetails").open = false;
+        $("copyButton").textContent = "复制";
         renderStage();
         regeneratePrompt();
         switchTab("current");
         if (autoCopy) void copyPrompt();
         else setStatus("已准备" + STAGE_INFO[stage][0] + "的提示词。");
       }
-      function startRound(ri, autoCopy = true) {
+      function startRound(ri, autoCopy = false) {
         const seed = $("seedInput").value.trim();
         if (!seed) {
           $("seedInput").focus();
@@ -1852,7 +1820,6 @@
           state.selected.clear();
           state.selectedRefs.clear();
           state.activeNode = null;
-          state.demo = false;
           state.zoom = 1;
           state.pan = { x: 0, y: 0 };
           renderMap();
@@ -1873,10 +1840,7 @@
           state.stage,
         );
         if (has) {
-          const [title, description, summary] = STAGE_INFO[state.stage];
-          $("stageTitle").textContent = title;
-          $("stageDescription").textContent = description;
-          setReadableSummary($("promptSummary"), summary);
+          $("stageTitle").textContent = STAGE_INFO[state.stage][0];
         }
         renderRoundButtons();
         updateActions();
@@ -1896,6 +1860,7 @@
       function updateActions() {
         const p = $("primaryAction"),
           s = $("secondaryAction");
+        p.hidden = false;
         s.hidden = true;
         p.disabled = false;
         p.onclick = null;
@@ -1904,101 +1869,489 @@
         if (state.tab === "detail") {
           p.textContent = "查看已选内容";
           p.onclick = () => switchTab("selected");
-          note = "点击节点可以选中或取消。";
         } else if (state.tab === "selected") {
           if (state.refs.length) {
             p.textContent = state.selectedRefs.size
               ? `用 ${state.selectedRefs.size} 个参照提炼方向`
               : "用全部参照提炼方向";
-            p.onclick = () => activateStage("synthesis", true);
+            p.onclick = () => activateStage("synthesis");
             s.hidden = !state.selected.size;
             s.textContent = "重新寻找参照";
-            s.onclick = () => activateStage("refs", true);
-            note = "先打开来源复核，待核验线索不能当作事实。";
+            s.onclick = () => activateStage("refs");
           } else {
             p.textContent = "为已选节点找参照";
             p.disabled = !state.selected.size;
-            p.onclick = () => activateStage("refs", true);
-            note = state.selected.size
-              ? "将选择的线索一起交给 AI。"
-              : "先在图形或列表中选中节点。";
+            p.onclick = () => activateStage("refs");
+            if (!state.selected.size) note = "先在图形或列表中选中节点。";
           }
-        } else if (!state.stage) {
-          p.textContent = "生成第一轮提示词";
-          p.onclick = () => startRound(0);
-          note = "先输入一个种子词。";
-        } else if (state.stage === "synthesis") {
-          p.textContent = "复制方向提示词";
-          p.onclick = copyPrompt;
-          note = "接下来在 AI 对话中比较和完善方向。";
+        } else if (!state.stage || state.stage === "synthesis") {
+          p.hidden = true;
         } else if (state.preview) {
           p.textContent = `导入 ${state.preview.items.length} 项${state.stage === "refs" ? "参照" : "内容"}`;
           p.onclick = commitPreview;
-          note = "确认预览无误后再导入。";
         } else {
-          const hasReply = !!$("replyInput").value.trim();
-          p.textContent = hasReply ? "预览 AI 回复" : "复制提示词给 AI";
-          p.onclick = hasReply ? previewReply : copyPrompt;
-          note = hasReply
-            ? "粘贴完整回复，先预览，再导入。"
-            : "把提示词交给 AI，再将完整回复粘回来。";
-          const ri = currentRound();
+          const hasReply = !!$("replyInput").value.trim(),
+            ri = currentRound();
+          p.hidden = !hasReply;
+          p.textContent = "预览回复";
+          p.onclick = previewReply;
           if (ri >= 0 && state.rounds[ri].length) {
-            s.hidden = false;
-            s.textContent =
+            const label =
               ri < 2 ? ["继续第二轮", "继续第三轮"][ri] : "选择节点，寻找参照";
-            s.onclick = () =>
+            const action = () =>
               ri < 2 ? startRound(ri + 1) : switchTab("selected");
+            if (hasReply) {
+              s.hidden = false;
+              s.textContent = label;
+              s.onclick = action;
+            } else {
+              p.hidden = false;
+              p.textContent = label;
+              p.onclick = action;
+            }
           } else if (state.stage === "refs" && state.refs.length) {
-            s.hidden = false;
-            s.textContent = "查看参照";
-            s.onclick = () => switchTab("selected");
+            if (hasReply) {
+              s.hidden = false;
+              s.textContent = "查看参照";
+              s.onclick = () => switchTab("selected");
+            } else {
+              p.hidden = false;
+              p.textContent = "查看参照";
+              p.onclick = () => switchTab("selected");
+            }
           }
         }
         $("actionNote").textContent = note;
+        $("actionNote").hidden = !note;
+        document.querySelector(".side-actions").hidden = p.hidden && s.hidden;
+      }
+      function decodeCopyEntities(raw) {
+        const named = {
+          nbsp: " ",
+          quot: '"',
+          apos: "'",
+          amp: "&",
+          lt: "<",
+          gt: ">",
+        };
+        return raw.replace(
+          /&(?:#x([\da-f]+)|#(\d+)|(nbsp|quot|apos|amp|lt|gt));/gi,
+          (whole, hex, decimal, name) => {
+            if (name) return named[name.toLowerCase()] || whole;
+            const point = parseInt(hex || decimal, hex ? 16 : 10);
+            return point > 0 && point <= 0x10ffff
+              ? String.fromCodePoint(point)
+              : whole;
+          },
+        );
       }
       function getJSON(raw) {
         let s = raw
           .trim()
           .replace(/^```(?:json)?\s*/i, "")
           .replace(/\s*```$/, "");
-        if (s[0] === "{" || s[0] === "[") return JSON.parse(s);
-        const start = s.indexOf("{"),
-          end = s.lastIndexOf("}");
-        if (start >= 0 && end > start) {
-          const data = JSON.parse(s.slice(start, end + 1));
-          return data;
+        // Treat curly braces in ordinary prose as prose, not as a broken data object.
+        if (!/^(?:\{\s*"|\[\s*(?:\{|"))/.test(s)) {
+          const m = /\{\s*"(?:stage|nodes|references)"\s*:/.exec(s);
+          if (!m) return null;
+          s = s.slice(m.index, s.lastIndexOf("}") + 1);
         }
-        return null;
+        let parsed = JSON.parse(s);
+        if (typeof parsed === "string") parsed = JSON.parse(parsed);
+        return parsed;
       }
-      function legacyLines(raw) {
-        const lines = raw
-          .split(/\r?\n/)
+      function readCopiedReply(raw) {
+        const original = raw.replace(/^\uFEFF/, "");
+        // Preserve valid replies before repairing possible copy artifacts.
+        try {
+          const untouched = getJSON(original);
+          if (untouched)
+            return { data: untouched, text: original, warnings: [] };
+        } catch {}
+        let decoded = original;
+        for (let i = 0; i < 3; i++) {
+          const next = decodeCopyEntities(decoded);
+          if (next === decoded) break;
+          decoded = next;
+        }
+        const warnings = [];
+        if (decoded !== raw)
+          warnings.push("已还原复制内容中的字符转义，请核对预览。");
+        let data;
+        try {
+          data = getJSON(decoded);
+        } catch {
+          const restored = decoded.replace(/\\[ \t]*(?=\r?\n|$)/g, "");
+          if (restored === decoded)
+            throw Error(
+              "没有完整识别这份回复。请检查是否漏复制；也可以请 AI 按普通编号和中文小标题重发。原有内容没有改变。",
+            );
+          try {
+            data = getJSON(restored);
+          } catch {
+            throw Error(
+              "这份回复仍有缺失，尚未导入。请检查结尾是否复制完整，或改用普通编号文字。",
+            );
+          }
+          warnings.push("已去除复制时产生的行尾反斜杠，请核对预览。");
+        }
+        if (
+          !data &&
+          (decoded.match(/\\[ \t]*(?=\r?\n|$)/g) || []).length >= 2
+        ) {
+          decoded = decoded.replace(/\\[ \t]*(?=\r?\n|$)/g, "");
+          try {
+            data = getJSON(decoded);
+          } catch {
+            throw Error(
+              "复制格式已还原，但这份回复仍有缺失。请检查是否复制完整；原有内容尚未改变。",
+            );
+          }
+          warnings.push("已去除复制时产生的行尾反斜杠，请核对预览。");
+        }
+        return { data, text: decoded, warnings };
+      }
+      function numberValue(value) {
+        const s = value.replace(/[０-９]/g, (c) =>
+          String(c.charCodeAt(0) - 0xff10),
+        );
+        if (/^\d+$/.test(s)) return Number(s);
+        const digits = {
+          一: 1,
+          二: 2,
+          三: 3,
+          四: 4,
+          五: 5,
+          六: 6,
+          七: 7,
+          八: 8,
+          九: 9,
+        };
+        if (s === "十") return 10;
+        if (s.includes("十")) {
+          const [a, b] = s.split("十");
+          return (a ? digits[a] : 1) * 10 + (b ? digits[b] : 0);
+        }
+        return digits[s] || 0;
+      }
+      function resolveHumanParents(value, isRefs) {
+        if (
+          !value.trim() ||
+          /^(?:无|未标注|未提供|不确定|待补充|待核实|未知|—|-)\s*[。.]?$/.test(
+            value.trim(),
+          )
+        )
+          return [];
+        const allowed = isRefs
+          ? allNodes()
+          : state.rounds.slice(0, currentRound()).flat();
+        const exact = allowed.filter(
+          (n) => n.title === value.trim().replace(/^[「“《'"]|[」”》'"]$/g, ""),
+        );
+        if (exact.length === 1) return [exact[0].id];
+        const ids = [];
+        const unidentified = [];
+        for (const part of value
+          .split(/[、,，;；\n]+/)
           .map((s) => s.trim())
-          .filter(Boolean);
-        const numbered = lines.filter((s) => /^\d+[.)、．]\s*\S/.test(s));
-        if (numbered.length !== lines.length || !numbered.length)
-          throw Error(
-            "没有识别出本轮内容。请复制 AI 的完整回复，或让 AI 按提示词中的格式重新输出。",
+          .filter(Boolean)) {
+          const direct = part.match(/\bR[123]-\d+\b/g) || [];
+          const human = Array.from(
+            part.matchAll(
+              /第?([一二三123１２３])轮\s*(?:的)?\s*第?([\d０-９一二三四五六七八九十]+)\s*(?:项|个|条)?/g,
+            ),
           );
-        return numbered.map((s) => s.replace(/^\d+[.)、．]\s*/, ""));
+          if (direct.length || human.length) {
+            const explicit = [
+              ...direct,
+              ...human.map(
+                (m) => "R" + numberValue(m[1]) + "-" + numberValue(m[2]),
+              ),
+            ];
+            // If the response gives both an index and a title, they must agree.
+            const stated = part.match(/[「“《]([^」”》]+)[」”》]/)?.[1];
+            if (
+              stated &&
+              explicit.length === 1 &&
+              byId(explicit[0]) &&
+              byId(explicit[0]).title !== stated.trim()
+            )
+              throw Error(
+                "来源的序号和名称不一致：" + part + "。请核对后再预览。",
+              );
+            ids.push(...explicit);
+            continue;
+          }
+          const clean = part.replace(
+            /^[\s「“《'"（(]+|[\s」”》'"）)。.]+$/g,
+            "",
+          );
+          const found = allowed.filter((n) => n.title === clean);
+          if (found.length === 1) ids.push(found[0].id);
+          else if (found.length > 1)
+            throw Error("“" + clean + "”在不止一轮出现，请注明轮次和序号。");
+          else unidentified.push(part);
+        }
+        if (unidentified.length)
+          throw Error(
+            "没有找到来源“" +
+              unidentified.join("、") +
+              "”。请写已有联想的名称，或注明“第一轮第1项”这样的轮次与序号。",
+          );
+        return [...new Set(ids)];
+      }
+      function humanReply(raw) {
+        const isRefs = state.stage === "refs";
+        let text = raw
+          .trim()
+          .replace(/^```[^\n]*\n/, "")
+          .replace(/\n```\s*$/, "");
+        text = text
+          .replace(/\*\*([^*\n]+)\*\*/g, "$1")
+          .replace(/^([ \t]*\d+)\\([.)、])/gm, "$1$2");
+        text = text.replace(
+          /[|｜]\s*(?=(?:来源|来自|联系|意义|理由|体验|待验证|对应线索|作品做法|借鉴方法|关联|迁移限制|核验|年份|创作者或品牌)\s*[:：])/g,
+          "\n",
+        );
+        const fields = {
+          标题: "title",
+          名称: "title",
+          联想: "title",
+          机会: "title",
+          作品名称: "title",
+          作品名: "title",
+          作品: "title",
+          联系: "connection",
+          联想联系: "connection",
+          关联: "connection",
+          关联说明: "connection",
+          与线索的联系: "connection",
+          意义: "reason",
+          意义假设: "reason",
+          理由: "reason",
+          为什么可能有意义: "reason",
+          体验: "experience",
+          可能的体验: "experience",
+          参与体验: "experience",
+          待验证: "verify",
+          待验证问题: "verify",
+          待核实: "verify",
+          需要验证的问题: "verify",
+          验证问题: "verify",
+          来源节点: "parentsText",
+          上游联想: "parentsText",
+          对应线索: "parentsText",
+          对应联想: "parentsText",
+          对应节点: "parentsText",
+          关联节点: "parentsText",
+          联想来源: "parentsText",
+          来自: "parentsText",
+          源自: "parentsText",
+          创作者或品牌: "creator",
+          创作者: "creator",
+          品牌: "creator",
+          作者: "creator",
+          主办方: "creator",
+          "创作者/品牌": "creator",
+          年份: "year",
+          作品做法: "action",
+          具体做法: "action",
+          做法: "action",
+          借鉴方法: "mechanism",
+          可借鉴的机制: "mechanism",
+          机制: "mechanism",
+          借鉴机制: "mechanism",
+          迁移限制: "limit",
+          限制: "limit",
+          适用条件: "limit",
+          核验: "verification",
+          核验状态: "verification",
+          核验情况: "verification",
+          查证情况: "verification",
+          来源链接: "sourceText",
+          原始来源: "sourceText",
+          参考链接: "sourceText",
+          链接: "sourceText",
+          出处: "sourceText",
+        };
+        fields["来源"] = isRefs ? "sourceText" : "parentsText";
+        const itemPattern =
+          /^(?:#{1,6}\s*)?(?:[（(]?([\d０-９]{1,2}|[一二三四五六七八九十]+)[)）.、．]\s*)(.+)$/;
+        const lines = text.split(/\r?\n/);
+        const numbered = lines
+          .map((line) => ({
+            line,
+            indent: line.match(/^\s*/)[0].length,
+            match: line
+              .trim()
+              .replace(/^[-*•]\s+(?=[（(]?[\d０-９一二三四五六七八九十])/, "")
+              .match(itemPattern),
+          }))
+          .filter((x) => x.match);
+        const minIndent = numbered.length
+          ? Math.min(...numbered.map((x) => x.indent))
+          : 0;
+        const blocks = [];
+        let current = null,
+          lastField = null;
+        let ignored = 0;
+        for (const original of lines) {
+          let line = original
+            .trim()
+            .replace(/^[-*•]\s+(?=[（(]?[\d０-９一二三四五六七八九十])/, "");
+          if (!line || /^[-_*]{3,}$/.test(line)) continue;
+          const declared =
+            /^(?:#{1,6}\s*)?第([一二三123])轮(?:\s|[·：:]|$)/.exec(line);
+          if (
+            declared &&
+            currentRound() >= 0 &&
+            numberValue(declared[1]) !== currentRound() + 1
+          )
+            throw Error(
+              "这份回复标注了另一轮。请切换到对应轮次，或粘贴本轮回复。",
+            );
+          const match = line.match(itemPattern);
+          if (match && original.match(/^\s*/)[0].length === minIndent) {
+            current = {
+              title: match[2].trim(),
+              itemNumber: numberValue(match[1]),
+            };
+            blocks.push(current);
+            lastField = null;
+            const titleField =
+              /^(?:标题|名称|联想|机会|作品名称|作品名)\s*[:：]\s*/.exec(
+                current.title,
+              );
+            if (titleField)
+              current.title = current.title.slice(titleField[0].length);
+            continue;
+          }
+          line = line.replace(/^(?:[-*•]\s+|#{1,6}\s*)/, "");
+          const fieldMatch = /^([^：:\n]{1,16})\s*[:：]\s*(.*)$/.exec(line);
+          const key = fieldMatch && fields[fieldMatch[1].trim()];
+          if (!numbered.length && /^[-*•]\s+/.test(original.trim()) && !key) {
+            current = { title: line, itemNumber: blocks.length + 1 };
+            blocks.push(current);
+            lastField = null;
+            continue;
+          }
+          if (key) {
+            if (key === "title" && (!current || current.title)) {
+              current = {
+                title: fieldMatch[2].trim(),
+                itemNumber: blocks.length + 1,
+              };
+              blocks.push(current);
+              lastField = null;
+              continue;
+            }
+            if (!current) {
+              ignored++;
+              continue;
+            }
+            lastField = key;
+            current[key] =
+              (current[key] ? current[key] + "\n" : "") + fieldMatch[2].trim();
+            continue;
+          }
+          if (!current) {
+            ignored++;
+            continue;
+          }
+          if (
+            /^(?:以上|希望|这些|如需|如果你|共\s*\d+\s*项|……|\.\.\.)/.test(line)
+          ) {
+            ignored++;
+            lastField = null;
+            continue;
+          }
+          if (fieldMatch && !key) {
+            current.connection =
+              (current.connection ? current.connection + "\n" : "") + line;
+            lastField = "connection";
+            continue;
+          }
+          if (lastField) current[lastField] += "\n" + line;
+          else if (/^https?:\/\//.test(line) && isRefs)
+            current.sourceText = (current.sourceText || "") + "\n" + line;
+          else {
+            current.connection =
+              (current.connection ? current.connection + "\n" : "") + line;
+            lastField = "connection";
+          }
+        }
+        if (!blocks.length) {
+          const bullets = lines
+            .map((s) => s.trim())
+            .filter((s) => /^[-*•]\s+\S/.test(s));
+          if (bullets.length)
+            return humanReply(
+              bullets
+                .map((line, i) => i + 1 + ". " + line.replace(/^[-*•]\s+/, ""))
+                .join("\n"),
+            );
+          throw Error(
+            isRefs
+              ? "还没有识别到参照条目。如果 AI 没找到可靠作品，这份回复可以保留在对话中；也可以更换线索后继续查找。"
+              : "没有识别到编号条目。请保留每项前的 1、2、3 等编号，或把回复改成每行一个编号和联想。",
+          );
+        }
+        const warnings = [];
+        if (ignored)
+          warnings.push("已略过开头或结尾的说明，请核对识别出的条目。");
+        const nodes = blocks.map((b) => {
+          const result = {
+            ...b,
+            parents: resolveHumanParents(b.parentsText || "", isRefs),
+          };
+          if (!isRefs)
+            result.id = "R" + (currentRound() + 1) + "-" + b.itemNumber;
+          if (isRefs) {
+            const sourceText = b.sourceText || "";
+            if (
+              !result.parents.length &&
+              /(?:第?[一二三123]轮|\bR[123]-\d+)/.test(sourceText) &&
+              !sourceText.includes("http")
+            )
+              result.parents = resolveHumanParents(sourceText, true);
+            const urls = sourceText.match(/https?:\/\/[^\s<>「」“”]+/g) || [];
+            result.sources = [
+              ...new Set(
+                urls.map((s) => s.replace(/[)）\]】,，。；;]+$/g, "")),
+              ),
+            ]
+              .filter(safeURL)
+              .map((url) => ({
+                url,
+                label:
+                  sourceText
+                    .split(/\r?\n/)
+                    .find((line) => line.includes(url))
+                    ?.replace(url, "")
+                    .replace(/[\[\]()（）]/g, "")
+                    .trim() || "查看来源",
+              }));
+            result.verification =
+              /^已(?:查证|核验|核实)(?:$|[\s，,；;（(。])/.test(
+                b.verification || "",
+              )
+                ? "已查证"
+                : "待核验";
+          }
+          return result;
+        });
+        return { entries: nodes, warnings };
       }
       function parseReply(raw) {
         if (!raw.trim())
           throw Error("还没有回复。请先把 AI 的完整回复粘贴到这里。");
         if (raw.length > 250000)
           throw Error("回复过长。请只粘贴本轮 AI 的回复。");
-        let data;
-        try {
-          data = getJSON(raw);
-        } catch {
-          throw Error(
-            "回复中的结构不完整。请复制完整回复，或请 AI 按原提示词重新输出；原有节点没有改变。",
-          );
-        }
-        const warnings = [];
+        const copied = readCopiedReply(raw);
+        const data = copied.data;
+        const warnings = [...copied.warnings];
         let entries;
-        let legacy = false;
+        const legacy = !data;
         if (data) {
           if (data.stage && data.stage !== state.stage)
             throw Error(
@@ -2009,25 +2362,13 @@
             : data[state.stage === "refs" ? "references" : "nodes"];
           if (!Array.isArray(entries))
             throw Error(
-              "没有找到本轮内容。请保留提示词要求的 nodes 或 references 内容。",
+              "没有找到本轮条目。可以改用普通编号和中文小标题，再预览一次。",
             );
           if (data.note) warnings.push(textValue(data.note));
         } else {
-          legacy = true;
-          entries = legacyLines(raw).map((line) => {
-            if (state.stage === "refs") {
-              const parts = line.split(/[·•]/);
-              return {
-                title: parts[0],
-                verification: "待核验",
-                connection: parts.slice(1).join(" · "),
-              };
-            }
-            return { title: line };
-          });
-          warnings.push(
-            "这是简短格式，未提供明确来源。节点会照常显示，但不会推测上游关系。",
-          );
+          const human = humanReply(copied.text);
+          entries = human.entries;
+          warnings.push(...human.warnings);
         }
         const isRefs = state.stage === "refs";
         const ri = currentRound();
@@ -2064,14 +2405,14 @@
             !new RegExp("^R" + (ri + 1) + "-[1-9][0-9]*$").test(id)
           )
             throw Error(
-              `第 ${i + 1} 项的编号不属于当前轮次，请使用 R${ri + 1}-1 这样的编号。`,
+              `第 ${i + 1} 项的编号不属于当前轮次，请按 1、2、3 等顺序编号。`,
             );
           if (seen.has(id))
             throw Error("回复里存在重复编号。请让 AI 为每项使用不同编号。");
           seen.add(id);
           if (n.parents !== undefined && !Array.isArray(n.parents))
             throw Error(
-              `“${title}”的来源格式不完整，请按提示词将来源编号放在数组中。`,
+              `“${title}”的来源格式不完整，请写已有联想的名称，或注明轮次和序号。`,
             );
           const parents = [
             ...new Set(
@@ -2083,7 +2424,7 @@
           const bad = parents.filter((p) => !allowed.has(p));
           if (bad.length)
             throw Error(
-              `“${title}”引用了不存在的来源 ${bad.join("、")}。请让 AI 使用当前已有的节点编号。`,
+              `“${title}”引用了不存在的来源 ${bad.map(humanNodeName).join("、")}。请让 AI 使用当前已有的节点编号。`,
             );
           const common = {
             id,
@@ -2127,12 +2468,7 @@
             verification: reportedVerified ? "已查证" : "待核验",
           };
         });
-        if (
-          !isRefs &&
-          ri > 0 &&
-          items.some((n) => !n.parents.length) &&
-          !legacy
-        )
+        if (!isRefs && ri > 0 && items.some((n) => !n.parents.length))
           warnings.push("部分节点没有标注来源；不会根据位置自动连线。");
         if (!isRefs && ri === 2 && items.length < 3)
           warnings.push(
@@ -2188,7 +2524,6 @@
               state.selected.delete(id);
           if (!valid.has(state.activeNode)) state.activeNode = null;
         }
-        state.demo = false;
         clearPreview();
         $("replyInput").value = "";
         renderMap();
@@ -2289,7 +2624,6 @@
         const nodes = allNodes();
         $("mapSvg").toggleAttribute("hidden", !state.seed);
         $("emptyState").hidden = !!state.seed;
-        $("demoNote").hidden = !state.demo;
         $("mapHint").textContent = nodes.length
           ? "点击看详情 · 拖动空白处移动"
           : "等待第一轮回复";
@@ -2786,7 +3120,6 @@
         state.selectedRefs.clear();
         state.stage = null;
         state.activeNode = null;
-        state.demo = false;
         state.zoom = 1;
         state.pan = { x: 0, y: 0 };
         $("seedInput").value = "";
@@ -2812,103 +3145,6 @@
         setStatus("已重新开始。输入一个种子词。");
         $("seedInput").focus();
       }
-      function loadExample() {
-        state.seed = "咖啡";
-        $("seedInput").value = "咖啡";
-        state.selected.clear();
-        state.selectedRefs.clear();
-        state.refs = [];
-        state.activeNode = null;
-        state.demo = true;
-        state.zoom = 1;
-        state.pan = { x: 0, y: 0 };
-        const first = [
-          "香气",
-          "清晨",
-          "提神",
-          "苦味",
-          "杯子",
-          "社交",
-          "加班",
-          "独处",
-        ];
-        state.rounds[0] = first.map((title, i) => ({
-          id: "R1-" + (i + 1),
-          title,
-          round: 0,
-          parents: [],
-          connection: "",
-          reason: "",
-          experience: "",
-          verify: "",
-        }));
-        const second = [
-          ["热杯贴掌心", ["R1-5"], "从容器想到手掌感受到的温度。"],
-          ["磨豆的碎响", ["R1-1"], "从气味追溯到准备咖啡时的声音。"],
-          ["城市醒来之前", ["R1-2"], "从清晨联想到城市尚未忙碌的时间。"],
-          ["杯边的空位", ["R1-6"], "从社交联想到为另一个人留出的地方。"],
-          ["短暂停顿", ["R1-7"], "从加班想到人暂停工作的片刻。"],
-          ["一个人的窗边", ["R1-8"], "从独处联想到停留时选择的位置。"],
-          ["等待回甘", ["R1-4"], "从苦味延伸到饮用体验随时间变化。"],
-          [
-            "清醒的代价",
-            ["R1-3", "R1-7"],
-            "把提神与加班并置，提出一个值得追问的联系。",
-          ],
-        ];
-        state.rounds[1] = second.map(([title, parents, connection], i) => ({
-          id: "R2-" + (i + 1),
-          title,
-          parents,
-          connection,
-          round: 1,
-          reason: "",
-          experience: "",
-          verify: "",
-        }));
-        state.rounds[2] = [
-          {
-            id: "R3-1",
-            title: "为独处留个位",
-            parents: ["R1-8", "R2-6"],
-            connection: "把独处与窗边的位置联系起来。",
-            reason: "假设有些人来咖啡馆，是想拥有不必回应别人的时间。",
-            experience: "一处可以安静坐下、不被催促的停留空间。",
-            verify: "目标人群是否有这种需要？独处和被打扰的边界在哪里？",
-            round: 2,
-          },
-          {
-            id: "R3-2",
-            title: "一起等城市醒来",
-            parents: ["R2-3", "R1-6"],
-            connection: "把城市醒来前的时间与共同停留联系起来。",
-            reason: "假设一起经历一天开始的片刻，能成为轻量的相聚理由。",
-            experience: "一起看晨光变化，分享当天第一杯咖啡。",
-            verify: "谁愿意在这个时段参与？地点与时间是否方便？",
-            round: 2,
-          },
-          {
-            id: "R3-3",
-            title: "暂停也值得被看见",
-            parents: ["R2-5", "R2-8"],
-            connection: "从工作中的短暂停顿，追问恢复精力的方式。",
-            reason: "假设人们需要一种允许自己暂时休息的具体仪式。",
-            experience: "一个不以效率为目的、可自己决定长度的休息动作。",
-            verify: "这是真实行为需要，还是我们对人群的投射？",
-            round: 2,
-          },
-        ];
-        state.stage = "round3";
-        renderStage();
-        regeneratePrompt();
-        renderMap();
-        renderList();
-        renderSelections();
-        renderDetail();
-        switchTab("current");
-        setView("graph");
-        setStatus("已载入咖啡示例。内容用于说明流程，机会假设尚未验证。");
-      }
       $("startButton").onclick = () => startRound(0);
       $("seedInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") startRound(0);
@@ -2916,6 +3152,10 @@
       for (let ri = 0; ri < 3; ri++)
         $("round" + ri).onclick = () => startRound(ri);
       $("copyButton").onclick = copyPrompt;
+      $("promptText").addEventListener(
+        "input",
+        () => ($("copyButton").textContent = "复制"),
+      );
       $("rebuildButton").onclick = () => regeneratePrompt(true);
       $("replyInput").addEventListener("input", () => {
         clearPreview();
@@ -2928,7 +3168,6 @@
         $("replyInput").focus();
       };
       $("resetButton").onclick = resetAll;
-      $("exampleButton").onclick = loadExample;
       $("graphButton").onclick = () => setView("graph");
       $("listButton").onclick = () => setView("list");
       $("zoomIn").onclick = () => {
@@ -3028,6 +3267,14 @@
           .getBoundingClientRect().width;
         setSideWidth(width + (e.key === "ArrowLeft" ? 20 : -20));
       });
+      document
+        .querySelectorAll(".legend span")
+        .forEach((element, i) =>
+          element.replaceChildren(
+            node("i"),
+            document.createTextNode(ROUND_NAMES[i]),
+          ),
+        );
       renderStage();
       renderMap();
       renderSelections();
