@@ -14,7 +14,8 @@ style_prompt_full: >
   WORD is the largest solid form. Keep sentence reading order. Below it, show three
   tasks that exactly match the sidebar tabs: Generate Map, Choose Clues, Creative
   Exploration. Nest Input a Word / Give to AI / Paste the Reply under Generate Map
-  only; connect these short phrases with compact content-width arrows, never equal-width
+  only, in regular weight, with the three-round note directly after Paste the Reply;
+  connect these short phrases with compact content-width arrows, never equal-width
   empty space. On narrow containers the Generate Map section spans the first row and
   the other two tasks share the second. Use no cards. Change composition by container
   size rather than shrinking every element. Continue the same system through the app:

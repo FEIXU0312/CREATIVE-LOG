@@ -1355,14 +1355,11 @@
         height: 8px;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M0 4h8M5 1l3 3-3 3' fill='none' stroke='%236b6458' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
       }
-      .journey .howto strong {
+      .journey .howto-label {
         font-size: 13px;
+        font-weight: 400;
         white-space: nowrap;
         margin: 0;
-      }
-      .journey-build > p {
-        color: var(--paper-muted);
-        font-size: 12px;
       }
       @container (max-width: 760px) {
         .journey {
@@ -1785,11 +1782,10 @@
                 <section class="journey-build">
                   <h2><span class="journey-number">1</span>生成图谱</h2>
                   <ol class="howto">
-                    <li><strong>输入一个词</strong></li>
-                    <li><strong>交给 AI</strong></li>
-                    <li><strong>粘回回复</strong></li>
+                    <li><span class="howto-label">输入一个词</span></li>
+                    <li><span class="howto-label">交给 AI</span></li>
+                    <li><span class="howto-label">粘贴回复&nbsp;（共三轮）</span></li>
                   </ol>
-                  <p>逐轮展开，生成三层联想。</p>
                 </section>
                 <section>
                   <h2><span class="journey-number">2</span>挑选线索</h2>
