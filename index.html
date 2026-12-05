@@ -1888,6 +1888,7 @@
       const $ = (id) => document.getElementById(id);
       const NS = "http://www.w3.org/2000/svg";
       const ROUND_NAMES = ["直觉闪现", "继续延伸", "发现机会"];
+      const ROUND_LAYERS = ["第一层", "第二层", "第三层"];
       const COLORS = ["#bdb5a8", "#d4b179", "#c2ed30"];
       const STAGES = ["round1", "round2", "round3"];
       const state = {
@@ -2288,7 +2289,13 @@
           const hasReply = !!$("replyInput").value.trim(),
             ri = currentRound();
           p.hidden = !hasReply;
-          p.textContent = state.stage === "refs" ? "更新参照" : "更新图谱";
+          const replacing = state.stage === "refs"
+            ? state.refs.length > 0
+            : state.rounds[ri].length > 0;
+          p.textContent = (replacing ? "更新" : "生成") +
+            (state.stage === "refs"
+              ? "参照列表"
+              : `${ROUND_LAYERS[ri]} · ${ROUND_NAMES[ri]}`);
           p.onclick = updateFromReply;
           if (!hasReply && ri >= 0 && state.rounds[ri].length) {
             const label =
@@ -2878,11 +2885,17 @@
       }
       function applyReply(items) {
         let cleared = false;
+        const ri = currentRound();
+        const replacing = state.stage === "refs"
+          ? state.refs.length > 0
+          : state.rounds[ri].length > 0;
+        const resultLabel = state.stage === "refs"
+          ? "参照列表"
+          : `${ROUND_LAYERS[ri]} · ${ROUND_NAMES[ri]}`;
         if (state.stage === "refs") {
           state.refs = items;
           state.selectedRefs.clear();
         } else {
-          const ri = currentRound();
           cleared =
             state.rounds.slice(ri + 1).some((r) => r.length) ||
             state.refs.length > 0;
@@ -2911,7 +2924,7 @@
         updateActions();
         if (state.stage === "refs") switchTab("selected");
         setStatus(
-          (state.stage === "refs" ? "参照已更新。" : "图谱已更新。") +
+          resultLabel + (replacing ? "已更新。" : "已生成。") +
             (cleared ? "后续旧结果已清除，避免沿用失效的来源关系。" : ""),
         );
       }
@@ -3209,7 +3222,7 @@
         $("listView").replaceChildren();
         if (!allNodes().length) {
           $("listView").append(
-            node("p", { class: "help" }, "更新图谱后，可以在这里逐条阅读。"),
+            node("p", { class: "help" }, "生成联想后，可以在这里逐条阅读。"),
           );
           return;
         }
