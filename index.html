@@ -1100,6 +1100,7 @@
       }
       header {
         height: 68px;
+        padding-right: 22px;
       }
       .logo-en {
         font-size: 24px;
@@ -1304,7 +1305,7 @@
       }
       .journey {
         display: grid;
-        grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 28px;
         text-align: left;
       }
@@ -1329,6 +1330,9 @@
         font-size: 13px;
         color: #403b32;
         line-height: 1.9;
+      }
+      .journey > section:not(.journey-build) p {
+        letter-spacing: 0.06em;
       }
       .journey .howto {
         display: flex;
@@ -1531,13 +1535,14 @@
       }
       #startButton {
         font-family: var(--font-head);
-        font-size: 13px;
+        font-size: clamp(10px, calc(var(--signature-width, 80px) * 0.16), 13px);
         font-weight: 800;
         letter-spacing: 0;
         min-width: 0;
+        width: var(--signature-width, 80px);
         min-height: 40px;
         height: 40px;
-        padding: 0 10px;
+        padding: 0;
         border-radius: 2px;
       }
       #promptText {
@@ -1654,6 +1659,9 @@
         font-size: 14px;
       }
       @media (max-width: 760px) {
+        header {
+          padding-right: 20px;
+        }
         .logo-en {
           font-size: 19px;
         }
@@ -1721,9 +1729,6 @@
         }
         .logo-en {
           font-size: 16px;
-        }
-        .author-signature {
-          font-size: 10.5px;
         }
         .howto {
           gap: 10px;
@@ -3966,6 +3971,12 @@
       renderMap();
       renderSelections();
       renderList();
+      new ResizeObserver(([entry]) => {
+        document.documentElement.style.setProperty(
+          "--signature-width",
+          entry.target.getBoundingClientRect().width + "px",
+        );
+      }).observe(document.querySelector(".author-signature"));
     </script>
   </body>
 </html>

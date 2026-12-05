@@ -24,8 +24,9 @@ style_prompt_full: >
   Lists are editorial rows with distinct titles, field labels and source metadata.
   The operating rail remains calm and precise: visible scrollable prompts, small copy
   controls, a fixed current-step heading and a single bottom update or next action.
-  START uses the same Syne 800 face as the wordmark at 13px in a compact 40px-high
-  frame. The header carries a quiet Chinese author signature at the far right, not a help
+  START uses the same Syne 800 face as the wordmark in a compact 40px-high frame.
+  Match its outer width to the measured author-signature width and align their right
+  edges; scale the lettering slightly with that width. The header carries a quiet Chinese author signature at the far right, not a help
   button. Hide empty graph tools until a starting word is committed. Use Noto Sans SC for
   Chinese reading, measured spacing, square two-pixel corners, complete borders and
   no decorative shadows or continuous animation. Preserve keyboard focus, readable
@@ -56,7 +57,7 @@ colors:
       hex: "#6B6458"
       role: "浅底上的说明、字段名和来源信息"
 typography:
-  display: "Syne 800；WORLD 为小型镂空辅助，WORD 为 32–96px 实心主角；START 13px"
+  display: "Syne 800；WORLD 为小型镂空辅助，WORD 为 32–96px 实心主角；START 与署名等宽框内适配字号"
   reading: "Noto Sans SC 14–15px，中文行高 1.8–1.95"
   labels: "Noto Sans SC 12–13px，保持词组、短标签和数字单位完整"
   metadata: "Space Grotesk 用于编号及数值，不承担品牌标题"
@@ -67,8 +68,8 @@ layout:
   task_tabs: "生成图谱 / 挑选线索（已选计数） / 创意发散；三轮提示词只在生成图谱，选择及阅读在挑选线索，参照和方向提示词只在创意发散"
   action: "底部按阶段显示生成第一层·直觉闪现、生成第二层·继续延伸、生成第三层·发现机会；已有结果改用更新，参照阶段显示生成/更新参照列表；待回复非空只显示本次生成动作"
   list: "轮次标题停驻于滚动区上沿，行标题与定位留有避让距离；字段标签与正文对齐"
-  opening: "首页与右侧三个任务一一对应；生成图谱下属紧凑的输入/交给AI/粘回三步；挑选说明用从图谱中；小屏按任务层级重排"
-  input: "咖啡作为示例；输入框和 START 同为40px高"
+  opening: "首页与右侧三个任务一一对应；桌面三列等宽、分隔线等长；生成图谱下属紧凑的输入/交给AI/粘贴三步及共三轮注释；挑选和发散两段说明字距0.06em；小屏按任务层级重排"
+  input: "咖啡作为示例；输入框和 START 同为40px高；START 外框与署名字宽相等、右沿对齐"
   continuity: "页签返回恢复原工作位置及同一上下文的提示词/回复草稿；上下文变更重新生成提示词并清除失效回复；线索改变后旧参照须更新再提炼方向"
   small_screen: "画布与操作栏上下排，字排按容器重排；提示词与正文不因首页风格而缩小"
 motion:
