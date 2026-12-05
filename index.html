@@ -1302,6 +1302,88 @@
         font-size: 12px;
         line-height: 1.8;
       }
+      .journey {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr));
+        gap: 28px;
+        text-align: left;
+      }
+      .journey > section {
+        border-top: 1px solid var(--paper-line);
+        padding-top: 18px;
+      }
+      .journey h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        font-size: 19px;
+        margin: 0 0 16px;
+        font-weight: 700;
+        text-wrap: nowrap;
+      }
+      .journey-number {
+        font: 800 17px var(--font-head);
+      }
+      .journey p {
+        margin: 0;
+        font-size: 13px;
+        color: #403b32;
+        line-height: 1.9;
+      }
+      .journey .howto {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 0;
+        margin-bottom: 10px;
+      }
+      .journey .howto li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        padding: 0;
+        border: 0;
+      }
+      .journey .howto li:before {
+        content: none;
+      }
+      .journey .howto li:not(:last-child):after {
+        content: "";
+        display: inline-block;
+        margin-inline: 8px;
+        flex-shrink: 0;
+        width: 10px;
+        height: 8px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8'%3E%3Cpath d='M0 4h8M5 1l3 3-3 3' fill='none' stroke='%236b6458' stroke-width='1.2'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+      .journey .howto strong {
+        font-size: 13px;
+        white-space: nowrap;
+        margin: 0;
+      }
+      .journey-build > p {
+        color: var(--paper-muted);
+        font-size: 12px;
+      }
+      @container (max-width: 760px) {
+        .journey {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px 24px;
+        }
+        .journey-build {
+          grid-column: 1 / -1;
+        }
+        .journey h2 {
+          font-size: 16px;
+          margin-bottom: 10px;
+        }
+        .journey p {
+          font-size: 12px;
+        }
+        .journey .howto {
+          width: min(100%, 360px);
+          margin-bottom: 6px;
+        }
+      }
       .list-view {
         background: var(--paper);
         color: var(--ink);
@@ -1438,8 +1520,13 @@
         border-radius: 2px;
       }
       input[type="text"] {
-        min-height: 44px;
+        min-height: 40px;
         font-size: 15px;
+      }
+      #seedInput {
+        height: 40px;
+        min-height: 40px;
+        padding-block: 0;
       }
       .seed-row {
         align-items: center;
@@ -1507,6 +1594,40 @@
         border-radius: 2px;
         border-color: #454133;
         background: #211f18;
+      }
+      .explore-intro h2 {
+        font-size: 24px;
+        line-height: 1.5;
+        margin: 0 0 18px;
+      }
+      .explore-intro p {
+        font-size: 14px;
+        line-height: 1.9;
+        margin: 0 0 14px;
+      }
+      .explore-selection {
+        margin-top: 32px;
+      }
+      .explore-selection h3 {
+        margin-bottom: 14px;
+      }
+      .explore-selection .tab-count {
+        margin-left: 0;
+      }
+      .explore-selection .chip {
+        color: var(--cream);
+        font-family: inherit;
+        text-align: left;
+        min-height: 34px;
+      }
+      .explore-selection .chip:hover {
+        border-color: var(--acid);
+      }
+      .explore-selection .chip svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+        color: var(--muted);
       }
       #resetPanel .help {
         margin: 8px 0 0;
@@ -1660,11 +1781,25 @@
                 >
               </h1>
 
-              <ol class="howto">
-                <li><div><strong>输入一个词</strong><p>生成你的提示词。</p></div></li>
-                <li><div><strong>交给 AI</strong><p>复制给你常用的 AI。</p></div></li>
-                <li><div><strong>粘回回复</strong><p>生成你的 <span class="no-break">CREATIVE LOG</span>。</p></div></li>
-              </ol>
+              <div class="journey" aria-label="Creative Log 使用流程">
+                <section class="journey-build">
+                  <h2><span class="journey-number">1</span>生成图谱</h2>
+                  <ol class="howto">
+                    <li><strong>输入一个词</strong></li>
+                    <li><strong>交给 AI</strong></li>
+                    <li><strong>粘回回复</strong></li>
+                  </ol>
+                  <p>逐轮展开，生成三层联想。</p>
+                </section>
+                <section>
+                  <h2><span class="journey-number">2</span>挑选线索</h2>
+                  <p>从图谱中点选想继续的内容，可以多选。</p>
+                </section>
+                <section>
+                  <h2><span class="journey-number">3</span>创意发散</h2>
+                  <p>围绕所选线索寻找参照，提炼创意方向。</p>
+                </section>
+              </div>
             </div>
           </div>
         </div>
@@ -1696,15 +1831,16 @@
             aria-selected="true"
             aria-controls="panel-current"
           >
-            当前步骤</button
+            生成图谱</button
           ><button
             id="tab-detail"
+            aria-label="挑选线索"
             role="tab"
             aria-selected="false"
             aria-controls="panel-detail"
             tabindex="-1"
           >
-            联想详情</button
+            挑选线索<span id="selectionCount" class="tab-count">0</span></button
           ><button
             id="tab-selected"
             role="tab"
@@ -1712,7 +1848,7 @@
             aria-controls="panel-selected"
             tabindex="-1"
           >
-            已选内容<span id="selectionCount" class="tab-count">0</span>
+            创意发散
           </button>
         </div>
         <div class="workflow-header" id="workflowHeader" hidden>
@@ -1741,12 +1877,13 @@
                   <input
                     type="text"
                     id="seedInput"
-                    placeholder="例如：重逢"
+                    placeholder="例如：咖啡"
                     maxlength="100"
                   /><button class="btn" id="startButton">START</button>
                 </div>
               </div>
             </div>
+            <div id="aiWorkbench">
             <div class="panel" id="stagePanel" hidden>
               <div id="routeField" class="field" hidden>
                 <label for="routeSelect">这轮往哪里延伸？</label
@@ -1792,7 +1929,7 @@
               </details>
             </div>
             <div class="panel" id="promptPanel" hidden>
-              <h3>提示词</h3>
+              <h3>交给 AI 的提示词</h3>
               <label class="sr-only" for="promptText">本轮完整提示词</label>
               <textarea id="promptText" spellcheck="false"></textarea>
               <div class="prompt-tools">
@@ -1804,7 +1941,7 @@
                   id="copyButton"
                   aria-label="复制提示词"
                 >
-                  复制
+                  复制给 AI
                 </button>
               </div>
             </div>
@@ -1828,6 +1965,7 @@
                 将提示词交给 AI，继续在对话中比较、完善创意方向。
               </p>
             </div>
+            </div>
             <div class="panel" id="resetPanel" hidden>
               <button class="text-button" id="resetButton">重新开始</button>
               <p class="help">关闭或刷新后，本次内容不保留。</p>
@@ -1839,12 +1977,17 @@
             aria-labelledby="tab-detail"
             hidden
           >
-            <div class="empty-panel">
-              <h2>查看一个想法。</h2>
-              <p>
-                点击图形或列表里的联想，就能阅读完整内容，以及它从哪里延伸而来。
-              </p>
+            <div class="panel explore-intro" id="explorePanel" hidden>
+              <h2>每一层，都有新的起点。</h2>
+              <p>点击图中的想法，查看并选中；可选多个，再次点击取消。</p>
+              <p class="help">选好后，为这些线索寻找参照，再提炼创意方向。</p>
+              <div class="explore-selection">
+                <h3>已选 <span id="exploreCount" class="tab-count">0</span> 条线索</h3>
+                <p class="help" id="exploreEmpty">在图中点选，或切换到列表勾选。</p>
+                <div class="chips" id="exploreChips"></div>
+              </div>
             </div>
+            <div id="detailContent"></div>
           </section>
           <section
             id="panel-selected"
@@ -1852,8 +1995,9 @@
             aria-labelledby="tab-selected"
             hidden
           >
-            <div class="panel">
-              <h2>已选联想</h2>
+            <div class="panel" id="creativeOverview">
+              <h2>已选线索</h2>
+              <p class="inline-message" id="referenceContextNote" hidden>所选线索已变更，请更新参照后再提炼方向。</p>
               <p class="selection-summary" id="selectedSummary">
                 点击联想，即可选中或取消。
               </p>
@@ -1902,6 +2046,11 @@
         activeNode: null,
         editingSeed: false,
         referenceOrigin: null,
+        generationStage: "round1",
+        creativeStage: null,
+        refsReady: false,
+        refsSelectionKey: "",
+        promptDrafts: {},
         replyDrafts: {},
         view: "graph",
         zoom: 1,
@@ -1910,6 +2059,8 @@
       const allNodes = () => state.rounds.flat();
       const byId = (id) => allNodes().find((n) => n.id === id);
       const currentRound = () => STAGES.indexOf(state.stage);
+      const selectionKey = () => [...state.selected].sort().join(",");
+      const referencesStale = () => state.refs.length > 0 && state.refsSelectionKey !== selectionKey();
       function node(tag, attrs = {}, text) {
         const e = document.createElement(tag);
         for (const [k, v] of Object.entries(attrs)) {
@@ -1940,6 +2091,11 @@
         return typeof value === "string" ? value.trim().slice(0, max) : "";
       }
       function switchTab(tab, focus = false) {
+        if (tab === "current" && state.stage && !STAGES.includes(state.stage)) {
+          activateStage(state.generationStage);
+          if (focus) $("tab-current").focus();
+          return;
+        }
         state.tab = tab;
         for (const name of ["current", "detail", "selected"]) {
           const active = name === tab;
@@ -2133,11 +2289,23 @@
         round3: ["第三轮 · 发现机会"],
         refs: ["寻找真实参照"],
         synthesis: ["提炼创意方向"],
+        explore: ["挑选线索，继续发散"],
       };
       function regeneratePrompt(notify = false) {
-        if (!state.stage) return;
-        $("promptText").value = buildPrompt();
-        $("copyButton").textContent = "复制";
+        if (!state.stage || state.stage === "explore") return;
+        const generated = buildPrompt();
+        const previous = state.promptDrafts[state.stage]?.generated;
+        const contextChanged = previous !== undefined && previous !== generated;
+        $("promptText").value = generated;
+        state.promptDrafts[state.stage] = { generated, text: generated };
+        if (contextChanged) {
+          delete state.replyDrafts[state.stage];
+          $("replyInput").value = "";
+          clearReplyMessage();
+          updateActions();
+          setStatus("设置已变更，提示词已更新。请粘入对应的新回复。");
+        }
+        $("copyButton").textContent = "复制给 AI";
         if (notify) setStatus("已按当前设置重新生成提示词。");
       }
       async function copyPrompt() {
@@ -2175,21 +2343,58 @@
         $("replyMessage").textContent = "";
         $("replyMessage").className = "inline-message";
       }
-      function activateStage(stage, autoCopy = false) {
+      function activateStage(stage, autoCopy = false, resume = false) {
+        if (stage === "refs" && !state.selected.size) {
+          activateStage("explore");
+          setStatus("先从图中点选想继续的想法。");
+          return;
+        }
+        if (stage === "synthesis" && referencesStale()) {
+          activateStage("refs");
+          setStatus("所选线索已变更，请更新参照后再提炼方向。");
+          return;
+        }
         if (state.stage)
           state.replyDrafts[state.stage] = $("replyInput").value;
-        if (stage === "refs" && STAGES.includes(state.stage))
+        if (state.promptDrafts[state.stage])
+          state.promptDrafts[state.stage].text = $("promptText").value;
+        if (stage === "refs" && !resume && [...STAGES, "explore"].includes(state.stage))
           state.referenceOrigin = state.stage;
         state.stage = stage;
+        if (STAGES.includes(stage)) state.generationStage = stage;
+        if (["refs", "synthesis"].includes(stage)) state.creativeStage = stage;
+        if (stage === "refs" && !resume) state.refsReady = false;
+        if (stage === "explore") state.activeNode = null;
         state.editingSeed = false;
         $("seedInput").value = state.seed;
         clearReplyMessage();
         $("replyInput").value = state.replyDrafts[stage] || "";
-        $("copyButton").textContent = "复制";
+        $("copyButton").textContent = "复制给 AI";
+        let contextChanged = false;
+        if (stage !== "explore") {
+          const generated = buildPrompt(), draft = state.promptDrafts[stage];
+          contextChanged = !!draft && draft.generated !== generated;
+          if (contextChanged) {
+            delete state.replyDrafts[stage];
+            $("replyInput").value = "";
+          }
+          $("promptText").value = draft?.generated === generated ? draft.text : generated;
+          state.promptDrafts[stage] = { generated, text: $("promptText").value };
+        }
         renderStage();
-        regeneratePrompt();
-        switchTab("current");
-        if (autoCopy) void copyPrompt();
+        renderSelections();
+        switchTab(stage === "explore" ? "detail" : ["refs", "synthesis"].includes(stage) ? "selected" : "current");
+        if (stage === "explore") {
+          state.zoom = 1;
+          state.pan = { x: 0, y: 0 };
+          updateViewport();
+          setView("graph");
+          setStatus("点选图中感兴趣的想法，可以多选，再继续发散。");
+          if (matchMedia("(max-width: 760px)").matches)
+            $("workflowHeader").scrollIntoView({ block: "start" });
+        } else if (autoCopy) void copyPrompt();
+        else if (stage === "refs" && state.refsReady) setStatus(referencesStale() ? "所选线索已变更，请更新参照。" : "选择参照，继续提炼创意方向。");
+        else if (contextChanged) setStatus("前置内容已变更，提示词已更新。请粘入对应的新回复。");
         else setStatus("已准备" + STAGE_INFO[stage][0] + "的提示词。");
       }
       function startRound(ri, autoCopy = false, commitSeed = false) {
@@ -2204,10 +2409,14 @@
           ri = 0;
           state.seed = seed;
           state.replyDrafts = {};
+          state.promptDrafts = {};
+          state.creativeStage = null;
+          state.refsSelectionKey = "";
           $("replyInput").value = "";
           state.referenceOrigin = null;
           state.rounds = [[], [], []];
           state.refs = [];
+          state.refsReady = false;
           state.selected.clear();
           state.selectedRefs.clear();
           state.activeNode = null;
@@ -2224,20 +2433,28 @@
       }
       function renderStage() {
         const has = !!state.stage;
-        $("stagePanel").hidden = !has || state.stage === "round1";
-        $("promptPanel").hidden = !has;
-        $("replyPanel").hidden = !has || state.stage === "synthesis";
+        const creative = ["refs", "synthesis"].includes(state.stage);
+        const target = creative ? $("panel-selected") : $("panel-current");
+        if ($("aiWorkbench").parentElement !== target)
+          target.insertBefore($("aiWorkbench"), creative ? $("refsPanel") : $("resetPanel"));
+        const hasPrompt = has && state.stage !== "explore" && !(state.stage === "refs" && state.refsReady);
+        $("aiWorkbench").hidden = !hasPrompt;
+        $("stagePanel").hidden = !hasPrompt || state.stage === "round1";
+        $("promptPanel").hidden = !hasPrompt;
+        $("replyPanel").hidden = !hasPrompt || state.stage === "synthesis";
         $("synthesisNote").hidden = state.stage !== "synthesis";
         $("routeField").hidden = state.stage !== "round2";
         $("contextDetails").hidden = !["round3", "refs", "synthesis"].includes(
           state.stage,
         );
+        renderDetail();
         renderWorkflowNavigation();
         updateActions();
       }
       function renderWorkflowNavigation() {
         const has = !!state.stage;
-        $("workflowHeader").hidden = !has || state.tab !== "current";
+        const matchingTask = STAGES.includes(state.stage) ? "current" : state.stage === "explore" ? "detail" : "selected";
+        $("workflowHeader").hidden = !has || state.tab !== matchingTask;
         $("seedPanel").hidden = has && !state.editingSeed;
         $("resetPanel").hidden = !has;
         $("changeSeed").textContent = state.editingSeed ? "取消更换" : "更换词语";
@@ -2246,17 +2463,20 @@
         $("stageTitle").replaceChildren(
           ...(ri >= 0
             ? [node("span", { class: "step-number" }, `Step ${ri + 1} ·`), document.createTextNode(" " + ROUND_NAMES[ri])]
-            : [document.createTextNode(STAGE_INFO[state.stage][0])]),
+            : [document.createTextNode(state.stage === "refs" && state.refsReady ? (referencesStale() ? "更新线索对应的参照" : "挑选参照，提炼方向") : STAGE_INFO[state.stage][0])]),
         );
         $("workflowProgress").hidden = ri < 0;
         $("workflowProgress").replaceChildren(...STAGES.map((_, i) => node("span", {class: i === ri ? "is-current" : i < ri ? "is-complete" : ""})));
         $("currentSeed").textContent = state.seed;
         $("currentSeed").title = state.seed;
         $("previousStage").hidden = ri === 0;
+        $("previousStage").textContent = state.stage === "explore" ? "返回生成图谱" : "上一步";
       }
       function updateActions() {
-        const p = $("primaryAction"),
-          s = $("secondaryAction");
+        const p = $("primaryAction"), s = $("secondaryAction");
+        const referenceLabel = state.selected.size
+          ? `为 ${state.selected.size} 条线索寻找参照`
+          : "先点选感兴趣的想法";
         p.hidden = false;
         s.hidden = true;
         p.disabled = false;
@@ -2264,12 +2484,21 @@
         s.onclick = null;
         let note = "";
         if (state.tab === "detail") {
-          p.textContent = "为已选联想找参照";
+          p.textContent = referenceLabel;
           p.disabled = !state.selected.size;
           p.onclick = () => activateStage("refs");
-          if (!state.selected.size) note = "点击图中的联想即可选择。";
+          if (!state.selected.size) note = "点击图中的想法，或在列表中勾选。";
         } else if (state.tab === "selected") {
-          if (state.refs.length) {
+          if (state.stage === "refs" && !state.refsReady) {
+            p.hidden = !$("replyInput").value.trim();
+            p.textContent = (state.refs.length ? "更新" : "生成") + "参照列表";
+            p.onclick = updateFromReply;
+          } else if (referencesStale()) {
+            p.textContent = state.selected.size ? "更新所选线索的参照" : "先去挑选线索";
+            p.onclick = () => state.selected.size ? activateStage("refs") : activateStage("explore");
+          } else if (state.stage === "synthesis") {
+            p.hidden = true;
+          } else if (state.refs.length) {
             p.textContent = state.selectedRefs.size
               ? `用 ${state.selectedRefs.size} 个参照提炼方向`
               : "用全部参照提炼方向";
@@ -2277,40 +2506,24 @@
             s.hidden = !state.selected.size;
             s.textContent = "重新寻找参照";
             s.onclick = () => activateStage("refs");
-          } else {
-            p.textContent = "为已选联想找参照";
-            p.disabled = !state.selected.size;
+          } else if (state.selected.size) {
+            p.textContent = referenceLabel;
             p.onclick = () => activateStage("refs");
-            if (!state.selected.size) note = "点击图中的联想，或在列表中勾选。";
+          } else {
+            p.textContent = allNodes().length ? "先去挑选线索" : "先生成图谱";
+            p.onclick = () => allNodes().length ? activateStage("explore") : switchTab("current");
           }
-        } else if (!state.stage || state.stage === "synthesis") {
+        } else if (!state.stage || !STAGES.includes(state.stage)) {
           p.hidden = true;
         } else {
-          const hasReply = !!$("replyInput").value.trim(),
-            ri = currentRound();
+          const hasReply = !!$("replyInput").value.trim(), ri = currentRound();
           p.hidden = !hasReply;
-          const replacing = state.stage === "refs"
-            ? state.refs.length > 0
-            : state.rounds[ri].length > 0;
-          p.textContent = (replacing ? "更新" : "生成") +
-            (state.stage === "refs"
-              ? "参照列表"
-              : `${ROUND_LAYERS[ri]} · ${ROUND_NAMES[ri]}`);
+          p.textContent = (state.rounds[ri].length ? "更新" : "生成") + `${ROUND_LAYERS[ri]} · ${ROUND_NAMES[ri]}`;
           p.onclick = updateFromReply;
-          if (!hasReply && ri >= 0 && state.rounds[ri].length) {
-            const label =
-              ri < 2
-                ? `Step ${ri + 2} · ${ROUND_NAMES[ri + 1]}`
-                : "选择联想，寻找参照";
-            const action = () =>
-              ri < 2 ? startRound(ri + 1) : switchTab("selected");
+          if (!hasReply && state.rounds[ri].length) {
             p.hidden = false;
-            p.textContent = label;
-            p.onclick = action;
-          } else if (!hasReply && state.stage === "refs" && state.refs.length) {
-            p.hidden = false;
-            p.textContent = "查看参照";
-            p.onclick = () => switchTab("selected");
+            p.textContent = ri < 2 ? `Step ${ri + 2} · ${ROUND_NAMES[ri + 1]}` : "挑选线索，继续发散";
+            p.onclick = () => ri < 2 ? startRound(ri + 1) : activateStage("explore");
           }
         }
         p.classList.toggle("next-stage", p.textContent.startsWith("Step "));
@@ -2894,6 +3107,8 @@
           : `${ROUND_LAYERS[ri]} · ${ROUND_NAMES[ri]}`;
         if (state.stage === "refs") {
           state.refs = items;
+          state.refsReady = true;
+          state.refsSelectionKey = selectionKey();
           state.selectedRefs.clear();
         } else {
           cleared =
@@ -2903,9 +3118,15 @@
           for (let i = ri + 1; i < 3; i++) {
             state.rounds[i] = [];
             delete state.replyDrafts[STAGES[i]];
+            delete state.promptDrafts[STAGES[i]];
           }
           delete state.replyDrafts.refs;
+          delete state.promptDrafts.refs;
+          delete state.promptDrafts.synthesis;
+          state.creativeStage = null;
+          state.refsSelectionKey = "";
           state.refs = [];
+          state.refsReady = false;
           state.selectedRefs.clear();
           const valid = new Set(allNodes().map((n) => n.id));
           for (const id of state.selected)
@@ -2916,6 +3137,7 @@
         clearReplyMessage();
         delete state.replyDrafts[state.stage];
         $("replyInput").value = "";
+        renderStage();
         renderMap();
         renderList();
         renderSelections();
@@ -2923,8 +3145,10 @@
         renderWorkflowNavigation();
         updateActions();
         if (state.stage === "refs") switchTab("selected");
+        if (ri === 2) activateStage("explore");
         setStatus(
           resultLabel + (replacing ? "已更新。" : "已生成。") +
+            (ri === 2 ? "点选任意一层的想法，继续探索。" : "") +
             (cleared ? "后续旧结果已清除，避免沿用失效的来源关系。" : ""),
         );
       }
@@ -3322,15 +3546,25 @@
         list.append(row);
       }
       function renderDetail() {
-        const panel = $("panel-detail"),
+        const panel = $("detailContent"),
           n = byId(state.activeNode);
+        const canPick = allNodes().length > 0;
+        $("explorePanel").hidden = !canPick || !!n;
+        panel.hidden = !n && canPick;
         if (!n) {
           panel.replaceChildren(
-            node("div", { class: "empty-panel" }, "点击联想，查看全文与来源。"),
+            node("div", { class: "empty-panel" }, "生成第一层图谱后，就可以在这里挑选想继续的想法。"),
           );
           return;
         }
         const content = node("div", { class: "panel" });
+        const back = node("button", { class: "text-button", style: "margin-bottom:18px" }, "查看已选线索");
+        back.onclick = () => {
+          state.activeNode = null;
+          renderDetail();
+          $("sideScroll").scrollTop = 0;
+        };
+        content.append(back);
         content.append(
           node(
             "div",
@@ -3388,6 +3622,7 @@
         panel.replaceChildren(content);
       }
       function renderSelections() {
+        $("referenceContextNote").hidden = !referencesStale();
         $("selectionCount").textContent = state.selected.size;
         $("selectedSummary").textContent = state.selected.size
           ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参照。`
@@ -3407,7 +3642,32 @@
               return chip;
             }),
         );
-        $("refsPanel").hidden = !state.refs.length;
+        $("exploreCount").textContent = state.selected.size;
+        $("exploreEmpty").hidden = state.selected.size > 0;
+        $("exploreChips").replaceChildren(
+          ...allNodes().filter((n) => state.selected.has(n.id)).map((n) => {
+            const chip = node("button", {
+              class: "chip",
+              "aria-label": "取消选择：" + n.title,
+            });
+            const close = svg("svg", { viewBox: "0 0 12 12", "aria-hidden": "true" });
+            close.append(svg("path", { d: "M3 3l6 6M9 3L3 9", stroke: "currentColor", "stroke-width": 1.5, fill: "none" }));
+            chip.append(
+              node("i", { class: "chip-dot", style: "background:" + COLORS[n.round] }),
+              node("span", { class: "chip-label" }, n.title),
+              close,
+            );
+            chip.onclick = () => {
+              toggleNode(n.id, false);
+              state.activeNode = null;
+              renderDetail();
+              ($("exploreChips").querySelector("button") || $("tab-current"))
+                .focus({ preventScroll: true });
+            };
+            return chip;
+          }),
+        );
+        $("refsPanel").hidden = !state.refs.length || state.stage === "synthesis" || (state.stage === "refs" && !state.refsReady);
         $("refsList").replaceChildren(
           ...state.refs.map((r) => {
             const card = node("article", {
@@ -3518,6 +3778,11 @@
         state.activeNode = null;
         state.editingSeed = false;
         state.referenceOrigin = null;
+        state.generationStage = "round1";
+        state.creativeStage = null;
+        state.refsSelectionKey = "";
+        state.promptDrafts = {};
+        state.refsReady = false;
         state.replyDrafts = {};
         state.zoom = 1;
         state.pan = { x: 0, y: 0 };
@@ -3548,8 +3813,11 @@
       });
       $("previousStage").onclick = () => {
         const ri = currentRound();
-        if (ri > 0) startRound(ri - 1);
-        else if (state.stage === "synthesis") activateStage("refs");
+        if (state.stage === "explore") activateStage(state.generationStage);
+        else if (ri > 0) startRound(ri - 1);
+        else if (state.stage === "synthesis") {
+          activateStage("refs", false, true);
+        }
         else if (state.stage === "refs")
           activateStage(
             state.referenceOrigin ||
@@ -3562,6 +3830,7 @@
           );
       };
       $("changeSeed").onclick = () => {
+        if (!STAGES.includes(state.stage)) activateStage(state.generationStage);
         state.editingSeed = !state.editingSeed;
         $("seedInput").value = state.seed;
         renderWorkflowNavigation();
@@ -3574,7 +3843,7 @@
       $("copyButton").onclick = copyPrompt;
       $("promptText").addEventListener(
         "input",
-        () => ($("copyButton").textContent = "复制"),
+        () => ($("copyButton").textContent = "复制给 AI"),
       );
       $("rebuildButton").onclick = () => regeneratePrompt(true);
       $("replyInput").addEventListener("input", () => {
@@ -3603,14 +3872,23 @@
         state.pan = { x: 0, y: 0 };
         updateViewport();
       };
+      function openTask(name, focus = false) {
+        if (name === "detail" && allNodes().length) {
+          activateStage("explore");
+          if (focus) $("tab-detail").focus();
+        } else if (name === "selected" && state.creativeStage && state.stage !== state.creativeStage) {
+          activateStage(state.creativeStage, false, true);
+          if (focus) $("tab-selected").focus();
+        } else switchTab(name, focus);
+      }
       for (const name of ["current", "detail", "selected"])
-        $("tab-" + name).onclick = () => switchTab(name);
+        $("tab-" + name).onclick = () => openTask(name);
       document.querySelector(".tabs").addEventListener("keydown", (e) => {
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
         e.preventDefault();
         const names = ["current", "detail", "selected"],
           i = names.indexOf(state.tab);
-        switchTab(
+        openTask(
           e.key === "Home"
             ? names[0]
             : e.key === "End"

@@ -1,6 +1,6 @@
 ---
 name: "Creative Log · Ink / Paper / Acid"
-version: "1.1"
+version: "1.2"
 style_prompt_short: >
   以米白创作画布、黑色操作栏和荧光绿建立鲜明的创意工具界面。
   大写实心／镂空字排负责开场，清楚的文字、关系线与选中状态贯穿实际操作。
@@ -11,8 +11,12 @@ style_prompt_full: >
   header and operating rail, with acid #C2ED30 reserved for identity, primary actions,
   selected text and opportunity nodes. The opening is a real typographic composition:
   A WORLD / STARTS WITH / A WORD., in Syne 800: WORLD is smaller and outlined,
-  WORD is the largest solid form. Keep sentence reading order and use three horizontal
-  instructional columns below, without cards. Change composition by container
+  WORD is the largest solid form. Keep sentence reading order. Below it, show three
+  tasks that exactly match the sidebar tabs: Generate Map, Choose Clues, Creative
+  Exploration. Nest Input a Word / Give to AI / Paste the Reply under Generate Map
+  only; connect these short phrases with compact content-width arrows, never equal-width
+  empty space. On narrow containers the Generate Map section spans the first row and
+  the other two tasks share the second. Use no cards. Change composition by container
   size rather than shrinking every element. Continue the same system through the app:
   paper-and-ink nodes, warm amber extensions, acid-green opportunities, black selected
   circles with acid text, legible warm-grey connectors and darker highlighted ancestry.
@@ -58,9 +62,13 @@ typography:
 layout:
   desktop: "米白创作画布 + 默认 400px 黑色操作栏；操作栏可调宽"
   current_step: "固定在栏顶；阶段与词语上下分组；上一步和更换词语为小文字入口"
+  handoff: "第三层生成后自动进入挑选线索、继续发散；收起旧提示词及空回复区，保留完整图谱，明确任意一层可多选；已选清单与底部参照按钮同步显示数量"
+  task_tabs: "生成图谱 / 挑选线索（已选计数） / 创意发散；三轮提示词只在生成图谱，选择及阅读在挑选线索，参照和方向提示词只在创意发散"
   action: "底部按阶段显示生成第一层·直觉闪现、生成第二层·继续延伸、生成第三层·发现机会；已有结果改用更新，参照阶段显示生成/更新参照列表；待回复非空只显示本次生成动作"
   list: "轮次标题停驻于滚动区上沿，行标题与定位留有避让距离；字段标签与正文对齐"
-  opening: "桌面三栏说明；小屏仍保持清楚的横向三步，作者署名不单独掉行"
+  opening: "首页与右侧三个任务一一对应；生成图谱下属紧凑的输入/交给AI/粘回三步；挑选说明用从图谱中；小屏按任务层级重排"
+  input: "咖啡作为示例；输入框和 START 同为40px高"
+  continuity: "页签返回恢复原工作位置及同一上下文的提示词/回复草稿；上下文变更重新生成提示词并清除失效回复；线索改变后旧参照须更新再提炼方向"
   small_screen: "画布与操作栏上下排，字排按容器重排；提示词与正文不因首页风格而缩小"
 motion:
   selection: "选中填色与文字同步切换，不做造成低对比中间态的填色过渡"
@@ -69,7 +77,7 @@ motion:
 
 ## 成品判断
 
-- 检查首页、每轮图谱、列表、联想详情、参照卡片、错误和空状态，不能只验首页。
+- 检查首页、每轮图谱、列表、挑选线索与想法内容、参照卡片、错误和空状态，不能只验首页。
 - 图谱中的连线来自实际来源记录；视觉样式不能暗示未记录的逻辑关系。
 - 首页可有表现力，操作中的阅读尺寸和稳定入口必须保住。
 - 选中联想应立即成为黑底荧光字，任何过渡帧也不能出现绿底绿字。
