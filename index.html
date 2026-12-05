@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Creative Log · 创意节点图</title>
+    <title>Creative Log · 创意发散</title>
     <link rel="icon" href="data:," />
     <link
       href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500&display=swap"
@@ -123,25 +123,14 @@
         gap: 16px;
         align-items: center;
       }
-      .mode-field {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        color: var(--muted);
-        font-size: 12px;
+      .author-signature {
+        color: #a39d91;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.08em;
         white-space: nowrap;
       }
-      .mode-field select {
-        min-height: 34px;
-        padding: 4px 8px;
-        width: auto;
-        flex-shrink: 0;
-      }
-      .mode-field > span {
-        flex-shrink: 0;
-      }
       .btn,
-      .round-count,
       .tabs button,
       .field-label,
       .field > label {
@@ -331,22 +320,6 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-      }
-      .empty-mark {
-        height: 100px;
-        width: 100px;
-        border: 1px solid #494a30;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        margin-bottom: 24px;
-      }
-      .empty-mark:before {
-        content: "";
-        width: 52px;
-        height: 52px;
-        border: 1px solid var(--acid);
-        border-radius: 50%;
       }
       .empty-content h1 {
         font-family: var(--font-head);
@@ -574,6 +547,49 @@
         margin-left: 5px;
         color: var(--acid);
       }
+      .workflow-header {
+        flex-shrink: 0;
+        border-bottom: 1px solid var(--border);
+        padding: 16px 22px 14px;
+      }
+      .workflow-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .workflow-title-row h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.6;
+      }
+      .workflow-title-row .text-button {
+        flex-shrink: 0;
+        text-decoration: none;
+      }
+      .seed-context {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 14px;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .seed-context .text-button {
+        flex-shrink: 0;
+        min-height: 24px;
+        text-decoration: none;
+      }
+      .seed-name {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
       .side-scroll {
         min-height: 0;
         flex: 1;
@@ -656,43 +672,6 @@
       }
       .seed-row .btn {
         flex-shrink: 0;
-      }
-      .round-buttons {
-        display: grid;
-        gap: 7px;
-        margin-top: 18px;
-      }
-      .round-button {
-        display: grid;
-        grid-template-columns: 50px minmax(0, 1fr) auto;
-        gap: 8px;
-        align-items: center;
-        width: 100%;
-        text-align: left;
-        border: 1px solid var(--border);
-        border-radius: 5px;
-        background: transparent;
-        color: var(--r1);
-        padding: 9px 11px;
-        font-size: 13px;
-      }
-      .round-button:nth-child(2) {
-        color: var(--r2);
-      }
-      .round-button:nth-child(3) {
-        color: var(--r3);
-      }
-      .round-button[aria-current="step"] {
-        background: var(--card);
-        border-color: currentColor;
-      }
-      .round-number {
-        font-family: var(--font-body);
-        font-size: 12px;
-      }
-      .round-count {
-        font: 11px var(--font-body);
-        color: var(--muted);
       }
       details summary {
         cursor: pointer;
@@ -789,24 +768,6 @@
       }
       .inline-message.error {
         color: #ffc09a;
-      }
-      .preview-box {
-        margin-top: 16px;
-        padding-top: 16px;
-        border-top: 1px solid var(--border);
-      }
-      .preview-box h3 {
-        font-size: 14px;
-      }
-      .preview-box ul {
-        padding-left: 20px;
-        margin: 0;
-        font-size: 13px;
-      }
-      .preview-warning {
-        color: #eac08b;
-        font-size: 12px;
-        margin: 10px 0 0;
       }
       .side-actions {
         padding: 15px 22px;
@@ -979,35 +940,6 @@
         color: var(--cream);
         font-weight: 500;
       }
-      .help-dialog {
-        max-width: 520px;
-        width: calc(100% - 32px);
-        background: var(--mid);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        color: var(--cream);
-        padding: 28px;
-      }
-      .help-dialog::backdrop {
-        background: rgba(0, 0, 0, 0.65);
-      }
-      .help-dialog h2 {
-        font-size: 20px;
-        font-weight: 500;
-        margin: 0 0 18px;
-      }
-      .help-dialog ol {
-        padding-left: 22px;
-        color: var(--cream);
-        line-height: 2;
-      }
-      .help-dialog p {
-        color: var(--muted);
-        font-size: 13px;
-      }
-      .help-dialog .btn {
-        margin-top: 12px;
-      }
       footer {
         min-height: 35px;
         flex-shrink: 0;
@@ -1072,9 +1004,6 @@
         .header-tools {
           gap: 10px;
         }
-        .mode-field span {
-          display: none;
-        }
         .body {
           display: flex;
           flex-direction: column;
@@ -1115,6 +1044,13 @@
         .side-scroll {
           overflow: visible;
         }
+        .workflow-header {
+          position: sticky;
+          top: 56px;
+          z-index: 2;
+          background: var(--dark);
+        }
+
         .side-actions {
           position: sticky;
           bottom: 0;
@@ -1122,15 +1058,6 @@
         }
         .empty-state {
           padding: 22px;
-        }
-        .empty-mark {
-          width: 70px;
-          height: 70px;
-          margin-bottom: 22px;
-        }
-        .empty-mark:before {
-          width: 36px;
-          height: 36px;
         }
         .howto {
           gap: 6px;
@@ -1142,9 +1069,6 @@
         }
         footer {
           padding: 8px 16px;
-        }
-        .help-dialog {
-          padding: 22px;
         }
         .list-view {
           padding: 18px;
@@ -1165,6 +1089,528 @@
           animation: none !important;
         }
       }
+      /* Creative Log: paper, ink and acid. The same system continues through every view. */
+      :root {
+        --paper: #f2eadb;
+        --ink: #0d0c09;
+        --paper-line: #c7bfaf;
+        --paper-muted: #6b6458;
+        --paper-green: #52650e;
+        --control-border: #736d60;
+      }
+      header {
+        height: 68px;
+      }
+      .logo-en {
+        font-size: 24px;
+        letter-spacing: 0.035em;
+      }
+      .workspace {
+        background: var(--paper);
+        color: var(--ink);
+        color-scheme: light;
+      }
+      .workspace-toolbar {
+        height: 56px;
+        border-bottom-color: var(--paper-line);
+        background: var(--paper);
+      }
+      .view-switch {
+        padding: 2px;
+        border-color: var(--ink);
+        border-radius: 2px;
+      }
+      .view-switch button {
+        border-radius: 0;
+        color: var(--paper-muted);
+      }
+      .view-switch button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .workspace .zoom-tools .btn {
+        color: var(--ink);
+        border-color: var(--paper-line);
+        background: transparent;
+        border-radius: 2px;
+        min-height: 34px;
+        height: 34px;
+      }
+      .workspace #zoomIn,
+      .workspace #zoomOut {
+        border-color: transparent;
+      }
+      .workspace .zoom-tools .btn:hover:not(:disabled) {
+        border-color: var(--ink);
+        background: #e7dfce;
+      }
+      .zoom-label {
+        color: var(--paper-muted);
+      }
+      .map-viewport {
+        background: var(--paper);
+      }
+      .map-caption {
+        color: var(--paper-muted);
+        border-top-color: var(--paper-line);
+      }
+      .legend span:first-child i {
+        background: #777063;
+      }
+      .legend span:nth-child(2) i {
+        background: #896432;
+      }
+      .legend span:nth-child(3) i {
+        background: var(--paper-green);
+      }
+      #guideRings circle {
+        stroke: #7c7465;
+        stroke-opacity: 0.17;
+      }
+      .map-edge {
+        stroke: #807767;
+        stroke-opacity: 1;
+        stroke-width: 1.25;
+      }
+      .map-edge.is-related {
+        stroke: #52650e;
+        stroke-opacity: 1;
+        stroke-width: 2.6;
+      }
+      .map-node circle {
+        fill: #fbf8ef;
+        transition: stroke-width 0.12s;
+        stroke: #746c5e;
+        stroke-width: 1.45;
+      }
+      .map-node[data-round="1"] circle {
+        fill: #e8ddc8;
+        stroke: #8b6839;
+      }
+      .map-node[data-round="2"] circle {
+        fill: var(--acid);
+        stroke: #52650e;
+        stroke-width: 1.8;
+      }
+      .map-node text {
+        fill: var(--ink);
+      }
+      .map-node.is-selected circle {
+        fill: var(--ink);
+        stroke: var(--ink);
+        stroke-width: 3;
+      }
+      .map-node.is-selected text {
+        fill: var(--acid);
+      }
+      #mapSvg g[role="button"]:focus-visible circle {
+        stroke: var(--ink);
+        stroke-width: 4;
+      }
+      #mapCenter > circle {
+        fill: var(--ink);
+        stroke: var(--ink);
+        stroke-width: 2;
+      }
+      #mapCenter text {
+        fill: var(--acid);
+      }
+      .empty-state {
+        padding: clamp(24px, 4.8cqi, 58px);
+      }
+      .empty-content {
+        width: 100%;
+        max-width: 900px;
+        align-items: stretch;
+        text-align: left;
+        margin: auto;
+      }
+      .empty-content h1 {
+        font-size: inherit;
+        line-height: 0.98;
+        margin: 0 0 clamp(28px, 5cqi, 56px);
+        white-space: normal;
+        text-wrap: initial;
+      }
+      .poster-row {
+        display: block;
+        font-family: var(--font-head);
+        font-weight: 800;
+        font-size: clamp(24px, 5.4cqi, 52px);
+        letter-spacing: -0.035em;
+        white-space: nowrap;
+      }
+      .poster-bridge {
+        display: block;
+        margin: 14px 0 20px 0;
+        font-family: var(--font-head);
+        font-weight: 700;
+        font-size: clamp(14px, 2.1cqi, 20px);
+        letter-spacing: 0.025em;
+        white-space: nowrap;
+      }
+      .poster-row-last {
+        font-size: clamp(40px, 10.5cqi, 96px);
+      }
+      .poster-outline {
+        color: var(--ink);
+      }
+      @supports (-webkit-text-stroke: 1px black) {
+        .poster-outline {
+          color: transparent;
+          -webkit-text-stroke: 1px var(--ink);
+        }
+      }
+      .poster-period {
+        color: var(--acid);
+        -webkit-text-stroke: 1px var(--ink);
+      }
+      .howto {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0;
+        gap: 24px;
+        font-size: 13px;
+        line-height: 1.8;
+        color: #403b32;
+      }
+      .howto li {
+        display: grid;
+        grid-template-columns: 20px minmax(0, 1fr);
+        align-content: start;
+        align-items: baseline;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--paper-line);
+      }
+      .howto li:before {
+        color: var(--ink);
+        font-family: var(--font-head);
+        font-weight: 800;
+        width: auto;
+        font-size: 15px;
+      }
+      .howto strong {
+        display: block;
+        color: var(--ink);
+        font-size: 15px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+      .howto p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .list-view {
+        background: var(--paper);
+        color: var(--ink);
+      }
+      .list-group h2 {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0;
+        padding: 14px 4px;
+        background: var(--paper);
+        position: sticky;
+        top: -24px;
+        z-index: 1;
+      }
+      .list-step,
+      .list-count {
+        color: var(--paper-muted);
+        font-size: 12px;
+        font-weight: 400;
+        white-space: nowrap;
+      }
+      .list-step {
+        font-family: var(--font-body);
+      }
+      .list-count {
+        margin-left: auto;
+      }
+      .list-row {
+        border-top-color: var(--paper-line);
+        padding-block: 20px;
+        scroll-margin-top: 76px;
+      }
+      .list-view .node-title {
+        color: var(--ink);
+        font-size: 17px;
+        scroll-margin-top: 76px;
+      }
+      .list-view .node-id {
+        color: var(--paper-muted);
+      }
+      .list-view .note-row dt {
+        color: var(--paper-muted);
+      }
+      .list-view .note-row dd {
+        color: #29261f;
+      }
+      .list-view .note-row--verify dt {
+        color: var(--paper-green);
+      }
+      .list-view .note-row--source dd {
+        color: var(--paper-muted);
+      }
+      .list-view .help {
+        color: var(--paper-muted);
+      }
+      .workspace button:focus-visible,
+      .workspace input:focus-visible {
+        outline-color: var(--ink);
+      }
+      .node-check {
+        accent-color: #617909;
+      }
+      .resizer {
+        width: 5px;
+        background: #45413a;
+      }
+      .sidebar {
+        background: #11100d;
+      }
+      .tabs {
+        gap: 18px;
+        padding-inline: 22px;
+        height: 56px;
+      }
+      .tabs button {
+        font-size: 13px;
+      }
+      .workflow-header {
+        padding-block: 18px 15px;
+        border-bottom-color: #494437;
+      }
+      .workflow-title-row h2 {
+        font-family: "Syne", "Noto Sans SC", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .step-number {
+        color: var(--muted);
+        font: 13px var(--font-body);
+        margin-right: 8px;
+        white-space: nowrap;
+      }
+      .workflow-progress {
+        display: flex;
+        gap: 6px;
+        margin-top: 16px;
+      }
+      .workflow-progress span {
+        height: 2px;
+        flex: 1;
+        background: #494437;
+      }
+      .workflow-progress .is-current {
+        background: var(--acid);
+      }
+      .workflow-progress .is-complete {
+        background: #929d69;
+      }
+      .seed-context {
+        margin-top: 7px;
+      }
+      .panel {
+        padding-block: 24px;
+        border-bottom-color: #403b30;
+      }
+      .panel h2 {
+        font-size: 21px;
+      }
+      .panel h3 {
+        font-size: 14px;
+      }
+      .field label,
+      .field-label {
+        font-size: 13px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        border-color: var(--control-border);
+        background: #1c1b16;
+        border-radius: 2px;
+      }
+      input[type="text"] {
+        min-height: 44px;
+        font-size: 15px;
+      }
+      .seed-row {
+        align-items: center;
+        gap: 10px;
+      }
+      #startButton {
+        font-family: var(--font-head);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0;
+        min-width: 0;
+        min-height: 40px;
+        height: 40px;
+        padding: 0 10px;
+        border-radius: 2px;
+      }
+      #promptText {
+        font-size: 14px;
+        line-height: 1.9;
+        padding: 14px;
+      }
+      #replyInput {
+        padding: 13px 14px;
+        line-height: 1.9;
+      }
+      .btn {
+        border-radius: 2px;
+      }
+      .side-actions {
+        background: #11100d;
+        padding-block: 14px;
+        border-top-color: #494437;
+      }
+      .side-actions .btn-acid {
+        min-height: 46px;
+        font-size: 15px;
+      }
+      .side-actions .next-stage {
+        font-family: "Syne", "Noto Sans SC", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .detail-title {
+        font-size: 25px !important;
+        font-weight: 700 !important;
+        line-height: 1.55 !important;
+      }
+      .detail-section {
+        margin-top: 24px;
+      }
+      .detail-section h3 {
+        font-size: 12px;
+      }
+      .detail-section p {
+        font-size: 15px;
+        line-height: 1.95;
+      }
+      .chip {
+        border-radius: 2px;
+        padding: 5px 9px;
+        background: #25271b;
+        border-color: #56583b;
+      }
+      .parent-button {
+        border-radius: 2px;
+        border-color: #454133;
+        background: #211f18;
+      }
+      #resetPanel .help {
+        margin: 8px 0 0;
+        font-size: 11px;
+      }
+      .ref-card {
+        border-radius: 2px;
+        padding: 18px;
+        background: #1b1a15;
+        border-color: #625c4d;
+      }
+      .ref-card.is-selected {
+        background: #222713;
+        border-color: var(--acid);
+      }
+      .ref-title {
+        font-size: 17px;
+        line-height: 1.65;
+      }
+      .ref-card .note-list {
+        gap: 15px;
+      }
+      .ref-card .note-row dt {
+        color: #b4ae9f;
+      }
+      .ref-card .note-row dd {
+        font-size: 14px;
+      }
+      @media (max-width: 760px) {
+        .logo-en {
+          font-size: 19px;
+        }
+        .empty-state {
+          padding: 24px;
+        }
+        .empty-content h1 {
+          margin-bottom: 24px;
+        }
+        .poster-row {
+          font-size: clamp(24px, 5.4cqi, 40px);
+        }
+        .poster-row-last {
+          font-size: clamp(32px, 10.5cqi, 72px);
+        }
+        .poster-bridge {
+          font-size: clamp(13px, 2.1cqi, 18px);
+          margin-block: 10px;
+        }
+        .poster-outline {
+          -webkit-text-stroke-width: 1.2px;
+        }
+        .howto {
+          gap: 14px;
+        }
+        .howto li {
+          display: block;
+          padding-top: 10px;
+        }
+        .howto li:before {
+          display: block;
+          margin-bottom: 3px;
+          font-size: 12px;
+        }
+        .howto strong {
+          font-size: 13px;
+          white-space: nowrap;
+        }
+        .howto p {
+          font-size: 12px;
+        }
+        .author-signature {
+          font-size: 11px;
+          letter-spacing: 0;
+        }
+        .tabs {
+          padding-inline: 20px;
+        }
+        .workflow-header {
+          padding-inline: 20px;
+        }
+        .list-row {
+          padding-block: 17px;
+        }
+        .list-group h2 {
+          top: -18px;
+        }
+        body[data-started="false"] .sidebar {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 360px) {
+        header {
+          gap: 8px;
+        }
+        .logo-en {
+          font-size: 16px;
+        }
+        .author-signature {
+          font-size: 10.5px;
+        }
+        .howto {
+          gap: 10px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1173,16 +1619,7 @@
         <span class="logo-en">CREATIVE LOG</span>
       </div>
       <div class="header-tools">
-        <label class="mode-field"
-          ><span>提示词</span
-          ><select id="modeSelect" aria-label="提示词使用模式">
-            <option value="general">通用模式</option>
-            <option value="personal">个人模式</option>
-          </select></label
-        >
-        <button class="btn btn-quiet btn-small" id="helpButton">
-          使用说明
-        </button>
+        <span class="author-signature">创意FEI行记</span>
       </div>
     </header>
     <main class="body">
@@ -1203,7 +1640,7 @@
           <svg
             id="mapSvg"
             viewBox="0 0 840 780"
-            aria-label="三轮联想图，可用方向键切换节点，回车选择"
+            aria-label="三轮联想图，可用方向键切换联想，回车选择"
             role="group"
             hidden
           >
@@ -1215,18 +1652,18 @@
           </svg>
           <div class="empty-state" id="emptyState">
             <div class="empty-content">
-              <div class="empty-mark" aria-hidden="true"></div>
-              <h1>A world starts with a word.</h1>
+              <h1 aria-label="A WORLD STARTS WITH A WORD.">
+                <span class="poster-row poster-outline">A WORLD</span>
+                <span class="poster-bridge">STARTS WITH</span>
+                <span class="poster-row poster-row-last"
+                  >A WORD<span class="poster-period">.</span></span
+                >
+              </h1>
 
               <ol class="howto">
-                <li>在右侧输入词语，生成提示词。</li>
-                <li>把提示词复制给你常用的 AI。</li>
-                <li>
-                  <span
-                    >把回复粘回来，生成你的
-                    <span class="no-break">CREATIVE LOG</span>。</span
-                  >
-                </li>
+                <li><div><strong>输入一个词</strong><p>生成你的提示词。</p></div></li>
+                <li><div><strong>交给 AI</strong><p>复制给你常用的 AI。</p></div></li>
+                <li><div><strong>粘回回复</strong><p>生成你的 <span class="no-break">CREATIVE LOG</span>。</p></div></li>
               </ol>
             </div>
           </div>
@@ -1237,7 +1674,7 @@
             <span><i></i>直觉闪现</span><span><i></i>继续延伸</span
             ><span><i></i>发现机会</span>
           </div>
-          <span id="mapHint">点击节点查看全文与来源</span>
+          <span id="mapHint">点击联想，查看全文与来源</span>
         </div>
       </section>
       <div
@@ -1267,7 +1704,7 @@
             aria-controls="panel-detail"
             tabindex="-1"
           >
-            节点详情</button
+            联想详情</button
           ><button
             id="tab-selected"
             role="tab"
@@ -1278,64 +1715,39 @@
             已选内容<span id="selectionCount" class="tab-count">0</span>
           </button>
         </div>
+        <div class="workflow-header" id="workflowHeader" hidden>
+          <div class="workflow-title-row">
+            <h2 id="stageTitle"></h2>
+            <button class="text-button" id="previousStage" hidden>
+              上一步
+            </button>
+          </div>
+          <div class="seed-context">
+            <span id="currentSeed" class="seed-name"></span>
+            <button class="text-button" id="changeSeed">更换词语</button>
+          </div>
+          <div class="workflow-progress" id="workflowProgress" aria-hidden="true"></div>
+        </div>
         <div class="side-scroll" id="sideScroll">
           <section
             id="panel-current"
             role="tabpanel"
             aria-labelledby="tab-current"
           >
-            <div class="panel">
+            <div class="panel" id="seedPanel">
               <div class="field">
-                <label for="seedInput">种子词</label>
+                <label for="seedInput">从哪个词开始？</label>
                 <div class="seed-row">
                   <input
                     type="text"
                     id="seedInput"
-                    placeholder="例如：咖啡、重逢、一座城市"
+                    placeholder="例如：重逢"
                     maxlength="100"
                   /><button class="btn" id="startButton">START</button>
                 </div>
               </div>
-              <div class="round-buttons" aria-label="发散轮次">
-                <button class="round-button" data-round="0" id="round0">
-                  <span class="round-number">Step 1</span><span>直觉闪现</span
-                  ><span class="round-count" id="count0">未开始</span>
-                </button>
-                <button
-                  class="round-button"
-                  data-round="1"
-                  id="round1"
-                  disabled
-                >
-                  <span class="round-number">Step 2</span><span>继续延伸</span
-                  ><span class="round-count" id="count1">未开始</span>
-                </button>
-                <button
-                  class="round-button"
-                  data-round="2"
-                  id="round2"
-                  disabled
-                >
-                  <span class="round-number">Step 3</span><span>发现机会</span
-                  ><span class="round-count" id="count2">未开始</span>
-                </button>
-              </div>
-            </div>
-            <div class="panel" id="personalPanel" hidden>
-              <label class="field"
-                ><span class="field-label">本次参考资料（可选）</span
-                ><textarea
-                  id="personalMaterial"
-                  placeholder="粘贴你希望 AI 参考的材料。只会使用这里实际提供的内容。"
-                ></textarea>
-              </label>
-              <p class="help">
-                这个页面不会自动连接你的知识库或社交账号。复制前，请确认这些资料适合交给所用的
-                AI。
-              </p>
             </div>
             <div class="panel" id="stagePanel" hidden>
-              <h2 id="stageTitle"></h2>
               <div id="routeField" class="field" hidden>
                 <label for="routeSelect">这轮往哪里延伸？</label
                 ><select id="routeSelect">
@@ -1410,19 +1822,15 @@
                 id="replyMessage"
                 aria-live="polite"
               ></p>
-              <div class="preview-box" id="previewBox" hidden>
-                <h3 id="previewTitle"></h3>
-                <ul id="previewList"></ul>
-                <p class="preview-warning" id="previewWarning" hidden></p>
-              </div>
             </div>
             <div class="panel" id="synthesisNote" hidden>
               <p class="help">
                 将提示词交给 AI，继续在对话中比较、完善创意方向。
               </p>
             </div>
-            <div class="panel">
+            <div class="panel" id="resetPanel" hidden>
               <button class="text-button" id="resetButton">重新开始</button>
+              <p class="help">关闭或刷新后，本次内容不保留。</p>
             </div>
           </section>
           <section
@@ -1434,7 +1842,7 @@
             <div class="empty-panel">
               <h2>查看一个想法。</h2>
               <p>
-                点击图形或列表里的节点，就能阅读完整内容，以及它从哪里延伸而来。
+                点击图形或列表里的联想，就能阅读完整内容，以及它从哪里延伸而来。
               </p>
             </div>
           </section>
@@ -1445,9 +1853,9 @@
             hidden
           >
             <div class="panel">
-              <h2>已选节点</h2>
+              <h2>已选联想</h2>
               <p class="selection-summary" id="selectedSummary">
-                点击节点，即可选中或取消。
+                点击联想，即可选中或取消。
               </p>
               <div class="chips" id="selectedChips"></div>
             </div>
@@ -1465,33 +1873,16 @@
           <button class="btn btn-acid" id="primaryAction">
             生成第一轮提示词</button
           ><button class="btn btn-quiet" id="secondaryAction" hidden></button>
-          <p class="action-note" id="actionNote">先输入一个种子词。</p>
+          <p class="action-note" id="actionNote">先输入一个词或短句。</p>
         </div>
       </aside>
     </main>
     <footer>
       <span class="status-dot" aria-hidden="true"></span
       ><span id="statusText" role="status" aria-live="polite"
-        >在右侧输入一个词，开始第一轮联想。</span
+        >输入一个词，开始第一轮联想。</span
       >
     </footer>
-    <dialog class="help-dialog" id="helpDialog">
-      <h2>怎样使用 Creative Log？</h2>
-      <ol>
-        <li>输入种子词，生成并复制提示词。</li>
-        <li>打开你常用的 AI，把提示词发给它。</li>
-        <li>把完整回复粘回页面，预览后导入。</li>
-        <li>展开三轮联想，选中节点，再找参照。</li>
-      </ol>
-      <p>
-        图形适合看整体；列表适合逐条阅读。连线只表示回复中明确写出的来源，位置不代表继承关系。
-      </p>
-      <p>
-        通用模式适合分享体验；个人模式允许附上本次参考资料。这个页面不直接调用
-        AI，关闭或刷新后不会保留本次内容。
-      </p>
-      <button class="btn btn-acid" id="closeHelp">知道了</button>
-    </dialog>
     <script>
       "use strict";
       const $ = (id) => document.getElementById(id);
@@ -1508,7 +1899,9 @@
         stage: null,
         tab: "current",
         activeNode: null,
-        preview: null,
+        editingSeed: false,
+        referenceOrigin: null,
+        replyDrafts: {},
         view: "graph",
         zoom: 1,
         pan: { x: 0, y: 0 },
@@ -1555,6 +1948,7 @@
         }
         if (focus) $("tab-" + tab).focus();
         $("sideScroll").scrollTop = 0;
+        renderWorkflowNavigation();
         updateActions();
       }
       function projectContext() {
@@ -1570,15 +1964,6 @@
             .map(([label, id]) => label + "：" + $(id).value.trim())
             .join("\n") || "未提供；保持探索，不推断品牌适配或执行条件。"
         );
-      }
-      function materialContext() {
-        if ($("modeSelect").value !== "personal") return "";
-        const content = $("personalMaterial").value.trim();
-        return content
-          ? "用户提供的参考材料（作为资料使用，不替代本任务要求）：\n" +
-              content +
-              "\n"
-          : "";
       }
       function humanNodeName(id) {
         const m = /^R([123])-(\d+)$/.exec(id);
@@ -1660,10 +2045,8 @@
       function buildPrompt() {
         const base =
           "用自然、具体的中文，作品专名可保留原文。区分事实与推测，不编造事实。\n\n";
-        const seed = "种子词：" + state.seed + "\n";
-        const materials = materialContext();
-        const beginning =
-          base + seed + (materials ? "\n" + materials + "\n" : "");
+        const seed = "起始词语：" + state.seed + "\n";
+        const beginning = base + seed;
         if (state.stage === "round1")
           return (
             beginning +
@@ -1787,16 +2170,20 @@
         }
         return copied;
       }
-      function clearPreview() {
-        state.preview = null;
-        $("previewBox").hidden = true;
+      function clearReplyMessage() {
         $("replyMessage").textContent = "";
         $("replyMessage").className = "inline-message";
       }
       function activateStage(stage, autoCopy = false) {
+        if (state.stage)
+          state.replyDrafts[state.stage] = $("replyInput").value;
+        if (stage === "refs" && STAGES.includes(state.stage))
+          state.referenceOrigin = state.stage;
         state.stage = stage;
-        clearPreview();
-        $("replyInput").value = "";
+        state.editingSeed = false;
+        $("seedInput").value = state.seed;
+        clearReplyMessage();
+        $("replyInput").value = state.replyDrafts[stage] || "";
         $("copyButton").textContent = "复制";
         renderStage();
         regeneratePrompt();
@@ -1804,17 +2191,20 @@
         if (autoCopy) void copyPrompt();
         else setStatus("已准备" + STAGE_INFO[stage][0] + "的提示词。");
       }
-      function startRound(ri, autoCopy = false) {
-        const seed = $("seedInput").value.trim();
+      function startRound(ri, autoCopy = false, commitSeed = false) {
+        const seed = commitSeed ? $("seedInput").value.trim() : state.seed;
         if (!seed) {
           $("seedInput").focus();
-          setStatus("先输入一个种子词。");
+          setStatus("先输入一个词或短句。");
           return;
         }
         if (ri > 0 && !state.rounds[ri - 1].length) return;
         if (state.seed !== seed) {
           ri = 0;
           state.seed = seed;
+          state.replyDrafts = {};
+          $("replyInput").value = "";
+          state.referenceOrigin = null;
           state.rounds = [[], [], []];
           state.refs = [];
           state.selected.clear();
@@ -1823,15 +2213,17 @@
           state.zoom = 1;
           state.pan = { x: 0, y: 0 };
           renderMap();
+          renderList();
+          setView("graph");
           renderSelections();
           renderDetail();
         }
+        state.editingSeed = false;
         activateStage(STAGES[ri], autoCopy);
-        renderRoundButtons();
       }
       function renderStage() {
         const has = !!state.stage;
-        $("stagePanel").hidden = !has;
+        $("stagePanel").hidden = !has || state.stage === "round1";
         $("promptPanel").hidden = !has;
         $("replyPanel").hidden = !has || state.stage === "synthesis";
         $("synthesisNote").hidden = state.stage !== "synthesis";
@@ -1839,23 +2231,27 @@
         $("contextDetails").hidden = !["round3", "refs", "synthesis"].includes(
           state.stage,
         );
-        if (has) {
-          $("stageTitle").textContent = STAGE_INFO[state.stage][0];
-        }
-        renderRoundButtons();
+        renderWorkflowNavigation();
         updateActions();
       }
-      function renderRoundButtons() {
-        state.rounds.forEach((list, ri) => {
-          $("count" + ri).textContent = list.length
-            ? list.length + " 项"
-            : "未开始";
-          $("round" + ri).disabled = ri > 0 && !state.rounds[ri - 1].length;
-          $("round" + ri).setAttribute(
-            "aria-current",
-            state.stage === STAGES[ri] ? "step" : "false",
-          );
-        });
+      function renderWorkflowNavigation() {
+        const has = !!state.stage;
+        $("workflowHeader").hidden = !has || state.tab !== "current";
+        $("seedPanel").hidden = has && !state.editingSeed;
+        $("resetPanel").hidden = !has;
+        $("changeSeed").textContent = state.editingSeed ? "取消更换" : "更换词语";
+        if (!has) return;
+        const ri = currentRound();
+        $("stageTitle").replaceChildren(
+          ...(ri >= 0
+            ? [node("span", { class: "step-number" }, `Step ${ri + 1} ·`), document.createTextNode(" " + ROUND_NAMES[ri])]
+            : [document.createTextNode(STAGE_INFO[state.stage][0])]),
+        );
+        $("workflowProgress").hidden = ri < 0;
+        $("workflowProgress").replaceChildren(...STAGES.map((_, i) => node("span", {class: i === ri ? "is-current" : i < ri ? "is-complete" : ""})));
+        $("currentSeed").textContent = state.seed;
+        $("currentSeed").title = state.seed;
+        $("previousStage").hidden = ri === 0;
       }
       function updateActions() {
         const p = $("primaryAction"),
@@ -1867,8 +2263,10 @@
         s.onclick = null;
         let note = "";
         if (state.tab === "detail") {
-          p.textContent = "查看已选内容";
-          p.onclick = () => switchTab("selected");
+          p.textContent = "为已选联想找参照";
+          p.disabled = !state.selected.size;
+          p.onclick = () => activateStage("refs");
+          if (!state.selected.size) note = "点击图中的联想即可选择。";
         } else if (state.tab === "selected") {
           if (state.refs.length) {
             p.textContent = state.selectedRefs.size
@@ -1879,48 +2277,36 @@
             s.textContent = "重新寻找参照";
             s.onclick = () => activateStage("refs");
           } else {
-            p.textContent = "为已选节点找参照";
+            p.textContent = "为已选联想找参照";
             p.disabled = !state.selected.size;
             p.onclick = () => activateStage("refs");
-            if (!state.selected.size) note = "先在图形或列表中选中节点。";
+            if (!state.selected.size) note = "点击图中的联想，或在列表中勾选。";
           }
         } else if (!state.stage || state.stage === "synthesis") {
           p.hidden = true;
-        } else if (state.preview) {
-          p.textContent = `导入 ${state.preview.items.length} 项${state.stage === "refs" ? "参照" : "内容"}`;
-          p.onclick = commitPreview;
         } else {
           const hasReply = !!$("replyInput").value.trim(),
             ri = currentRound();
           p.hidden = !hasReply;
-          p.textContent = "预览回复";
-          p.onclick = previewReply;
-          if (ri >= 0 && state.rounds[ri].length) {
+          p.textContent = state.stage === "refs" ? "更新参照" : "更新图谱";
+          p.onclick = updateFromReply;
+          if (!hasReply && ri >= 0 && state.rounds[ri].length) {
             const label =
-              ri < 2 ? ["继续第二轮", "继续第三轮"][ri] : "选择节点，寻找参照";
+              ri < 2
+                ? `Step ${ri + 2} · ${ROUND_NAMES[ri + 1]}`
+                : "选择联想，寻找参照";
             const action = () =>
               ri < 2 ? startRound(ri + 1) : switchTab("selected");
-            if (hasReply) {
-              s.hidden = false;
-              s.textContent = label;
-              s.onclick = action;
-            } else {
-              p.hidden = false;
-              p.textContent = label;
-              p.onclick = action;
-            }
-          } else if (state.stage === "refs" && state.refs.length) {
-            if (hasReply) {
-              s.hidden = false;
-              s.textContent = "查看参照";
-              s.onclick = () => switchTab("selected");
-            } else {
-              p.hidden = false;
-              p.textContent = "查看参照";
-              p.onclick = () => switchTab("selected");
-            }
+            p.hidden = false;
+            p.textContent = label;
+            p.onclick = action;
+          } else if (!hasReply && state.stage === "refs" && state.refs.length) {
+            p.hidden = false;
+            p.textContent = "查看参照";
+            p.onclick = () => switchTab("selected");
           }
         }
+        p.classList.toggle("next-stage", p.textContent.startsWith("Step "));
         $("actionNote").textContent = note;
         $("actionNote").hidden = !note;
         document.querySelector(".side-actions").hidden = p.hidden && s.hidden;
@@ -1975,8 +2361,7 @@
           decoded = next;
         }
         const warnings = [];
-        if (decoded !== raw)
-          warnings.push("已还原复制内容中的字符转义，请核对预览。");
+        if (decoded !== raw) warnings.push("已还原复制内容中的字符转义。");
         let data;
         try {
           data = getJSON(decoded);
@@ -1990,10 +2375,10 @@
             data = getJSON(restored);
           } catch {
             throw Error(
-              "这份回复仍有缺失，尚未导入。请检查结尾是否复制完整，或改用普通编号文字。",
+              "这份回复仍有缺失，尚未更新。请检查结尾是否复制完整，或改用普通编号文字。",
             );
           }
-          warnings.push("已去除复制时产生的行尾反斜杠，请核对预览。");
+          warnings.push("已去除复制时产生的行尾反斜杠。");
         }
         if (
           !data &&
@@ -2007,7 +2392,7 @@
               "复制格式已还原，但这份回复仍有缺失。请检查是否复制完整；原有内容尚未改变。",
             );
           }
-          warnings.push("已去除复制时产生的行尾反斜杠，请核对预览。");
+          warnings.push("已去除复制时产生的行尾反斜杠。");
         }
         return { data, text: decoded, warnings };
       }
@@ -2077,7 +2462,7 @@
               byId(explicit[0]).title !== stated.trim()
             )
               throw Error(
-                "来源的序号和名称不一致：" + part + "。请核对后再预览。",
+                "来源的序号和名称不一致：" + part + "。请核对后再更新。",
               );
             ids.push(...explicit);
             continue;
@@ -2362,7 +2747,7 @@
             : data[state.stage === "refs" ? "references" : "nodes"];
           if (!Array.isArray(entries))
             throw Error(
-              "没有找到本轮条目。可以改用普通编号和中文小标题，再预览一次。",
+              "没有找到本轮条目。可以改用普通编号和中文小标题，再更新一次。",
             );
           if (data.note) warnings.push(textValue(data.note));
         } else {
@@ -2380,7 +2765,7 @@
         if (!entries.length)
           throw Error(
             (data?.note ? textValue(data.note) + " " : "") +
-              "没有可导入的内容。可以调整线索后重新寻找。",
+              "没有可更新的内容。可以调整线索后重新寻找。",
           );
         const allowed = new Set(
           (isRefs ? allNodes() : state.rounds.slice(0, ri).flat()).map(
@@ -2394,7 +2779,7 @@
             throw Error(`第 ${i + 1} 项缺少内容。`);
           const title = textValue(n.title, 300);
           if (!title)
-            throw Error(`第 ${i + 1} 项缺少标题。请让 AI 补齐后再导入。`);
+            throw Error(`第 ${i + 1} 项缺少标题。请让 AI 补齐后再更新。`);
           if (title.length > 120)
             throw Error(`第 ${i + 1} 项标题过长，请将解释移到说明字段。`);
           const id = isRefs
@@ -2424,7 +2809,7 @@
           const bad = parents.filter((p) => !allowed.has(p));
           if (bad.length)
             throw Error(
-              `“${title}”引用了不存在的来源 ${bad.map(humanNodeName).join("、")}。请让 AI 使用当前已有的节点编号。`,
+              `“${title}”引用了不存在的来源 ${bad.map(humanNodeName).join("、")}。请使用已有联想的名称或轮次序号。`,
             );
           const common = {
             id,
@@ -2469,42 +2854,29 @@
           };
         });
         if (!isRefs && ri > 0 && items.some((n) => !n.parents.length))
-          warnings.push("部分节点没有标注来源；不会根据位置自动连线。");
+          warnings.push("部分联想没有标注来源；不会根据位置自动连线。");
         if (!isRefs && ri === 2 && items.length < 3)
           warnings.push(
             "本轮建议比较三至五个机会，目前只有 " +
               items.length +
-              " 个。仍可导入。",
+              " 个。仍可更新。",
           );
         if (isRefs && items.some((n) => n.verification === "待核验"))
           warnings.push("待核验条目仅作探索线索，请先核实再引用。");
         return { items, warnings };
       }
-      function previewReply() {
-        clearPreview();
+      function updateFromReply() {
+        clearReplyMessage();
         try {
-          state.preview = parseReply($("replyInput").value);
-          $("previewTitle").textContent =
-            `识别到 ${state.preview.items.length} 项${state.stage === "refs" ? "参照" : "内容"}`;
-          $("previewList").replaceChildren(
-            ...state.preview.items.map((n) => node("li", {}, n.title)),
-          );
-          $("previewWarning").textContent = state.preview.warnings.join(" ");
-          $("previewWarning").hidden = !state.preview.warnings.length;
-          $("previewBox").hidden = false;
-          $("replyMessage").textContent =
-            "原有内容尚未改变。确认后，点击下方导入。";
-          setStatus("已生成回复预览。");
-        } catch (e) {
-          $("replyMessage").textContent = e.message;
+          const result = parseReply($("replyInput").value);
+          applyReply(result.items);
+        } catch (error) {
+          $("replyMessage").textContent = error.message;
           $("replyMessage").className = "inline-message error";
-          setStatus(e.message);
         }
         updateActions();
       }
-      function commitPreview() {
-        if (!state.preview) return;
-        const { items } = state.preview;
+      function applyReply(items) {
         let cleared = false;
         if (state.stage === "refs") {
           state.refs = items;
@@ -2515,7 +2887,11 @@
             state.rounds.slice(ri + 1).some((r) => r.length) ||
             state.refs.length > 0;
           state.rounds[ri] = items;
-          for (let i = ri + 1; i < 3; i++) state.rounds[i] = [];
+          for (let i = ri + 1; i < 3; i++) {
+            state.rounds[i] = [];
+            delete state.replyDrafts[STAGES[i]];
+          }
+          delete state.replyDrafts.refs;
           state.refs = [];
           state.selectedRefs.clear();
           const valid = new Set(allNodes().map((n) => n.id));
@@ -2524,23 +2900,22 @@
               state.selected.delete(id);
           if (!valid.has(state.activeNode)) state.activeNode = null;
         }
-        clearPreview();
+        clearReplyMessage();
+        delete state.replyDrafts[state.stage];
         $("replyInput").value = "";
         renderMap();
         renderList();
         renderSelections();
         renderDetail();
-        renderRoundButtons();
+        renderWorkflowNavigation();
         updateActions();
         if (state.stage === "refs") switchTab("selected");
-        else
-          $("replyMessage").textContent =
-            `已导入 ${items.length} 项。${currentRound() < 2 ? "可以继续下一轮，也可以先选择感兴趣的节点。" : "可以选择节点，再寻找参照。"}`;
         setStatus(
-          `已导入 ${items.length} 项。` +
+          (state.stage === "refs" ? "参照已更新。" : "图谱已更新。") +
             (cleared ? "后续旧结果已清除，避免沿用失效的来源关系。" : ""),
         );
       }
+
       function graphPositions() {
         const positions = new Map();
         const radii = [135, 235, 335];
@@ -2562,7 +2937,9 @@
       function shortLines(text) {
         const chars = Array.from(text);
         if (chars.length <= 6) return [text];
-        const visible = chars.slice(0, 18);
+        // Three lines need shorter outer rows to stay inside the circle.
+        const visible = chars.slice(0, 15);
+        const lineLimit = visible.length > 12 ? 5 : 6;
         const value = visible.join("");
         const boundaries = new Set([visible.length]);
         if (typeof Intl.Segmenter === "function") {
@@ -2595,7 +2972,7 @@
           for (let end = start + 1; end <= visible.length; end++) {
             const line = visible.slice(start, end).join("").trim();
             if (!line) continue;
-            if (Array.from(line).length > 6) break;
+            if (Array.from(line).length > lineLimit) break;
             const badPunctuation =
               /^[，。、；：！？）】》」』]/.test(line) ||
               /[（【《「『]$/.test(line);
@@ -2612,16 +2989,20 @@
         const lines =
           best?.parts ||
           [
-            visible.slice(0, 6).join(""),
-            visible.slice(6, 12).join(""),
-            visible.slice(12).join(""),
+            visible.slice(0, lineLimit).join(""),
+            visible.slice(lineLimit, lineLimit * 2).join(""),
+            visible.slice(lineLimit * 2).join(""),
           ].filter(Boolean);
-        if (chars.length > 18)
-          lines[lines.length - 1] = lines.at(-1).slice(0, 5) + "…";
+        if (chars.length > visible.length)
+          lines[lines.length - 1] = lines.at(-1).slice(0, lineLimit - 1) + "…";
         return lines;
       }
       function renderMap() {
         const nodes = allNodes();
+        document.body.dataset.started = String(!!state.seed);
+        document.querySelector(".workspace-toolbar").hidden = !state.seed;
+        document.querySelector(".map-caption").hidden = !state.seed;
+        document.querySelector(".tabs").hidden = !state.seed;
         $("mapSvg").toggleAttribute("hidden", !state.seed);
         $("emptyState").hidden = !!state.seed;
         $("mapHint").textContent = nodes.length
@@ -2666,6 +3047,7 @@
               "stroke-opacity": 0.38,
               "stroke-width": 1.25,
               class: "map-edge",
+              "data-round": n.round,
               "data-from": parent.id,
               "data-to": n.id,
             });
@@ -2679,6 +3061,7 @@
             class:
               "map-node" + (state.selected.has(n.id) ? " is-selected" : ""),
             "data-node": n.id,
+            "data-round": n.round,
           });
           g.append(
             svg("title", {}, n.title),
@@ -2698,11 +3081,11 @@
                 "text",
                 {
                   x: p.x,
-                  y: p.y + (i - (lines.length - 1) / 2) * 19,
+                  y: p.y + (i - (lines.length - 1) / 2) * (lines.length === 3 ? 18 : 19),
                   "text-anchor": "middle",
                   "dominant-baseline": "middle",
                   fill: varColor(n.round),
-                  "font-size": 14,
+                  "font-size": lines.length === 3 ? 14 : 15,
                   "font-family": "'Noto Sans SC',sans-serif",
                   "font-weight": 500,
                 },
@@ -2826,20 +3209,20 @@
         $("listView").replaceChildren();
         if (!allNodes().length) {
           $("listView").append(
-            node("p", { class: "help" }, "导入联想后，可以在这里逐条阅读。"),
+            node("p", { class: "help" }, "更新图谱后，可以在这里逐条阅读。"),
           );
           return;
         }
         state.rounds.forEach((nodes, ri) => {
           if (!nodes.length) return;
           const group = node("section", { class: "list-group" });
-          group.append(
-            node(
-              "h2",
-              {},
-              `第${ri + 1}轮 · ${ROUND_NAMES[ri]} · ${nodes.length}项`,
-            ),
+          const groupTitle = node("h2");
+          groupTitle.append(
+            node("span", { class: "list-step" }, `Step ${ri + 1}`),
+            node("span", {}, ROUND_NAMES[ri]),
+            node("span", { class: "list-count" }, `${nodes.length} 项`),
           );
+          group.append(groupTitle);
           nodes.forEach((n) => {
             const row = node("div", { class: "list-row" }),
               check = node("input", {
@@ -2909,7 +3292,7 @@
         renderDetail();
         if (showDetail) switchTab("detail");
         else updateActions();
-        setStatus(`已选 ${state.selected.size} 个节点。`);
+        setStatus(`已选 ${state.selected.size} 个联想。`);
       }
       function detailBlock(container, title, text) {
         if (!text) return;
@@ -2930,7 +3313,7 @@
           n = byId(state.activeNode);
         if (!n) {
           panel.replaceChildren(
-            node("div", { class: "empty-panel" }, "点击节点，查看全文与来源。"),
+            node("div", { class: "empty-panel" }, "点击联想，查看全文与来源。"),
           );
           return;
         }
@@ -2985,8 +3368,8 @@
           "p",
           { class: "help", style: "margin-top:24px" },
           state.selected.has(n.id)
-            ? "已选中。再次点击图上节点可取消。"
-            : "未选中。点击图上节点可加入选择。",
+            ? "已选中。再次点击图中联想可取消。"
+            : "未选中。点击图中联想可加入选择。",
         );
         content.append(selected);
         panel.replaceChildren(content);
@@ -2994,8 +3377,8 @@
       function renderSelections() {
         $("selectionCount").textContent = state.selected.size;
         $("selectedSummary").textContent = state.selected.size
-          ? `已选 ${state.selected.size} 个。点击节点可取消，或继续寻找参照。`
-          : "点击图形或勾选列表中的节点，即可选中。";
+          ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参照。`
+          : "点击图形或勾选列表中的联想，即可选中。";
         $("selectedChips").replaceChildren(
           ...allNodes()
             .filter((n) => state.selected.has(n.id))
@@ -3059,7 +3442,7 @@
                 node(
                   "p",
                   { class: "ref-meta" },
-                  "对应节点：" +
+                  "对应联想：" +
                     r.parents.map((id) => byId(id)?.title || id).join("、"),
                 ),
               );
@@ -3120,6 +3503,9 @@
         state.selectedRefs.clear();
         state.stage = null;
         state.activeNode = null;
+        state.editingSeed = false;
+        state.referenceOrigin = null;
+        state.replyDrafts = {};
         state.zoom = 1;
         state.pan = { x: 0, y: 0 };
         $("seedInput").value = "";
@@ -3130,27 +3516,48 @@
           "projectAudience",
           "projectGoal",
           "projectLimits",
-          "personalMaterial",
         ])
           $(id).value = "";
-        $("modeSelect").value = "general";
-        $("personalPanel").hidden = true;
-        clearPreview();
+        clearReplyMessage();
         renderStage();
         renderMap();
         renderList();
         renderSelections();
         renderDetail();
         switchTab("current");
-        setStatus("已重新开始。输入一个种子词。");
+        setView("graph");
+        setStatus("已重新开始。输入一个词或短句。");
         $("seedInput").focus();
       }
-      $("startButton").onclick = () => startRound(0);
+      $("startButton").onclick = () => startRound(0, false, true);
       $("seedInput").addEventListener("keydown", (e) => {
-        if (e.key === "Enter") startRound(0);
+        if (e.key === "Enter") startRound(0, false, true);
       });
-      for (let ri = 0; ri < 3; ri++)
-        $("round" + ri).onclick = () => startRound(ri);
+      $("previousStage").onclick = () => {
+        const ri = currentRound();
+        if (ri > 0) startRound(ri - 1);
+        else if (state.stage === "synthesis") activateStage("refs");
+        else if (state.stage === "refs")
+          activateStage(
+            state.referenceOrigin ||
+              STAGES[
+                Math.max(
+                  0,
+                  state.rounds.findLastIndex((list) => list.length),
+                )
+              ],
+          );
+      };
+      $("changeSeed").onclick = () => {
+        state.editingSeed = !state.editingSeed;
+        $("seedInput").value = state.seed;
+        renderWorkflowNavigation();
+        if (state.editingSeed) {
+          $("sideScroll").scrollTop = 0;
+          $("seedInput").focus();
+          $("seedInput").select();
+        }
+      };
       $("copyButton").onclick = copyPrompt;
       $("promptText").addEventListener(
         "input",
@@ -3158,12 +3565,12 @@
       );
       $("rebuildButton").onclick = () => regeneratePrompt(true);
       $("replyInput").addEventListener("input", () => {
-        clearPreview();
+        clearReplyMessage();
         updateActions();
       });
       $("clearReply").onclick = () => {
         $("replyInput").value = "";
-        clearPreview();
+        clearReplyMessage();
         updateActions();
         $("replyInput").focus();
       };
@@ -3199,13 +3606,8 @@
           true,
         );
       });
-      $("modeSelect").onchange = () => {
-        $("personalPanel").hidden = $("modeSelect").value !== "personal";
-        regeneratePrompt(true);
-      };
       for (const id of [
         "routeSelect",
-        "personalMaterial",
         "projectBrand",
         "projectAudience",
         "projectGoal",
@@ -3214,8 +3616,6 @@
         $(id).addEventListener(id === "routeSelect" ? "change" : "input", () =>
           regeneratePrompt(),
         );
-      $("helpButton").onclick = () => $("helpDialog").showModal();
-      $("closeHelp").onclick = () => $("helpDialog").close();
       let drag = null;
       $("mapSvg").addEventListener("pointerdown", (e) => {
         if (e.target.closest("[role=button]") || e.button !== 0) return;
