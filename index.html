@@ -1576,6 +1576,61 @@
         font-weight: 700 !important;
         line-height: 1.55 !important;
       }
+      .selection-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 32px;
+        padding: 0;
+        margin: 0 0 18px;
+        border: 0;
+        background: transparent;
+        color: var(--acid);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .selection-link svg,
+      .selection-badge svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      .selection-link:hover {
+        color: var(--cream);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .selection-state {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid #403b30;
+      }
+      .selection-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #565043;
+        border-radius: 2px;
+        padding: 3px 8px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .selection-badge.is-selected {
+        color: var(--acid);
+        border-color: #58652c;
+        background: #222713;
+      }
+      .selection-state-hint {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+        margin: 0;
+      }
       .detail-section {
         margin-top: 24px;
       }
@@ -3550,7 +3605,10 @@
           return;
         }
         const content = node("div", { class: "panel" });
-        const back = node("button", { class: "text-button", style: "margin-bottom:18px" }, "查看已选线索");
+        const back = node("button", { class: "selection-link" });
+        const backArrow = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+        backArrow.append(svg("path", { d: "M12 8H4m4-4L4 8l4 4", fill: "none", stroke: "currentColor", "stroke-width": 1.5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+        back.append(backArrow, document.createTextNode("查看已选线索"));
         back.onclick = () => {
           state.activeNode = null;
           renderDetail();
@@ -3603,14 +3661,16 @@
         detailBlock(content, "为什么可能有意义", n.reason);
         detailBlock(content, "可能形成的体验", n.experience);
         detailBlock(content, "需要验证的问题", n.verify);
-        const selected = node(
-          "p",
-          { class: "help", style: "margin-top:24px" },
-          state.selected.has(n.id)
-            ? "已选中。再次点击图中联想可取消。"
-            : "未选中。点击图中联想可加入选择。",
-        );
-        content.append(selected);
+        const isSelected = state.selected.has(n.id);
+        const selectionState = node("div", { class: "selection-state" });
+        const badge = node("span", { class: "selection-badge" + (isSelected ? " is-selected" : "") });
+        const stateIcon = svg("svg", { viewBox: "0 0 16 16", "aria-hidden": "true" });
+        stateIcon.append(isSelected
+          ? svg("path", { d: "M3 8l3 3 7-7", fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linecap": "round", "stroke-linejoin": "round" })
+          : svg("circle", { cx: 8, cy: 8, r: 4, fill: "none", stroke: "currentColor", "stroke-width": 1.5 }));
+        badge.append(stateIcon, document.createTextNode(isSelected ? "已选中" : "未选中"));
+        selectionState.append(badge, node("p", { class: "selection-state-hint" }, isSelected ? "再次点击图中此项可取消。" : "点击图中此项可加入选择。"));
+        content.append(selectionState);
         panel.replaceChildren(content);
       }
       function renderSelections() {
