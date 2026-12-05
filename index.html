@@ -26,6 +26,7 @@
         --font-zh: "Noto Sans SC", sans-serif;
         --font-body: "Space Grotesk", sans-serif;
         --font-head: "Syne", sans-serif;
+        --field-font-size: 14px;
         color-scheme: dark;
       }
       * {
@@ -652,12 +653,16 @@
       input::placeholder,
       textarea::placeholder {
         color: var(--muted);
+        font-family: var(--font-zh);
+        font-size: var(--field-font-size);
+        font-weight: 400;
+        letter-spacing: 0;
         opacity: 1;
       }
       textarea {
         resize: vertical;
         min-height: 140px;
-        font-size: 14px;
+        font-size: var(--field-font-size);
       }
       select {
         font-size: 13px;
@@ -1522,7 +1527,7 @@
       }
       input[type="text"] {
         min-height: 40px;
-        font-size: 15px;
+        font-size: var(--field-font-size);
       }
       #seedInput {
         height: 40px;
@@ -1804,13 +1809,13 @@
       <section class="workspace" aria-label="联想工作区">
         <div class="workspace-toolbar">
           <div class="view-switch" aria-label="查看方式">
-            <button id="graphButton" aria-pressed="true">图形</button
+            <button id="graphButton" aria-pressed="true">图谱</button
             ><button id="listButton" aria-pressed="false">列表</button>
           </div>
           <div class="zoom-tools" id="zoomTools">
-            <button class="btn" id="zoomOut" aria-label="缩小图形">−</button
+            <button class="btn" id="zoomOut" aria-label="缩小图谱">−</button
             ><span class="zoom-label" id="zoomLabel">100%</span
-            ><button class="btn" id="zoomIn" aria-label="放大图形">＋</button
+            ><button class="btn" id="zoomIn" aria-label="放大图谱">＋</button
             ><button class="btn btn-small" id="zoomFit">适应</button>
           </div>
         </div>
@@ -1953,31 +1958,31 @@
                 <summary>补充项目背景（可选）</summary>
                 <div class="context-fields">
                   <label class="field"
-                    ><span class="field-label">品牌或主题</span
+                    ><span class="field-label">围绕什么品牌或主题？</span
                     ><input
                       type="text"
                       id="projectBrand"
-                      placeholder="还没有具体项目，可以留空"
+                      placeholder="例如：咖啡品牌的新品发布"
                       maxlength="160" /></label
                   ><label class="field"
-                    ><span class="field-label">想面对什么人？</span
+                    ><span class="field-label">主要面向哪些人？</span
                     ><input
                       type="text"
                       id="projectAudience"
                       placeholder="例如：第一次独自生活的年轻人"
                       maxlength="200" /></label
                   ><label class="field"
-                    ><span class="field-label">希望发生什么改变？</span
+                    ><span class="field-label">希望带来什么改变？</span
                     ><textarea
                       id="projectGoal"
-                      placeholder="描述希望改变的认知、感受或行为。"
+                      placeholder="例如：让他们了解新品，并愿意到店体验"
                       maxlength="1000"
                     ></textarea></label
                   ><label class="field"
-                    ><span class="field-label">必须考虑的条件</span
+                    ><span class="field-label">有哪些必须考虑的条件？</span
                     ><textarea
                       id="projectLimits"
-                      placeholder="例如：场地、时间、预算或品牌边界。"
+                      placeholder="例如：场地、时间、预算上限、品牌要求"
                       maxlength="1000"
                     ></textarea>
                   </label>
@@ -2008,7 +2013,7 @@
               </div>
               <textarea
                 id="replyInput"
-                placeholder="复制 AI 的完整回复，粘贴到这里。"
+                placeholder="复制 AI 的完整回复，粘贴到这里"
               ></textarea>
               <p
                 class="inline-message"
@@ -2167,8 +2172,8 @@
       function projectContext() {
         const fields = [
           ["品牌或主题", "projectBrand"],
-          ["受众", "projectAudience"],
-          ["希望改变的认知、感受或行为", "projectGoal"],
+          ["主要面向的人群", "projectAudience"],
+          ["希望带来的改变", "projectGoal"],
           ["必须考虑的条件", "projectLimits"],
         ];
         return (
@@ -3636,7 +3641,7 @@
               node(
                 "p",
                 { class: "help" },
-                "回复未标注来源，不根据图形位置推测。",
+                "回复未标注来源，不根据图谱位置推测。",
               ),
             );
           for (const id of n.parents) {
@@ -3678,7 +3683,7 @@
         $("selectionCount").textContent = state.selected.size;
         $("selectedSummary").textContent = state.selected.size
           ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参照。`
-          : "点击图形或勾选列表中的联想，即可选中。";
+          : "点击图谱或勾选列表中的联想，即可选中。";
         $("selectedChips").replaceChildren(
           ...allNodes()
             .filter((n) => state.selected.has(n.id))

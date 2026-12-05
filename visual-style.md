@@ -60,6 +60,8 @@ typography:
   display: "Syne 800；WORLD 为小型镂空辅助，WORD 为 32–96px 实心主角；START 与署名等宽框内适配字号"
   reading: "Noto Sans SC 14–15px，中文行高 1.8–1.95"
   labels: "Noto Sans SC 12–13px，保持词组、短标签和数字单位完整"
+  placeholders: "全部14px、400字重、同一灰度；示例用全角例如：，列举用顿号，末尾不加句号"
+  context_copy: "四个背景字段统一为自然问句：品牌或主题、人群、希望带来的改变、必须考虑的条件；均为可选，例子具体，不混用说明指令与示例"
   metadata: "Space Grotesk 用于编号及数值，不承担品牌标题"
 layout:
   desktop: "米白创作画布 + 默认 400px 黑色操作栏；操作栏可调宽"
