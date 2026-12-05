@@ -2129,10 +2129,10 @@
           ? `第${["一", "二", "三"][Number(m[1]) - 1]}轮第${m[2]}项`
           : id;
       }
-      function nodeContext(nodes) {
+      function nodeContext(nodes, priority = null) {
         return nodes
           .map((n) => {
-            const lines = [`${humanNodeName(n.id)} · ${n.title}`];
+            const lines = [`${humanNodeName(n.id)} · ${n.title}${priority?.has(n.id) ? "（本轮优先）" : ""}`];
             if (n.parents.length)
               lines.push("来源：" + n.parents.map(humanNodeName).join("、"));
             for (const [label, value] of [
@@ -2159,14 +2159,13 @@
         refs.forEach((r) => r.parents.forEach(visit));
         return allNodes().filter((n) => ids.has(n.id));
       }
-      function sourceNodes(ri) {
+      function roundContext(ri) {
         const candidates = state.rounds.slice(0, ri).flat();
         const selected = candidates.filter((n) => state.selected.has(n.id));
-        return selected.length
-          ? selected
-          : ri === 1
-            ? state.rounds[0]
-            : candidates;
+        const priority = selected.length && selected.length < candidates.length
+          ? new Set(selected.map((n) => n.id))
+          : null;
+        return nodeContext(candidates, priority);
       }
       function replyExample(text) {
         return (
@@ -2224,11 +2223,7 @@
           return (
             beginning +
             "\n第一轮联想：\n" +
-            nodeContext(state.rounds[0]) +
-            "\n\n本轮优先继续探索：\n" +
-            sourceNodes(1)
-              .map((n) => humanNodeName(n.id) + " · " + n.title)
-              .join("\n") +
+            roundContext(1) +
             "\n\n" +
             route +
             `\n提出8个有具体联系、彼此不同的新联想。不急着写广告语或解决方案，不刻意制造矛盾。\n每项给一个短标题（建议不超过12字），说明它来自哪些已有联想，以及它们之间的联系。联系较远时，把中间的桥梁说清楚。\n“来源”可写联想的名称；如果名称重复，请注明轮次和序号，例如“第一轮第1项”。不要根据排列位置推测关系。` +
@@ -2241,11 +2236,7 @@
           return (
             beginning +
             "\n前两轮联想：\n" +
-            nodeContext(state.rounds.slice(0, 2).flat()) +
-            "\n\n本轮优先探索：\n" +
-            sourceNodes(2)
-              .map((n) => humanNodeName(n.id) + " · " + n.title)
-              .join("\n") +
+            roundContext(2) +
             "\n\n项目背景：\n" +
             projectContext() +
             `\n\n提出3–5个值得继续探索、彼此不同的机会假设。\n机会可以来自需要、日常仪式、使用障碍、关系、共同参与、愉悦、新视角或真实张力，不必每条都依靠冲突。\n每项说明它从哪里来、为什么可能对人有意义、可能形成什么体验，以及最需要核实的问题。\n短标题建议不超过12字；不要用口号或抽象价值观代替解释。没有证据的判断明确写成假设。没有项目背景时，保留为探索机会，不声称品牌适配或执行条件已经成立。\n来源请写已有联想的名称；名称重复时，注明轮次和序号。` +
@@ -2269,14 +2260,14 @@
           const refs = state.selectedRefs.size
             ? state.refs.filter((r) => state.selectedRefs.has(r.id))
             : state.refs;
+          const ancestors = selectedAncestry(refs).filter((n) => !state.selected.has(n.id));
           return (
             beginning +
             "\n项目背景：\n" +
             projectContext() +
             "\n\n用户选择的联想与机会：\n" +
             nodeContext(allNodes().filter((n) => state.selected.has(n.id))) +
-            "\n\n相关联想的来源记录：\n" +
-            nodeContext(selectedAncestry(refs)) +
+            (ancestors.length ? "\n\n相关联想的来源记录：\n" + nodeContext(ancestors) : "") +
             "\n\n本次选用的参照：\n" +
             referenceContext(refs) +
             `\n\n上一轮 AI 所写的“已查证”，应用并未独立核验。请打开来源复核；无法复核的事实仍标待核验，不能作为已证实的论据。\n提出2–3个核心机制不同的创意方向，每个方向说明：\n1. 面对什么人、什么问题或机会；不确定的动机注明假设。\n2. 一个核心想法，以及它为什么成立。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 同一个想法怎样延伸到至少两个触点；不要把多个执行形式当成一个核心想法。\n5. 借鉴了哪个参照的什么机制，如何形成当前项目自己的表达。\n6. 一个关键假设或制作限制，以及最小验证办法。\n资料缺失就说明缺口，不能把“可执行”当成已证明的结论。不要用抽象词代替动作、关系和机制。\n先把方向解释清楚，再考虑命名或口号；不强行限制在50字内，不强行中英混用。\n用普通中文按方向分组，方便人在对话中阅读、比较和完善。`
