@@ -2265,7 +2265,6 @@
         padding: 16px clamp(14px, 2.4cqi, 28px) 0 0;
       }
       .journey > section + section {
-        border-left: 1px solid var(--paper-line);
         padding-left: clamp(14px, 2cqi, 22px);
       }
       .journey > section > * {
@@ -3323,7 +3322,7 @@
         art.classList.add("cover-orbit--art");
         art.style.setProperty(
           "--cover-mask",
-          `linear-gradient(to bottom, transparent ${top + 4}px, #000 ${top + 48}px, #000 ${floor - 40}px, transparent ${floor - 6}px)`,
+          `linear-gradient(to bottom, transparent ${top + 4}px, #000 ${top + 20}px, #000 ${floor - 120}px, transparent ${floor - 44}px)`,
         );
         art.setAttribute("viewBox", `0 0 ${w} ${h}`);
         marks.setAttribute("viewBox", `0 0 ${w} ${h}`);
@@ -3351,7 +3350,26 @@
           dots: svg("g"),
           notes: svg("g"),
         };
-        Object.values(layers).forEach((g) => art.append(g));
+        const fadeId = "coverFieldFade",
+          fade = svg("linearGradient", {
+            id: fadeId + "Ramp",
+            gradientUnits: "userSpaceOnUse",
+            x1: 0,
+            y1: top + 34,
+            x2: 0,
+            y2: top + 64,
+          }),
+          fadeMask = svg("mask", { id: fadeId, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: w, height: h }),
+          field = svg("g", { mask: `url(#${fadeId})` });
+        fade.append(
+          svg("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0 }),
+          svg("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 1 }),
+        );
+        fadeMask.append(svg("rect", { x: 0, y: 0, width: w, height: h, fill: `url(#${fadeId}Ramp)` }));
+        art.append(svg("defs"));
+        art.firstChild.append(fade, fadeMask);
+        field.append(layers.rings, layers.ticks);
+        art.append(field, layers.spokes, layers.dots, layers.notes);
         const rings = radii.map((r, i) => {
           const ring = svg("ellipse", {
             class: "ring" + (i === 2 ? " ring--outer" : ""),
@@ -3420,10 +3438,10 @@
           dTop = glyphBox.top - box.top,
           corner = 0,
           onGlyph = (p) => {
-            if (p.y < dTop - 4 || p.y > cy + half || p.x > dRight + 4) return false;
+            if (p.y < dTop - 16 || p.y > cy + half || p.x > dRight + 16) return false;
             const ox = dRight - corner,
               oy = dTop + corner;
-            if (p.x > ox && p.y < oy) return Math.hypot(p.x - ox, p.y - oy) < corner + 4;
+            if (p.x > ox && p.y < oy) return Math.hypot(p.x - ox, p.y - oy) < corner + 16;
             return true;
           },
           bend = (a, b) => {
@@ -3431,7 +3449,7 @@
               nx = -(b.y - a.y) / len,
               ny = (b.x - a.x) / len,
               side = nx >= 0 ? 1 : -1;
-            for (let k = 0; k <= 0.5; k += 0.02) {
+            for (let k = 0; k <= 1.2; k += 0.02) {
               const c = {
                 x: (a.x + b.x) / 2 + nx * side * k * len,
                 y: (a.y + b.y) / 2 + ny * side * k * len,
@@ -3470,6 +3488,13 @@
         if (first) {
           first.dot.classList.add("is-path");
           hub.dot.classList.add("is-path");
+        }
+        for (let i = dots.length - 1; i >= 0; i--) {
+          const { dot, ri } = dots[i];
+          if (ri < 2 && !dot.classList.contains("is-path")) {
+            dot.remove();
+            dots.splice(i, 1);
+          }
         }
         const names = ["01 生成图谱", "02 挑选线索", "03 创意发散"],
           topLimit = top + 56,
@@ -5634,6 +5659,18 @@
       setView(state.view === "list" ? "list" : "graph");
       (window.fontsReady || Promise.resolve()).then(() =>
         requestAnimationFrame(() => drawCover(true)),
+      );
+      document.fonts?.ready.then(() =>
+        requestAnimationFrame(() => {
+          const host = $("emptyState"),
+            dot = host.querySelector(".poster-period");
+          if (host.hidden || !dot || !host.style.getPropertyValue("--seed-x")) return;
+          const box = host.getBoundingClientRect(),
+            rect = dot.getBoundingClientRect(),
+            x = rect.left + rect.width / 2 - box.left;
+          if (Math.abs(x - parseFloat(host.style.getPropertyValue("--seed-x"))) > 2)
+            drawCover(false);
+        }),
       );
       let coverSize = "";
       new ResizeObserver(([entry]) => {
