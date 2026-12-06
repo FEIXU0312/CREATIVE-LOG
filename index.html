@@ -3021,7 +3021,7 @@
             hidden
           >
             <div class="panel" id="creativeOverview">
-              <h2>已选线索</h2>
+              <h2>已选线索<span class="optional-note" id="selectedHint" hidden>（再次点击图中线索，可取消）</span></h2>
               <p class="inline-message" id="referenceContextNote" hidden>所选线索已变更，请更新参考后再提炼方向。</p>
               <p class="selection-summary" id="selectedSummary">
                 点击联想，即可选中或取消。
@@ -5300,9 +5300,9 @@
               { duration: 300, easing: EASE_OUT },
             );
         lastSelectionCount = state.selected.size;
-        $("selectedSummary").textContent = state.selected.size
-          ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参考。`
-          : "点击图谱或勾选列表中的联想，即可选中。";
+        $("selectedHint").hidden = !state.selected.size;
+        $("selectedSummary").hidden = !!state.selected.size;
+        $("selectedSummary").textContent = "点击图谱或勾选列表中的联想，即可选中。";
         $("selectedChips").replaceChildren(
           ...allNodes()
             .filter((n) => state.selected.has(n.id))
