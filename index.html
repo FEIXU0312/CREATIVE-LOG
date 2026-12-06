@@ -2991,16 +2991,16 @@
           >
             <div class="panel" id="creativeOverview">
               <h2>已选线索</h2>
-              <p class="inline-message" id="referenceContextNote" hidden>所选线索已变更，请更新参照后再提炼方向。</p>
+              <p class="inline-message" id="referenceContextNote" hidden>所选线索已变更，请更新参考后再提炼方向。</p>
               <p class="selection-summary" id="selectedSummary">
                 点击联想，即可选中或取消。
               </p>
               <div class="chips" id="selectedChips"></div>
             </div>
             <div class="panel" id="refsPanel" hidden>
-              <h2>创意参照</h2>
+              <h2>创意参考</h2>
               <p class="help">
-                参照由 AI
+                参考由 AI
                 提供，应用不会自动核验。请打开来源复核，再决定如何借鉴。
               </p>
               <div class="refs-list" id="refsList"></div>
@@ -3667,7 +3667,7 @@
         if (state.stage === "refs")
           return beginning + "\n\n已选联想或机会：\n" +
             nodeContext(allNodes().filter((n) => state.selected.has(n.id))) + projectSection +
-            "\n\n为所选线索寻找不超过6个真实创意参照。行业不限，以做法和机制的关联为主，不凑数。\n能联网时，优先打开原始来源，核实作品、创作者或品牌、年份和具体做法；只有实际查看且来源支持描述，才能标“已查证”。无法核实则标“待核验”，不要编造作品、效果或链接。\n说明作品做了什么、与哪条线索相关、可借鉴的方法和迁移条件。自己的解读与作品事实分开。\n对应线索使用所选联想的名称，重名时注明轮次和序号。来源附网页标题和完整网址；没有可靠来源就写“未找到”。没有合适案例时，说明缺口。" +
+            "\n\n为所选线索寻找不超过6个真实创意参考。行业不限，以做法和机制的关联为主，不凑数。\n能联网时，优先打开原始来源，核实作品、创作者或品牌、年份和具体做法；只有实际查看且来源支持描述，才能标“已查证”。无法核实则标“待核验”，不要编造作品、效果或链接。\n说明作品做了什么、与哪条线索相关、可借鉴的方法和迁移条件。自己的解读与作品事实分开。\n对应线索使用所选联想的名称，重名时注明轮次和序号。来源附网页标题和完整网址；没有可靠来源就写“未找到”。没有合适案例时，说明缺口。" +
             replyExample("1. （作品或事件名称）\n创作者或品牌：（名称，不确定请注明）\n年份：（年份，不确定请注明）\n对应线索：（所选联想或机会）\n作品做法：（实际做了什么）\n借鉴方法：（可借鉴的具体机制）\n关联：（与所选线索的联系）\n迁移限制：（需要考虑的条件）\n核验：（已查证或待核验）\n来源：（网页标题和完整网址；没有则写未找到）");
         if (state.stage === "synthesis") {
           const refs = state.selectedRefs.size
@@ -3677,8 +3677,8 @@
           return beginning + projectSection +
             "\n\n已选联想与机会：\n" + nodeContext(allNodes().filter((n) => state.selected.has(n.id))) +
             (ancestors.length ? "\n\n相关联想的来源记录：\n" + nodeContext(ancestors) : "") +
-            "\n\n选用的参照：\n" + referenceContext(refs) +
-            "\n\n参照的“已查证”是上一轮 AI 的报告，应用未独立核验。继续复核来源；无法核实的事实保留为待核验。\n基于这些线索和参照，提出2–3个核心思路不同的创意方向。每个方向说明：\n1. 面向谁，回应什么需要或机会；未证实的动机标注为假设。\n2. 核心想法及其成立理由。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 如何在至少两个触点中延展同一个想法。\n5. 借鉴哪个参照的什么方法，如何形成自己的表达。\n6. 关键的不确定性或执行限制，以及最小验证办法。\n资料不足时指出缺口，区分创意判断与已核实事实。写清具体的人、动作和关系，先说明想法，再考虑命名或口号。按方向分组，便于阅读和比较。";
+            "\n\n选用的参考：\n" + referenceContext(refs) +
+            "\n\n参考的“已查证”是上一轮 AI 的报告，应用未独立核验。继续复核来源；无法核实的事实保留为待核验。\n基于这些线索和参考，提出2–3个核心思路不同的创意方向。每个方向说明：\n1. 面向谁，回应什么需要或机会；未证实的动机标注为假设。\n2. 核心想法及其成立理由。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 如何在至少两个触点中延展同一个想法。\n5. 借鉴哪个参考的什么方法，如何形成自己的表达。\n6. 关键的不确定性或执行限制，以及最小验证办法。\n资料不足时指出缺口，区分创意判断与已核实事实。写清具体的人、动作和关系，先说明想法，再考虑命名或口号。按方向分组，便于阅读和比较。";
         }
         return "";
       }
@@ -3686,7 +3686,7 @@
         round1: ["第一轮 · 直觉闪现"],
         round2: ["第二轮 · 继续延伸"],
         round3: ["第三轮 · 发现机会"],
-        refs: ["寻找真实参照"],
+        refs: ["寻找参考"],
         synthesis: ["提炼创意方向"],
         explore: ["挑选线索，继续发散"],
       };
@@ -3762,7 +3762,7 @@
         }
         if (stage === "synthesis" && referencesStale()) {
           activateStage("refs");
-          setStatus("所选线索已变更，请更新参照后再提炼方向。");
+          setStatus("所选线索已变更，请更新参考后再提炼方向。");
           return;
         }
         if (state.stage)
@@ -3805,7 +3805,7 @@
           if (matchMedia("(max-width: 760px)").matches)
             $("workflowHeader").scrollIntoView({ block: "start" });
         } else if (autoCopy) void copyPrompt();
-        else if (stage === "refs" && state.refsReady) setStatus(referencesStale() ? "所选线索已变更，请更新参照。" : "选择参照，继续提炼创意方向。");
+        else if (stage === "refs" && state.refsReady) setStatus(referencesStale() ? "所选线索已变更，请更新参考。" : "选择参考，继续提炼创意方向。");
         else if (contextChanged) setStatus("前置内容已变更，提示词已更新。请粘入对应的新回复。");
         else setStatus("已准备" + STAGE_INFO[stage][0] + "的提示词。");
       }
@@ -3876,7 +3876,7 @@
         $("stageTitle").replaceChildren(
           ...(ri >= 0
             ? [node("span", { class: "step-number" }, `Step ${ri + 1} ·`), document.createTextNode(" " + ROUND_NAMES[ri])]
-            : [document.createTextNode(state.stage === "refs" && state.refsReady ? (referencesStale() ? "更新线索对应的参照" : "挑选参照，提炼方向") : STAGE_INFO[state.stage][0])]),
+            : [document.createTextNode(state.stage === "refs" && state.refsReady ? (referencesStale() ? "更新线索对应的参考" : "挑选参考，提炼方向") : STAGE_INFO[state.stage][0])]),
         );
         const titleText = $("stageTitle").textContent;
         if (titleText !== lastStageTitle && !$("workflowHeader").hidden) {
@@ -3897,7 +3897,7 @@
       function updateActions() {
         const p = $("primaryAction"), s = $("secondaryAction");
         const referenceLabel = state.selected.size
-          ? `为 ${state.selected.size} 条线索寻找参照`
+          ? `为 ${state.selected.size} 条线索寻找参考`
           : "先点选感兴趣的想法";
         p.hidden = false;
         s.hidden = true;
@@ -3913,20 +3913,20 @@
         } else if (state.tab === "selected") {
           if (state.stage === "refs" && !state.refsReady) {
             p.hidden = !$("replyInput").value.trim();
-            p.textContent = (state.refs.length ? "更新" : "生成") + "参照列表";
+            p.textContent = (state.refs.length ? "更新" : "生成") + "参考列表";
             p.onclick = updateFromReply;
           } else if (referencesStale()) {
-            p.textContent = state.selected.size ? "更新所选线索的参照" : "先去挑选线索";
+            p.textContent = state.selected.size ? "更新所选线索的参考" : "先去挑选线索";
             p.onclick = () => state.selected.size ? activateStage("refs") : activateStage("explore");
           } else if (state.stage === "synthesis") {
             p.hidden = true;
           } else if (state.refs.length) {
             p.textContent = state.selectedRefs.size
-              ? `用 ${state.selectedRefs.size} 个参照提炼方向`
-              : "用全部参照提炼方向";
+              ? `用 ${state.selectedRefs.size} 个参考提炼方向`
+              : "用全部参考提炼方向";
             p.onclick = () => activateStage("synthesis");
             s.hidden = !state.selected.size;
-            s.textContent = "重新寻找参照";
+            s.textContent = "重新寻找参考";
             s.onclick = () => activateStage("refs");
           } else if (state.selected.size) {
             p.textContent = referenceLabel;
@@ -4319,7 +4319,7 @@
             );
           throw Error(
             isRefs
-              ? "还没有识别到参照条目。如果 AI 没找到可靠作品，这份回复可以保留在对话中；也可以更换线索后继续查找。"
+              ? "还没有识别到参考条目。如果 AI 没找到可靠作品，这份回复可以保留在对话中；也可以更换线索后继续查找。"
               : "没有识别到编号条目。请保留每项前的 1、2、3 等编号，或把回复改成每行一个编号和联想。",
           );
         }
@@ -4525,7 +4525,7 @@
           ? state.refs.length > 0
           : state.rounds[ri].length > 0;
         const resultLabel = state.stage === "refs"
-          ? "参照列表"
+          ? "参考列表"
           : `${ROUND_LAYERS[ri]} · ${ROUND_NAMES[ri]}`;
         if (state.stage === "refs") {
           state.refs = items;
@@ -5239,7 +5239,7 @@
             );
         lastSelectionCount = state.selected.size;
         $("selectedSummary").textContent = state.selected.size
-          ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参照。`
+          ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参考。`
           : "点击图谱或勾选列表中的联想，即可选中。";
         $("selectedChips").replaceChildren(
           ...allNodes()
@@ -5291,7 +5291,7 @@
               tabindex: 0,
               role: "button",
               "aria-pressed": String(state.selectedRefs.has(r.id)),
-              "aria-label": "选择参照：" + r.title,
+              "aria-label": "选择参考：" + r.title,
               "data-ref": r.id,
             });
             const top = node("div", { class: "ref-topline" });
