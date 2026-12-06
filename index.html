@@ -2956,7 +2956,7 @@
             </div>
             <div class="panel" id="synthesisNote" hidden>
               <p class="help">
-                将提示词交给 AI，继续在对话中比较、完善创意方向。
+                复制给 AI 后，它会先找真实参考，再提出 2–3 个创意方向。接下来直接在对话里追问、比较、深化，不用再回到这里。
               </p>
             </div>
             </div>
@@ -3639,7 +3639,7 @@
           .join("\n\n");
       }
       function buildPrompt() {
-        const base = state.stage === "round1" ? "" : ["refs", "synthesis"].includes(state.stage)
+        const base = state.stage === "round1" ? "" : state.stage === "refs"
           ? "用自然、具体的中文，作品名可保留原文。\n\n"
           : "用自然、具体的中文。\n\n";
         const beginning = base + "起始词语：" + state.seed;
@@ -3667,27 +3667,17 @@
         if (state.stage === "refs")
           return beginning + "\n\n已选联想或机会：\n" +
             nodeContext(allNodes().filter((n) => state.selected.has(n.id))) + projectSection +
-            "\n\n为所选线索寻找不超过6个真实创意参考。行业不限，以做法和机制的关联为主，不凑数。\n能联网时，优先打开原始来源，核实作品、创作者或品牌、年份和具体做法；只有实际查看且来源支持描述，才能标“已查证”。无法核实则标“待核验”，不要编造作品、效果或链接。\n说明作品做了什么、与哪条线索相关、可借鉴的方法和迁移条件。自己的解读与作品事实分开。\n对应线索使用所选联想的名称，重名时注明轮次和序号。来源附网页标题和完整网址；没有可靠来源就写“未找到”。没有合适案例时，说明缺口。" +
-            replyExample("1. （作品或事件名称）\n创作者或品牌：（名称，不确定请注明）\n年份：（年份，不确定请注明）\n对应线索：（所选联想或机会）\n作品做法：（实际做了什么）\n借鉴方法：（可借鉴的具体机制）\n关联：（与所选线索的联系）\n迁移限制：（需要考虑的条件）\n核验：（已查证或待核验）\n来源：（网页标题和完整网址；没有则写未找到）");
-        if (state.stage === "synthesis") {
-          const refs = state.selectedRefs.size
-            ? state.refs.filter((r) => state.selectedRefs.has(r.id))
-            : state.refs;
-          const ancestors = selectedAncestry(refs).filter((n) => !state.selected.has(n.id));
-          return beginning + projectSection +
-            "\n\n已选联想与机会：\n" + nodeContext(allNodes().filter((n) => state.selected.has(n.id))) +
-            (ancestors.length ? "\n\n相关联想的来源记录：\n" + nodeContext(ancestors) : "") +
-            "\n\n选用的参考：\n" + referenceContext(refs) +
-            "\n\n参考的“已查证”是上一轮 AI 的报告，应用未独立核验。继续复核来源；无法核实的事实保留为待核验。\n基于这些线索和参考，提出2–3个核心思路不同的创意方向。每个方向说明：\n1. 面向谁，回应什么需要或机会；未证实的动机标注为假设。\n2. 核心想法及其成立理由。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 如何在至少两个触点中延展同一个想法。\n5. 借鉴哪个参考的什么方法，如何形成自己的表达。\n6. 关键的不确定性或执行限制，以及最小验证办法。\n资料不足时指出缺口，区分创意判断与已核实事实。写清具体的人、动作和关系，先说明想法，再考虑命名或口号。按方向分组，便于阅读和比较。";
-        }
+            "\n\n分两部分完成：先为所选线索寻找真实创意参考，再基于线索和参考提出创意方向。" +
+            "\n\n一、创意参考\n寻找不超过6个真实创意参考。行业不限，以做法和机制的关联为主，不凑数。\n能联网时，优先打开原始来源，核实作品、创作者或品牌、年份和具体做法；只有实际查看且来源支持描述，才能标“已查证”。无法核实则标“待核验”，不要编造作品、效果或链接。\n每个参考写明：作品或事件名称、创作者或品牌、年份、对应哪条线索、作品实际做了什么、可借鉴的具体机制、迁移时要考虑的条件、核验状态，以及来源（网页标题和完整网址；没有可靠来源就写“未找到”）。自己的解读与作品事实分开。对应线索使用所选联想的名称，重名时注明轮次和序号。没有合适案例时，说明缺口。" +
+            "\n\n二、创意方向\n基于这些线索和参考，提出2–3个核心思路不同的创意方向。每个方向说明：\n1. 面向谁，回应什么需要或机会；未证实的动机标注为假设。\n2. 核心想法及其成立理由。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 如何在至少两个触点中延展同一个想法。\n5. 借鉴哪个参考的什么方法，如何形成自己的表达。\n6. 关键的不确定性或执行限制，以及最小验证办法。\n资料不足时指出缺口，区分创意判断与已核实事实。写清具体的人、动作和关系，先说明想法，再考虑命名或口号。按方向分组，便于阅读和比较。" +
+            (project ? "" : "\n未提供项目背景，请把方向保留为探索假设，不判断品牌适配或执行可行性。");
         return "";
       }
       const STAGE_INFO = {
         round1: ["第一轮 · 直觉闪现"],
         round2: ["第二轮 · 继续延伸"],
         round3: ["第三轮 · 发现机会"],
-        refs: ["寻找参考"],
-        synthesis: ["提炼创意方向"],
+        refs: ["寻找参考，提炼方向"],
         explore: ["挑选线索，继续发散"],
       };
       function regeneratePrompt(notify = false) {
@@ -3742,7 +3732,11 @@
             }),
           );
           $("copyButton").replaceChildren(check, document.createTextNode("已复制"));
-          setStatus("提示词已复制。粘贴给 AI，再把完整回复带回来。");
+          setStatus(
+            state.stage === "refs"
+              ? "提示词已复制。粘贴给 AI，在对话里继续追问、比较和深化创意方向。"
+              : "提示词已复制。粘贴给 AI，再把完整回复带回来。",
+          );
         } else {
           $("promptText").focus();
           $("promptText").select();
@@ -3760,11 +3754,6 @@
           setStatus("先从图中点选想继续的想法。");
           return;
         }
-        if (stage === "synthesis" && referencesStale()) {
-          activateStage("refs");
-          setStatus("所选线索已变更，请更新参考后再提炼方向。");
-          return;
-        }
         if (state.stage)
           state.replyDrafts[state.stage] = $("replyInput").value;
         if (state.promptDrafts[state.stage])
@@ -3774,8 +3763,7 @@
         const stageChanged = state.stage !== stage;
         state.stage = stage;
         if (STAGES.includes(stage)) state.generationStage = stage;
-        if (["refs", "synthesis"].includes(stage)) state.creativeStage = stage;
-        if (stage === "refs" && !resume) state.refsReady = false;
+        if (stage === "refs") state.creativeStage = stage;
         if (stage === "explore") state.activeNode = null;
         state.editingSeed = false;
         $("seedInput").value = state.seed;
@@ -3796,7 +3784,7 @@
         renderStage();
         renderSelections();
         const tabBefore = state.tab;
-        switchTab(stage === "explore" ? "detail" : ["refs", "synthesis"].includes(stage) ? "selected" : "current");
+        switchTab(stage === "explore" ? "detail" : stage === "refs" ? "selected" : "current");
         if (stageChanged && state.tab === tabBefore) enter($("panel-" + state.tab));
         if (stage === "explore") {
           tweenViewport(1, { x: 0, y: 0 });
@@ -3805,8 +3793,7 @@
           if (matchMedia("(max-width: 760px)").matches)
             $("workflowHeader").scrollIntoView({ block: "start" });
         } else if (autoCopy) void copyPrompt();
-        else if (stage === "refs" && state.refsReady) setStatus(referencesStale() ? "所选线索已变更，请更新参考。" : "选择参考，继续提炼创意方向。");
-        else if (contextChanged) setStatus("前置内容已变更，提示词已更新。请粘入对应的新回复。");
+        else if (contextChanged) setStatus(stage === "refs" ? "所选线索已变更，提示词已更新。" : "前置内容已变更，提示词已更新。请粘入对应的新回复。");
         else setStatus("已准备" + STAGE_INFO[stage][0] + "的提示词。");
       }
       function startRound(ri, autoCopy = false, commitSeed = false) {
@@ -3845,18 +3832,18 @@
       }
       function renderStage() {
         const has = !!state.stage;
-        const creative = ["refs", "synthesis"].includes(state.stage);
+        const creative = state.stage === "refs";
         const target = creative ? $("panel-selected") : $("panel-current");
         if ($("aiWorkbench").parentElement !== target)
           target.insertBefore($("aiWorkbench"), creative ? $("refsPanel") : $("resetPanel"));
-        const hasPrompt = has && state.stage !== "explore" && !(state.stage === "refs" && state.refsReady);
+        const hasPrompt = has && state.stage !== "explore";
         $("aiWorkbench").hidden = !hasPrompt;
         $("stagePanel").hidden = !hasPrompt || state.stage === "round1";
         $("promptPanel").hidden = !hasPrompt;
-        $("replyPanel").hidden = !hasPrompt || state.stage === "synthesis";
-        $("synthesisNote").hidden = state.stage !== "synthesis";
+        $("replyPanel").hidden = !hasPrompt || creative;
+        $("synthesisNote").hidden = !creative;
         $("routeField").hidden = state.stage !== "round2";
-        $("contextDetails").hidden = !["round3", "refs", "synthesis"].includes(
+        $("contextDetails").hidden = !["round3", "refs"].includes(
           state.stage,
         );
         renderDetail();
@@ -3911,23 +3898,8 @@
           p.onclick = () => activateStage("refs");
           if (!state.selected.size) note = "点击图中的想法，或在列表中勾选。";
         } else if (state.tab === "selected") {
-          if (state.stage === "refs" && !state.refsReady) {
-            p.hidden = !$("replyInput").value.trim();
-            p.textContent = (state.refs.length ? "更新" : "生成") + "参考列表";
-            p.onclick = updateFromReply;
-          } else if (referencesStale()) {
-            p.textContent = state.selected.size ? "更新所选线索的参考" : "先去挑选线索";
-            p.onclick = () => state.selected.size ? activateStage("refs") : activateStage("explore");
-          } else if (state.stage === "synthesis") {
+          if (state.stage === "refs" && state.selected.size) {
             p.hidden = true;
-          } else if (state.refs.length) {
-            p.textContent = state.selectedRefs.size
-              ? `用 ${state.selectedRefs.size} 个参考提炼方向`
-              : "用全部参考提炼方向";
-            p.onclick = () => activateStage("synthesis");
-            s.hidden = !state.selected.size;
-            s.textContent = "重新寻找参考";
-            s.onclick = () => activateStage("refs");
           } else if (state.selected.size) {
             p.textContent = referenceLabel;
             p.onclick = () => activateStage("refs");
@@ -5445,9 +5417,6 @@
         const ri = currentRound();
         if (state.stage === "explore") activateStage(state.generationStage);
         else if (ri > 0) startRound(ri - 1);
-        else if (state.stage === "synthesis") {
-          activateStage("refs", false, true);
-        }
         else if (state.stage === "refs")
           activateStage(
             state.referenceOrigin ||
