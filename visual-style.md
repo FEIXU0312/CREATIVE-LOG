@@ -1,6 +1,6 @@
 ---
 name: "Creative Log · Ink / Paper / Acid"
-version: "1.3"
+version: "1.4"
 style_prompt_short: >
   以米白创作画布、黑色操作栏和荧光绿建立鲜明的创意工具界面。
   大写实心／镂空字排负责开场，清楚的文字、关系线与选中状态贯穿实际操作。
@@ -10,8 +10,11 @@ style_prompt_full: >
   list view and workspace toolbar. Use ink #0D0C09 and near-black #11100D for the
   header and operating rail, with acid #C2ED30 reserved for identity, primary actions,
   selected text and opportunity nodes. The opening is a real typographic composition:
-  A WORLD / STARTS WITH / A WORD., in Syne 800: WORLD is smaller and outlined,
-  WORD is the largest solid form. Keep sentence reading order. Below it, show three
+  A WORLD / STARTS WITH / A WORD.: A WORLD in solid Syne 800, STARTS WITH as small
+  letter-spaced Space Grotesk with a hairline, A WORD. as the largest solid form close
+  to full canvas width. The acid full stop is the seed: a fine drafting-sheet orbit with
+  the working map's three-ring geometry grows from it, cropped by the canvas edges.
+  No outlined text-stroke type. Keep sentence reading order. Below it, show three
   tasks that exactly match the sidebar tabs: Generate Map, Choose Clues, Creative
   Exploration. Nest Input a Word / Give to AI / Paste the Reply under Generate Map
   only, in regular weight, with the three-round note directly after Paste the Reply;
@@ -57,7 +60,7 @@ colors:
       hex: "#6B6458"
       role: "浅底上的说明、字段名和来源信息"
 typography:
-  display: "Syne 800；WORLD 为小型镂空辅助，WORD 为 32–96px 实心主角；START 与署名等宽框内适配字号"
+  display: "Syne 800；A WORLD 实心 26–60px，A WORD. 实心 46–150px（约12cqi）；不用 text-stroke 镂空字（Syne 轮廓重叠会露出交叉线）；START 与署名等宽框内适配字号"
   reading: "Noto Sans SC 14px，正文与编辑内容行高约1.8–1.85，保留正常阅读尺寸"
   labels: "问题与字段14px/500较亮；主题24px/700、阶段20px/700、重复条目16px/700；功能提示12px，编号与年份11px"
   placeholders: "全部12px/400，灰色#969083；与问题14px/500形成明确主次。示例用全角例如：，列举用顿号，末尾不加句号"
@@ -71,7 +74,8 @@ layout:
   action: "主操作统一14px/500、44px高，靠颜色和位置承担优先级；轻量复制/清空12px。按阶段区分生成/更新层次；待回复非空只显示本次生成动作"
   list: "轮次标题停驻于滚动区上沿，行标题与定位留有避让距离；字段标签与正文对齐"
   selection_detail: "查看已选线索用荧光绿文字与左箭头，轻量但明确可点；正文后分隔留白，选择状态用小标签/勾选图形，取消提示另起一行用较轻灰字"
-  opening: "首页与右侧三个任务一一对应；桌面三列等宽、分隔线等长；生成图谱下属紧凑的输入/交给AI/粘贴三步及共三轮注释；挑选和发散两段说明字距0.06em；小屏按任务层级重排"
+  opening: "封面结构：顶部一句中文说明＋细线；中段为以荧光绿句号为圆心的轨道底图（三圈椭圆、刻度、19个以内节点、圈注01直觉闪现/02继续延伸/03发现机会），在说明线下方与任务栏上方渐隐，节点避开标题；底部三任务为编辑式索引（墨线起头、细竖线分栏、01/02/03 Space Grotesk 编号）。不放 FIG 等无信息装饰编号，三轮名称只在轨道圈注出现一次。种子处有暖光，四角套准线与图谱画布共用。520px 以下任务改单列索引行"
+  seed_examples: "输入框下“或者从这些词开始”：钥匙／便利店／倒计时／散场／回声，由具体到抽象覆盖物件、城市空间、节奏、时刻、感知；点击只填入不提交，不与占位例词重复。首页不放隐私或技术说明"
   input: "咖啡作为示例；输入框和 START 同为40px高；START 外框与署名字宽相等、右沿对齐"
   interaction_feedback: "桌面分隔线常态荧光绿，保留拖动调宽；START 常态黑底绿字，按下时整块荧光绿、文字黑色"
   continuity: "页签返回恢复原工作位置及同一上下文的提示词/回复草稿；上下文变更重新生成提示词并清除失效回复；线索改变后旧参照须更新再提炼方向"
@@ -79,6 +83,10 @@ layout:
 motion:
   selection: "选中填色与文字同步切换，不做造成低对比中间态的填色过渡"
   focus: "只强调真实来源；不添加持续呼吸、漂浮和无意义入场效果"
+  tokens: "--ease-out cubic-bezier(0.22,1,0.36,1)；按压120ms、状态220ms、滑移340ms、显现860ms；不用回弹"
+  opening: "字体就绪（最多等1.5s）后才播放：三行字遮罩上升→句号落下→任务墨线画出→轨道自种子画开、节点按轮次出现。每次进入首页只播一次"
+  working: "新节点从来源位置按顺时针长出、连线同步画出；选中时一圈涟漪560ms；缩放/适应平滑过渡；页签指示线与图谱/列表底块滑动；计数跳动；详情分块依次淡入；列表选中像荧光笔划过"
+  reduced: "prefers-reduced-motion 下全部直接到终态"
 ---
 
 ## 成品判断

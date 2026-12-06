@@ -5,10 +5,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>CREATIVE LOG · 创意FEI行记</title>
     <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        var root = document.documentElement;
+        if (!document.fonts || !document.fonts.load) {
+          window.fontsReady = Promise.resolve();
+          return;
+        }
+        root.classList.add("fonts-pending");
+        var done = function () {
+          root.classList.remove("fonts-pending");
+        };
+        window.fontsReady = Promise.race([
+          Promise.all([
+            document.fonts.load('800 1em "Syne"'),
+            document.fonts.load('700 1em "Noto Sans SC"', "生成图谱"),
+            document.fonts.load('500 1em "Space Grotesk"'),
+          ]),
+          new Promise(function (resolve) {
+            setTimeout(resolve, 1500);
+          }),
+        ]).then(done, done);
+      })();
+    </script>
     <style>
       :root {
         --dark: #0d0c09;
@@ -1878,6 +1903,785 @@
           gap: 10px;
         }
       }
+      /* 2026-12-06 detail and motion pass: one motion vocabulary, played once per change. */
+      :root {
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-inout: cubic-bezier(0.7, 0, 0.3, 1);
+        --t-press: 120ms;
+        --t-state: 220ms;
+        --t-glide: 340ms;
+        --t-reveal: 860ms;
+        --vs-width: 64px;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.05 0 0 0 0 0.04 0 0 0 0 0.02 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+      }
+      .workspace,
+      .workspace-toolbar,
+      .map-viewport,
+      .list-view,
+      .list-group h2 {
+        background: var(--paper) var(--grain) repeat;
+        background-attachment: fixed;
+      }
+      .workspace-toolbar {
+        border-bottom-color: #d3cab9;
+      }
+      .zoom-label,
+      .tab-count,
+      .list-index,
+      .list-count,
+      .step-number {
+        font-variant-numeric: tabular-nums;
+      }
+      .btn,
+      .copy-button,
+      .text-button,
+      .parent-button,
+      .chip,
+      .ref-card {
+        transition:
+          background-color var(--t-press) ease,
+          border-color var(--t-state) ease,
+          color var(--t-state) ease,
+          transform var(--t-press) var(--ease-out);
+      }
+      .btn:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+      input[type="text"],
+      textarea,
+      select {
+        transition: border-color var(--t-state) ease, background-color var(--t-state) ease;
+      }
+      input[type="text"]:hover,
+      textarea:hover {
+        border-color: #8d8677;
+      }
+      .side-actions .next-stage::after {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 10px;
+        margin-left: 10px;
+        vertical-align: -1px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 10'%3E%3Cpath d='M1 5h11M8.5 1.5 12 5l-3.5 3.5' fill='none' stroke='%230d0c09' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        transition: transform var(--t-glide) var(--ease-out);
+      }
+      .side-actions .next-stage:hover::after {
+        transform: translateX(4px);
+      }
+      /* Cover: the acid full stop is the seed. A drafting-sheet orbit grows out of it,
+         using the same three-ring geometry as the working map. */
+      @keyframes cl-rise {
+        from {
+          opacity: 0;
+          transform: translateY(0.42em);
+          clip-path: inset(0 -4% 100% -4%);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          clip-path: inset(-30% -4% -30% -4%);
+        }
+      }
+      @keyframes cl-fade-up {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes cl-line {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      @keyframes cl-period {
+        from {
+          opacity: 0;
+          transform: translateY(-0.5em) scale(0.4);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .empty-state {
+        padding: 0;
+        overflow: hidden;
+        background: radial-gradient(
+          ellipse 52% 58% at var(--seed-x, 86%) var(--seed-y, 68%),
+          rgba(255, 251, 241, 0.78),
+          rgba(255, 251, 241, 0) 72%
+        );
+      }
+      .cover-orbit {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .cover-orbit--art {
+        -webkit-mask-image: var(--cover-mask);
+        mask-image: var(--cover-mask);
+      }
+      .cover-orbit .ring {
+        fill: none;
+        stroke: #807767;
+        stroke-opacity: 0.46;
+        stroke-width: 1;
+      }
+      .cover-orbit .ring--outer {
+        stroke-dasharray: 1 5;
+        stroke-opacity: 0.7;
+      }
+      .cover-orbit .tick,
+      .cover-orbit .spoke,
+      .cover-orbit .mark {
+        stroke: #807767;
+        stroke-width: 1;
+        fill: none;
+      }
+      .cover-orbit .tick {
+        stroke-opacity: 0.42;
+      }
+      .cover-orbit .spoke {
+        stroke-opacity: 0.4;
+      }
+      .cover-orbit .mark {
+        stroke: var(--ink);
+        stroke-opacity: 0.55;
+      }
+      .cover-orbit .cross {
+        stroke: var(--ink);
+        stroke-width: 1;
+      }
+      .cover-orbit .dot {
+        stroke-width: 1;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .cover-orbit .dot--0 {
+        fill: #fbf7ee;
+        stroke: #807767;
+      }
+      .cover-orbit .dot--1 {
+        fill: #e8ddc8;
+        stroke: #a8854e;
+      }
+      .cover-orbit .dot--2 {
+        fill: var(--acid);
+        stroke: var(--ink);
+      }
+      .cover-orbit text {
+        font: 500 10px/1 "Space Grotesk", "Noto Sans SC", sans-serif;
+        letter-spacing: 0.08em;
+        fill: var(--paper-muted);
+      }
+      .cover-orbit .seed-label {
+        fill: #52650e;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+      }
+      .empty-content {
+        position: absolute;
+        inset: clamp(20px, 4cqi, 46px) clamp(20px, 4.8cqi, 58px)
+          clamp(18px, 3.4cqi, 38px);
+        width: auto;
+        max-width: none;
+        margin: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto auto;
+        align-items: stretch;
+        text-align: left;
+        pointer-events: none;
+      }
+      .cover-meta {
+        position: relative;
+        display: flex;
+        align-items: baseline;
+        padding-bottom: 12px;
+        font: 400 12px/1.4 var(--font-zh);
+        letter-spacing: 0.12em;
+        color: var(--paper-muted);
+        animation: cl-fade-up 620ms var(--ease-out) 80ms both;
+      }
+      .cover-meta::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: var(--paper-line);
+        transform-origin: left center;
+        animation: cl-line 1100ms var(--ease-out) 120ms both;
+      }
+      .empty-content h1 {
+        grid-row: 3;
+        margin: 0 0 clamp(26px, 4.4cqi, 50px);
+        line-height: 1;
+        color: var(--ink);
+      }
+      .cover-world,
+      .cover-bridge,
+      .cover-word {
+        display: block;
+        white-space: nowrap;
+        animation: cl-rise var(--t-reveal) var(--ease-out) both;
+      }
+      .cover-world {
+        font: 800 clamp(26px, 5.4cqi, 60px) / 0.92 var(--font-head);
+        letter-spacing: -0.03em;
+        animation-delay: 140ms;
+      }
+      .cover-bridge {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: clamp(12px, 1.8cqi, 20px) 0 clamp(6px, 1cqi, 12px);
+        font: 500 clamp(10px, 1.05cqi, 12px) / 1 var(--font-body);
+        letter-spacing: 0.34em;
+        color: var(--paper-muted);
+        animation-delay: 300ms;
+        animation-duration: 640ms;
+      }
+      .cover-bridge::after {
+        content: "";
+        width: clamp(36px, 7cqi, 88px);
+        height: 1px;
+        background: currentColor;
+      }
+      .cover-word {
+        font: 800 clamp(46px, 12.2cqi, 150px) / 0.84 var(--font-head);
+        letter-spacing: -0.045em;
+        animation-delay: 380ms;
+        animation-duration: 1000ms;
+      }
+      .poster-period {
+        display: inline-block;
+        width: 0.17em;
+        height: 0.17em;
+        margin-left: 0.05em;
+        overflow: hidden;
+        color: transparent;
+        line-height: 0;
+        vertical-align: baseline;
+        background: var(--acid);
+        box-shadow: inset 0 0 0 max(1px, 0.012em) var(--ink);
+        -webkit-text-stroke: 0;
+        transform-origin: 50% 100%;
+        animation: cl-period 520ms var(--ease-out) 1060ms both;
+      }
+      .journey {
+        grid-row: 4;
+        position: relative;
+        gap: 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        pointer-events: auto;
+      }
+      .journey::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--ink);
+        transform-origin: left center;
+        animation: cl-line 1000ms var(--ease-out) 640ms both;
+      }
+      .journey > section {
+        border-top: 0;
+        padding: 16px clamp(14px, 2.4cqi, 28px) 0 0;
+      }
+      .journey > section + section {
+        border-left: 1px solid var(--paper-line);
+        padding-left: clamp(14px, 2cqi, 22px);
+      }
+      .journey > section > * {
+        animation: cl-fade-up 620ms var(--ease-out) both;
+      }
+      .journey > section:nth-child(1) > * { animation-delay: 820ms; }
+      .journey > section:nth-child(2) > * { animation-delay: 900ms; }
+      .journey > section:nth-child(3) > * { animation-delay: 980ms; }
+      .journey h2 {
+        gap: 12px;
+        margin: 0 0 10px;
+        font-size: clamp(15px, 1.7cqi, 18px);
+      }
+      .journey-number {
+        font: 500 11px/1 var(--font-body);
+        letter-spacing: 0.06em;
+        color: var(--paper-muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .journey p,
+      .journey .howto-label {
+        font-size: 12.5px;
+      }
+      @container (max-width: 760px) {
+        .journey {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .journey > section {
+          padding-right: 12px;
+        }
+        .journey > section:nth-child(2) {
+          border-left: 0;
+          padding-left: 0;
+          border-top: 1px solid var(--paper-line);
+        }
+        .journey > section:nth-child(3) {
+          border-top: 1px solid var(--paper-line);
+        }
+      }
+      @container (max-width: 520px) {
+        .journey {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .journey > section,
+        .journey > section + section,
+        .journey > section:nth-child(2),
+        .journey > section:nth-child(3) {
+          display: grid;
+          grid-template-columns: 104px minmax(0, 1fr);
+          align-items: baseline;
+          gap: 0 8px;
+          padding: 11px 0 0;
+          border-left: 0;
+        }
+        .journey > section + section {
+          margin-top: 10px;
+          border-top: 1px solid var(--paper-line);
+        }
+        .journey h2 {
+          margin: 0;
+          gap: 8px;
+          font-size: 14px;
+        }
+        .journey p,
+        .journey .howto-label {
+          font-size: 12px;
+          line-height: 1.7;
+          letter-spacing: 0;
+        }
+        .journey .howto {
+          margin: 0;
+          gap: 2px 0;
+        }
+      }
+      .seed-examples {
+        margin-top: 24px;
+      }
+      .seed-examples-label {
+        display: block;
+        margin-bottom: 12px;
+        font: 400 12px/1 var(--font-zh);
+        color: var(--dim);
+      }
+      .seed-examples-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .seed-example {
+        height: 32px;
+        padding: 0 13px;
+        border: 1px solid var(--border);
+        border-radius: 2px;
+        background: transparent;
+        color: var(--cream);
+        font: 400 13px/1 var(--font-zh);
+        cursor: pointer;
+        transition:
+          border-color var(--t-state) ease,
+          color var(--t-state) ease,
+          transform var(--t-press) ease;
+      }
+      .seed-example:hover {
+        border-color: var(--acid);
+        color: var(--acid);
+      }
+      .seed-example:active {
+        transform: translateY(1px);
+      }
+      .seed-example:focus-visible {
+        outline: 2px solid var(--acid);
+        outline-offset: 2px;
+      }
+      /* Hold the opening on its first frame until the display face arrives (max 1.5s). */
+      .fonts-pending .empty-content,
+      .fonts-pending .empty-content *,
+      .fonts-pending .empty-content *::before,
+      .fonts-pending .empty-content *::after {
+        animation-play-state: paused !important;
+      }
+      .fonts-pending .cover-orbit {
+        opacity: 0;
+      }
+      /* The working map keeps the cover's drafting sheet: corner marks and warm light at the seed. */
+      .map-viewport {
+        --mark: rgba(13, 12, 9, 0.45);
+        background:
+          radial-gradient(ellipse 48% 54% at 50% 50%, rgba(255, 251, 241, 0.62), rgba(255, 251, 241, 0) 72%),
+          var(--paper) var(--grain) repeat;
+      }
+      .map-viewport::after {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        pointer-events: none;
+        background:
+          linear-gradient(var(--mark), var(--mark)) left top / 12px 1px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) left top / 1px 12px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) right top / 12px 1px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) right top / 1px 12px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) left bottom / 12px 1px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) left bottom / 1px 12px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) right bottom / 12px 1px no-repeat,
+          linear-gradient(var(--mark), var(--mark)) right bottom / 1px 12px no-repeat;
+      }
+      .fonts-pending .logo-en {
+        opacity: 0;
+      }
+      .logo-en {
+        transition: opacity var(--t-glide) ease;
+      }
+      /* Map: hover lifts one circle, focus dims the rest; a persistent selection never fades. */
+      .map-node {
+        transition: opacity var(--t-state) var(--ease-out);
+      }
+      .map-node circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          transform var(--t-glide) var(--ease-out),
+          stroke-width var(--t-state) var(--ease-out);
+      }
+      .map-node:hover circle,
+      .map-node:focus-visible circle {
+        transform: scale(1.05);
+      }
+      .map-node.is-dim {
+        opacity: 0.26;
+      }
+      .map-node.is-selected.is-dim {
+        opacity: 1;
+      }
+      .map-node[data-round="2"] text {
+        font-weight: 700;
+      }
+      .map-edge {
+        transition:
+          opacity var(--t-state) var(--ease-out),
+          stroke var(--t-state) ease,
+          stroke-width var(--t-state) ease;
+      }
+      .map-edge.is-dim {
+        opacity: 0.16;
+      }
+      #mapCenter {
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      .select-ring {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 1.5;
+        pointer-events: none;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      #guideRings ellipse {
+        stroke: #7c7465;
+        stroke-opacity: 0.2;
+      }
+      /* Legend swatches are the nodes themselves, not unrelated dots. */
+      .legend i,
+      .legend span:first-child i,
+      .legend span:nth-child(2) i,
+      .legend span:nth-child(3) i {
+        width: 10px;
+        height: 10px;
+        border: 1px solid #746c5e;
+        background: #fbf8ef;
+      }
+      .legend span:nth-child(2) i {
+        border-color: #8b6839;
+        background: #e8ddc8;
+      }
+      .legend span:nth-child(3) i {
+        border-color: #52650e;
+        background: var(--acid);
+      }
+      .legend span {
+        gap: 8px;
+      }
+      /* View switch: one ink block glides between the two views. */
+      .view-switch {
+        position: relative;
+        isolation: isolate;
+      }
+      .view-switch::before {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        top: 2px;
+        bottom: 2px;
+        left: 2px;
+        width: var(--vs-width);
+        background: var(--ink);
+        transition: transform var(--t-glide) var(--ease-out);
+      }
+      .view-switch[data-view="list"]::before {
+        transform: translateX(calc(var(--vs-width) + 3px));
+      }
+      .view-switch button {
+        position: relative;
+        z-index: 1;
+        width: var(--vs-width);
+        padding-inline: 0;
+        transition: color var(--t-state) var(--ease-out);
+      }
+      .view-switch button[aria-pressed="true"] {
+        background: transparent;
+      }
+      .view-switch button[aria-pressed="false"]:hover {
+        color: var(--ink);
+      }
+      /* Task tabs: numbered like the opening, one acid rule slides to the current task. */
+      .tabs {
+        position: relative;
+      }
+      .tabs button {
+        transition: color var(--t-state) ease;
+      }
+      .tabs button:hover {
+        color: var(--cream);
+      }
+      .tabs.has-indicator button[aria-selected="true"] {
+        border-bottom-color: transparent;
+      }
+      .tab-index {
+        margin-right: 7px;
+        font: 500 11px/1 var(--font-body);
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--dim);
+        transition: color var(--t-state) ease;
+      }
+      .tabs button[aria-selected="true"] .tab-index {
+        color: var(--cream);
+      }
+      .tab-indicator {
+        position: absolute;
+        left: 0;
+        bottom: -1px;
+        width: 1px;
+        height: 2px;
+        background: var(--acid);
+        transform-origin: left center;
+        pointer-events: none;
+      }
+      .tab-indicator.is-ready {
+        transition: transform var(--t-glide) var(--ease-out);
+      }
+      .tab-count {
+        display: inline-block;
+      }
+      .workflow-progress span,
+      .workflow-progress .is-current,
+      .workflow-progress .is-complete {
+        position: relative;
+        overflow: hidden;
+        background: #494437;
+      }
+      .workflow-progress span::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--acid);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition:
+          transform 620ms var(--ease-out),
+          background-color var(--t-state) ease;
+      }
+      .workflow-progress .is-current::after {
+        transform: scaleX(1);
+      }
+      .workflow-progress .is-complete::after {
+        transform: scaleX(1);
+        background: #929d69;
+      }
+      .disclosure-chevron {
+        transition: transform var(--t-glide) var(--ease-out);
+      }
+      details[open] > .context-fields {
+        animation: cl-fade-up 360ms var(--ease-out) both;
+      }
+      .copy-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .copy-button svg {
+        width: 12px;
+        height: 12px;
+        flex-shrink: 0;
+      }
+      .copy-button .check-path {
+        stroke-dasharray: 16;
+        stroke-dashoffset: 16;
+        animation: cl-draw 380ms var(--ease-out) 40ms forwards;
+      }
+      @keyframes cl-draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      footer {
+        overflow: hidden;
+      }
+      .status-dot {
+        transition: transform var(--t-glide) var(--ease-out);
+      }
+      /* List: an editorial index. Selection is marked like a highlighter on paper. */
+      .list-group {
+        max-width: 960px;
+      }
+      .list-row {
+        position: relative;
+        grid-template-columns: 22px 40px minmax(0, 1fr);
+        gap: 14px;
+        padding-inline: 12px;
+        transition: background-color var(--t-state) ease;
+      }
+      .list-row::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 14px;
+        bottom: 14px;
+        width: 2px;
+        background: var(--ink);
+        transform: scaleY(0);
+        transform-origin: center top;
+        transition: transform var(--t-glide) var(--ease-out);
+      }
+      .list-row:hover {
+        background-color: rgba(13, 12, 9, 0.035);
+      }
+      .list-row:hover::before,
+      .list-row.is-selected::before {
+        transform: scaleY(1);
+      }
+      .list-index {
+        padding-top: 4px;
+        font: 500 12px/1.6 var(--font-body);
+        letter-spacing: 0.04em;
+        color: var(--paper-muted);
+      }
+      .list-row.is-selected .list-index {
+        color: var(--ink);
+      }
+      .node-title-text {
+        background: linear-gradient(var(--acid), var(--acid)) 0 88% / 0% 42% no-repeat;
+        transition: background-size 460ms var(--ease-out);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+        padding-inline: 2px;
+        margin-inline: -2px;
+      }
+      .list-row.is-selected .node-title-text {
+        background-size: 100% 42%;
+      }
+      .list-row.is-marking .node-title-text {
+        animation: cl-mark 520ms var(--ease-out);
+      }
+      @keyframes cl-mark {
+        from {
+          background-size: 0% 42%;
+        }
+      }
+      .list-view .node-title:hover {
+        text-decoration: none;
+      }
+      .list-view .node-title:hover .node-title-text {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+      }
+      .node-check {
+        appearance: none;
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        margin: 4px 0 0;
+        border: 1.25px solid var(--ink);
+        border-radius: 2px;
+        background: transparent center / 12px no-repeat;
+        cursor: pointer;
+        transition: background-color var(--t-press) ease;
+      }
+      .node-check:hover {
+        background-color: rgba(13, 12, 9, 0.06);
+      }
+      .node-check:checked {
+        background-color: var(--ink);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.2 6.2 4.8 8.7 9.8 3.4' fill='none' stroke='%23c2ed30' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        animation: cl-pop 240ms var(--ease-out);
+      }
+      .node-check:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+      @keyframes cl-pop {
+        from {
+          transform: scale(0.8);
+        }
+      }
+      .parent-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .parent-button:hover {
+        border-color: var(--acid);
+        color: var(--acid);
+      }
+      .ref-card {
+        position: relative;
+      }
+      .ref-card:hover {
+        border-color: #8f8875;
+      }
+      .ref-card.is-selected::before {
+        content: "";
+        position: absolute;
+        left: -1px;
+        top: -1px;
+        bottom: -1px;
+        width: 3px;
+        background: var(--acid);
+      }
+      @media (max-width: 760px) {
+        :root {
+          --vs-width: 56px;
+        }
+        .list-row {
+          grid-template-columns: 22px 30px minmax(0, 1fr);
+          gap: 10px;
+          padding-inline: 8px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1892,7 +2696,7 @@
     <main class="body">
       <section class="workspace" aria-label="联想工作区">
         <div class="workspace-toolbar">
-          <div class="view-switch" aria-label="查看方式">
+          <div class="view-switch" aria-label="查看方式" data-view="graph">
             <button id="graphButton" aria-pressed="true">图谱</button
             ><button id="listButton" aria-pressed="false">列表</button>
           </div>
@@ -1918,18 +2722,23 @@
             <g id="mapCenter"></g>
           </svg>
           <div class="empty-state" id="emptyState">
+            <svg class="cover-orbit" id="coverOrbit" aria-hidden="true"></svg>
+            <svg class="cover-orbit" id="coverMarks" aria-hidden="true"></svg>
             <div class="empty-content">
+              <div class="cover-meta" aria-hidden="true">
+                <span>从一个词开始，长出一张联想图谱</span>
+              </div>
               <h1 aria-label="A WORLD STARTS WITH A WORD.">
-                <span class="poster-row poster-outline">A WORLD</span>
-                <span class="poster-bridge">STARTS WITH</span>
-                <span class="poster-row poster-row-last"
+                <span class="cover-world">A WORLD</span>
+                <span class="cover-bridge">STARTS WITH</span>
+                <span class="cover-word"
                   >A WORD<span class="poster-period">.</span></span
                 >
               </h1>
 
               <div class="journey" aria-label="Creative Log 使用流程">
                 <section class="journey-build">
-                  <h2><span class="journey-number">1</span>生成图谱</h2>
+                  <h2><span class="journey-number">01</span>生成图谱</h2>
                   <ol class="howto">
                     <li><span class="howto-label">输入一个词</span></li>
                     <li><span class="howto-label">交给 AI</span></li>
@@ -1937,11 +2746,11 @@
                   </ol>
                 </section>
                 <section>
-                  <h2><span class="journey-number">2</span>挑选线索</h2>
+                  <h2><span class="journey-number">02</span>挑选线索</h2>
                   <p>从图谱中点选想继续的内容，可以多选。</p>
                 </section>
                 <section>
-                  <h2><span class="journey-number">3</span>创意发散</h2>
+                  <h2><span class="journey-number">03</span>创意发散</h2>
                   <p>围绕所选线索寻找参照，提炼创意方向。</p>
                 </section>
               </div>
@@ -1969,14 +2778,14 @@
         tabindex="0"
       ></div>
       <aside class="sidebar" aria-label="操作与详情">
-        <div class="tabs" role="tablist" aria-label="操作区">
+        <div class="tabs has-indicator" role="tablist" aria-label="操作区">
           <button
             id="tab-current"
             role="tab"
             aria-selected="true"
             aria-controls="panel-current"
           >
-            生成图谱</button
+            <span class="tab-index" aria-hidden="true">01</span>生成图谱</button
           ><button
             id="tab-detail"
             aria-label="挑选线索"
@@ -1985,7 +2794,7 @@
             aria-controls="panel-detail"
             tabindex="-1"
           >
-            挑选线索<span id="selectionCount" class="tab-count">0</span></button
+            <span class="tab-index" aria-hidden="true">02</span>挑选线索<span id="selectionCount" class="tab-count">0</span></button
           ><button
             id="tab-selected"
             role="tab"
@@ -1993,8 +2802,8 @@
             aria-controls="panel-selected"
             tabindex="-1"
           >
-            创意发散
-          </button>
+            <span class="tab-index" aria-hidden="true">03</span>创意发散</button
+          ><span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
         </div>
         <div class="workflow-header" id="workflowHeader" hidden>
           <div class="workflow-title-row">
@@ -2025,6 +2834,16 @@
                     placeholder="例如：咖啡"
                     maxlength="100"
                   /><button class="btn" id="startButton">START</button>
+                </div>
+              </div>
+              <div class="seed-examples" id="seedExamples">
+                <span class="seed-examples-label">或者从这些词开始</span>
+                <div class="seed-examples-list">
+                  <button class="seed-example" type="button">钥匙</button
+                  ><button class="seed-example" type="button">便利店</button
+                  ><button class="seed-example" type="button">倒计时</button
+                  ><button class="seed-example" type="button">散场</button
+                  ><button class="seed-example" type="button">回声</button>
                 </div>
               </div>
             </div>
@@ -2204,6 +3023,35 @@
         zoom: 1,
         pan: { x: 0, y: 0 },
       };
+      const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
+      const MAP = {
+        cx: 420,
+        cy: 390,
+        seedR: 60,
+        radii: [146, 262, 378],
+        nodeR: [48, 48, 53],
+        stretch: 1.16,
+      };
+      let mapReach = { x: 420, y: 390 };
+      let renderedNodeKeys = new Set();
+      let renderedSeed = "";
+      let lastMarkedNode = null;
+      let lastStageTitle = "";
+      let lastDetailId = null;
+      let lastSelectionCount = 0;
+      let viewTween = 0;
+      const motionOK = () =>
+        !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function enter(el, distance = 8, delay = 0, duration = 320) {
+        if (!el || !motionOK()) return;
+        el.animate(
+          [
+            { opacity: 0, transform: `translateY(${distance}px)` },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration, delay, easing: EASE_OUT, fill: "backwards" },
+        );
+      }
       const allNodes = () => state.rounds.flat();
       const byId = (id) => allNodes().find((n) => n.id === id);
       const currentRound = () => STAGES.indexOf(state.stage);
@@ -2225,7 +3073,16 @@
         return e;
       }
       function setStatus(message) {
+        if ($("statusText").textContent === message) return;
         $("statusText").textContent = message;
+        enter($("statusText"), 6, 0, 260);
+        if (motionOK())
+          document
+            .querySelector(".status-dot")
+            .animate(
+              [{ transform: "scale(2.2)" }, { transform: "scale(1)" }],
+              { duration: 420, easing: EASE_OUT },
+            );
       }
       function safeURL(value) {
         try {
@@ -2244,6 +3101,7 @@
           if (focus) $("tab-current").focus();
           return;
         }
+        const changed = state.tab !== tab;
         state.tab = tab;
         for (const name of ["current", "detail", "selected"]) {
           const active = name === tab;
@@ -2253,8 +3111,230 @@
         }
         if (focus) $("tab-" + tab).focus();
         $("sideScroll").scrollTop = 0;
+        if (changed) enter($("panel-" + tab));
+        positionTabIndicator();
         renderWorkflowNavigation();
         updateActions();
+      }
+      function positionTabIndicator() {
+        const tabs = document.querySelector(".tabs"),
+          bar = $("tabIndicator");
+        if (!bar || tabs.hidden) return;
+        const active = $("tab-" + state.tab),
+          box = tabs.getBoundingClientRect(),
+          rect = active.getBoundingClientRect();
+        if (!rect.width) return;
+        bar.style.transform = `translateX(${rect.left - box.left}px) scaleX(${rect.width})`;
+        if (!bar.classList.contains("is-ready"))
+          requestAnimationFrame(() => bar.classList.add("is-ready"));
+      }
+      function drawCover(animate = false) {
+        const host = $("emptyState"),
+          art = $("coverOrbit"),
+          marks = $("coverMarks"),
+          period = host.querySelector(".poster-period"),
+          title = host.querySelector("h1"),
+          meta = host.querySelector(".cover-meta"),
+          journey = host.querySelector(".journey");
+        if (host.hidden || !host.offsetWidth || !period) return;
+        const box = host.getBoundingClientRect(),
+          dot = period.getBoundingClientRect(),
+          head = title.getBoundingClientRect(),
+          w = box.width,
+          h = box.height,
+          cx = dot.left + dot.width / 2 - box.left,
+          cy = dot.top + dot.height / 2 - box.top,
+          half = dot.width / 2,
+          top = meta.getBoundingClientRect().bottom - box.top,
+          floor = journey.getBoundingClientRect().top - box.top;
+        host.style.setProperty("--seed-x", cx + "px");
+        host.style.setProperty("--seed-y", cy + "px");
+        art.classList.add("cover-orbit--art");
+        art.style.setProperty(
+          "--cover-mask",
+          `linear-gradient(to bottom, transparent ${top + 4}px, #000 ${top + 48}px, #000 ${floor - 40}px, transparent ${floor - 6}px)`,
+        );
+        art.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        marks.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        art.replaceChildren();
+        marks.replaceChildren();
+        const stretch = MAP.stretch,
+          span = Math.max(cx, w - cx) / stretch,
+          radii = [0.34, 0.62, 0.9].map((f) => f * span),
+          rad = (deg) => (deg * Math.PI) / 180,
+          at = (r, deg) => ({
+            x: cx + Math.cos(rad(deg)) * r * stretch,
+            y: cy + Math.sin(rad(deg)) * r,
+          }),
+          blocked = (p, pad = 10) =>
+            p.x > head.left - box.left - pad &&
+            p.x < head.right - box.left + pad &&
+            p.y > head.top - box.top - pad &&
+            p.y < head.bottom - box.top + pad,
+          visible = (p, pad = 8) =>
+            p.x > pad && p.x < w - pad && p.y > top + 40 + pad && p.y < floor - 34 - pad;
+        const layers = {
+          rings: svg("g"),
+          ticks: svg("g"),
+          spokes: svg("g"),
+          dots: svg("g"),
+          notes: svg("g"),
+        };
+        Object.values(layers).forEach((g) => art.append(g));
+        const rings = radii.map((r, i) => {
+          const ring = svg("ellipse", {
+            class: "ring" + (i === 2 ? " ring--outer" : ""),
+            cx,
+            cy,
+            rx: r * stretch,
+            ry: r,
+          });
+          layers.rings.append(ring);
+          return ring;
+        });
+        for (let i = 0; i < 120; i++) {
+          const deg = i * 3,
+            long = i % 10 === 0,
+            a = at(radii[1], deg),
+            b = at(radii[1] - (long ? 9 : 4), deg);
+          if (!visible(a) || blocked(a, 2)) continue;
+          layers.ticks.append(
+            svg("line", { class: "tick", x1: a.x, y1: a.y, x2: b.x, y2: b.y }),
+          );
+        }
+        const open = [];
+        for (let deg = -180; deg <= 0; deg += 2) {
+          const p = at(radii[2], deg);
+          if (visible(p, 16) && !blocked(p, 20)) open.push(deg);
+        }
+        const plan = [
+          Array.from({ length: 8 }, (_, i) => -90 + i * 45 + 12),
+          Array.from({ length: 8 }, (_, i) => -90 + i * 45 + 30),
+          open.length
+            ? [0.18, 0.5, 0.82].map((q) => open[Math.round(q * (open.length - 1))])
+            : [],
+        ];
+        const placed = [[], [], []],
+          spokes = [],
+          dots = [];
+        plan.forEach((angles, ri) =>
+          angles.forEach((deg) => {
+            const p = at(radii[ri], deg);
+            if (!visible(p, 12) || blocked(p)) return;
+            let from = { x: cx, y: cy };
+            if (ri > 0) {
+              const near = placed[ri - 1].reduce(
+                (best, q) =>
+                  !best || Math.abs(q.deg - deg) < Math.abs(best.deg - deg)
+                    ? q
+                    : best,
+                null,
+              );
+              if (!near) return;
+              from = near;
+            }
+            placed[ri].push({ ...p, deg });
+            const line = svg("line", {
+              class: "spoke",
+              x1: from.x,
+              y1: from.y,
+              x2: p.x,
+              y2: p.y,
+            });
+            layers.spokes.append(line);
+            spokes.push({ line, ri });
+            const dot = svg("circle", {
+              class: "dot dot--" + ri,
+              cx: p.x,
+              cy: p.y,
+              r: [4, 4.5, 6][ri],
+            });
+            layers.dots.append(dot);
+            dots.push({ dot, ri });
+          }),
+        );
+        const names = ["01 直觉闪现", "02 继续延伸", "03 发现机会"],
+          topLimit = top + 56,
+          notes = [];
+        radii.forEach((r, i) => {
+          const y = Math.max(cy - r, topLimit),
+            k = (y - cy) / r,
+            x = cx - r * stretch * Math.sqrt(Math.max(0, 1 - k * k));
+          const p = { x: y === cy - r ? cx : x, y };
+          if (!visible(p, 4) || blocked(p, 24)) return;
+          if (dots.some(({ dot: d }) => Math.hypot(d.cx.baseVal.value - p.x, d.cy.baseVal.value - p.y) < 40)) return;
+          const note = svg("g");
+          note.append(
+            svg("circle", { class: "dot dot--" + i, cx: p.x, cy: p.y, r: 2.5 }),
+            svg("text", { x: p.x + 8, y: p.y - 7 }, names[i]),
+          );
+          layers.notes.append(note);
+          notes.push(note);
+        });
+        const roomRight = w - (cx + half) > 56;
+        const cross = [
+          ...(roomRight ? [[cx + half + 8, cy, cx + half + 40, cy]] : []),
+          [cx, cy - half - 8, cx, cy - half - 34],
+          [cx, cy + half + 8, cx, cy + half + 34],
+        ].map(([x1, y1, x2, y2]) => {
+          const line = svg("line", { class: "cross", x1, y1, x2, y2 });
+          marks.append(line);
+          return line;
+        });
+        const seedLabel = svg(
+          "text",
+          roomRight
+            ? { class: "seed-label", x: cx + half + 12, y: cy + half + 18 }
+            : { class: "seed-label", x: cx - half - 8, y: cy + half + 22, "text-anchor": "end" },
+          "SEED",
+        );
+        marks.append(seedLabel);
+        if (!animate || !motionOK()) return;
+        const base = 1080;
+        rings.forEach((ring, i) => {
+          const length = ring.getTotalLength();
+          ring.animate(
+            [
+              { strokeDasharray: `${length} ${length}`, strokeDashoffset: length, opacity: 0 },
+              { strokeDasharray: `${length} ${length}`, strokeDashoffset: 0, opacity: 1 },
+            ],
+            { duration: 1300, delay: base + i * 160, easing: EASE_OUT, fill: "backwards" },
+          );
+        });
+        layers.ticks.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 700,
+          delay: base + 700,
+          easing: EASE_OUT,
+          fill: "backwards",
+        });
+        spokes.forEach(({ line, ri }, i) => {
+          const length = Math.hypot(
+            line.x2.baseVal.value - line.x1.baseVal.value,
+            line.y2.baseVal.value - line.y1.baseVal.value,
+          );
+          line.animate(
+            [
+              { strokeDasharray: `${length} ${length}`, strokeDashoffset: length },
+              { strokeDasharray: `${length} ${length}`, strokeDashoffset: 0 },
+            ],
+            { duration: 520, delay: base + 260 + ri * 300 + (i % 8) * 36, easing: EASE_OUT, fill: "backwards" },
+          );
+        });
+        dots.forEach(({ dot, ri }, i) =>
+          dot.animate(
+            [{ transform: "scale(0)" }, { transform: "scale(1)" }],
+            { duration: 420, delay: base + 560 + ri * 300 + (i % 8) * 36, easing: EASE_OUT, fill: "backwards" },
+          ),
+        );
+        [...cross, seedLabel].forEach((el, i) =>
+          el.animate([{ opacity: 0 }, { opacity: 1 }], {
+            duration: 400,
+            delay: base + 80 + i * 60,
+            easing: EASE_OUT,
+            fill: "backwards",
+          }),
+        );
+        notes.forEach((note, i) => enter(note, 4, base + 1500 + i * 120, 520));
       }
       function projectContext() {
         const fields = [
@@ -2275,6 +3355,18 @@
         return m
           ? `第${["一", "二", "三"][Number(m[1]) - 1]}轮第${m[2]}项`
           : id;
+      }
+      function nodeOrder(n) {
+        const i = (state.rounds[n.round] || []).indexOf(n);
+        return String(i < 0 ? 0 : i + 1).padStart(2, "0");
+      }
+      function parentLabel(id) {
+        const parent = byId(id);
+        if (!parent) return humanNodeName(id);
+        const twins = allNodes().filter((n) => n.title === parent.title).length;
+        return twins > 1
+          ? `${parent.title}（${humanNodeName(id)}）`
+          : parent.title;
       }
       function nodeContext(nodes, priority = null) {
         return nodes
@@ -2437,7 +3529,19 @@
           previous?.focus();
         }
         if (copied) {
-          $("copyButton").textContent = "已复制";
+          const check = svg("svg", { viewBox: "0 0 12 12", "aria-hidden": "true" });
+          check.append(
+            svg("path", {
+              class: "check-path",
+              d: "M2 6.3 4.8 9 10 3.4",
+              fill: "none",
+              stroke: "currentColor",
+              "stroke-width": 1.6,
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round",
+            }),
+          );
+          $("copyButton").replaceChildren(check, document.createTextNode("已复制"));
           setStatus("提示词已复制。粘贴给 AI，再把完整回复带回来。");
         } else {
           $("promptText").focus();
@@ -2467,6 +3571,7 @@
           state.promptDrafts[state.stage].text = $("promptText").value;
         if (stage === "refs" && !resume && [...STAGES, "explore"].includes(state.stage))
           state.referenceOrigin = state.stage;
+        const stageChanged = state.stage !== stage;
         state.stage = stage;
         if (STAGES.includes(stage)) state.generationStage = stage;
         if (["refs", "synthesis"].includes(stage)) state.creativeStage = stage;
@@ -2490,11 +3595,11 @@
         }
         renderStage();
         renderSelections();
+        const tabBefore = state.tab;
         switchTab(stage === "explore" ? "detail" : ["refs", "synthesis"].includes(stage) ? "selected" : "current");
+        if (stageChanged && state.tab === tabBefore) enter($("panel-" + state.tab));
         if (stage === "explore") {
-          state.zoom = 1;
-          state.pan = { x: 0, y: 0 };
-          updateViewport();
+          tweenViewport(1, { x: 0, y: 0 });
           setView("graph");
           setStatus("点选图中感兴趣的想法，可以多选，再继续发散。");
           if (matchMedia("(max-width: 760px)").matches)
@@ -2563,6 +3668,7 @@
         const matchingTask = STAGES.includes(state.stage) ? "current" : state.stage === "explore" ? "detail" : "selected";
         $("workflowHeader").hidden = !has || state.tab !== matchingTask;
         $("seedPanel").hidden = has && !state.editingSeed;
+        $("seedExamples").hidden = has;
         $("resetPanel").hidden = !has;
         $("changeSeed").textContent = state.editingSeed ? "取消更换" : "更换词语";
         if (!has) return;
@@ -2572,8 +3678,17 @@
             ? [node("span", { class: "step-number" }, `Step ${ri + 1} ·`), document.createTextNode(" " + ROUND_NAMES[ri])]
             : [document.createTextNode(state.stage === "refs" && state.refsReady ? (referencesStale() ? "更新线索对应的参照" : "挑选参照，提炼方向") : STAGE_INFO[state.stage][0])]),
         );
+        const titleText = $("stageTitle").textContent;
+        if (titleText !== lastStageTitle && !$("workflowHeader").hidden) {
+          if (lastStageTitle) enter($("stageTitle"), 12, 0, 420);
+          lastStageTitle = titleText;
+        }
         $("workflowProgress").hidden = ri < 0;
-        $("workflowProgress").replaceChildren(...STAGES.map((_, i) => node("span", {class: i === ri ? "is-current" : i < ri ? "is-complete" : ""})));
+        if ($("workflowProgress").children.length !== STAGES.length)
+          $("workflowProgress").replaceChildren(...STAGES.map(() => node("span")));
+        Array.from($("workflowProgress").children).forEach((bar, i) => {
+          bar.className = i === ri ? "is-current" : i < ri ? "is-complete" : "";
+        });
         $("currentSeed").textContent = state.seed;
         $("currentSeed").title = state.seed;
         $("previousStage").hidden = ri === 0;
@@ -3262,21 +4377,61 @@
 
       function graphPositions() {
         const positions = new Map();
-        const radii = [135, 235, 335];
-        state.rounds.forEach((nodes, ri) =>
+        const angleOf = new Map();
+        state.rounds.forEach((nodes, ri) => {
+          const radius = MAP.radii[ri],
+            r = MAP.nodeR[ri];
+          // Later layers sit outside the ideas they came from, so every link reads outward.
+          const wanted = nodes.map((n, i) => {
+            const even = -Math.PI / 2 + (i / nodes.length) * 2 * Math.PI;
+            if (ri === 0) return even;
+            const from = n.parents
+              .map((id) => angleOf.get(id))
+              .filter(Number.isFinite);
+            if (!from.length) return even;
+            const x = from.reduce((sum, a) => sum + Math.cos(a), 0),
+              y = from.reduce((sum, a) => sum + Math.sin(a), 0);
+            return Math.hypot(x, y) < 1e-6 ? from[0] : Math.atan2(y, x);
+          });
+          const angles = spreadAngles(wanted, (2 * r + 16) / radius);
           nodes.forEach((n, i) => {
-            const a =
-              -Math.PI / 2 +
-              (i / nodes.length) * 2 * Math.PI +
-              (ri === 1 ? Math.PI / 32 : 0);
+            angleOf.set(n.id, angles[i]);
             positions.set(n.id, {
-              x: 420 + Math.cos(a) * radii[ri],
-              y: 390 + Math.sin(a) * radii[ri],
-              r: 49,
+              x: MAP.cx + Math.cos(angles[i]) * radius * MAP.stretch,
+              y: MAP.cy + Math.sin(angles[i]) * radius,
+              r,
+              a: angles[i],
             });
-          }),
-        );
+          });
+        });
         return positions;
+      }
+      function spreadAngles(wanted, gap) {
+        const count = wanted.length,
+          full = 2 * Math.PI;
+        if (count < 2) return wanted.slice();
+        gap = Math.min(gap, full / count);
+        const order = wanted
+          .map((a, i) => ({ i, a: ((a % full) + full) % full }))
+          .sort((p, q) => p.a - q.a);
+        for (let pass = 0; pass < 160; pass++) {
+          let moved = false;
+          for (let k = 0; k < count; k++) {
+            const p = order[k],
+              q = order[(k + 1) % count];
+            const distance = q.a - p.a + (k === count - 1 ? full : 0);
+            if (distance < gap - 1e-4) {
+              const push = (gap - distance) / 2;
+              p.a -= push;
+              q.a += push;
+              moved = true;
+            }
+          }
+          if (!moved) break;
+        }
+        const angles = new Array(count);
+        order.forEach((p) => (angles[p.i] = p.a));
+        return angles;
       }
       function shortLines(text) {
         const chars = Array.from(text);
@@ -3348,17 +4503,27 @@
         document.querySelector(".map-caption").hidden = !state.seed;
         document.querySelector(".tabs").hidden = !state.seed;
         $("mapSvg").toggleAttribute("hidden", !state.seed);
+        const coverWasHidden = $("emptyState").hidden;
         $("emptyState").hidden = !!state.seed;
+        if (coverWasHidden && !state.seed)
+          requestAnimationFrame(() => drawCover(true));
         $("mapHint").textContent = nodes.length
           ? "点击看详情 · 拖动空白处移动"
           : "等待第一轮回复";
         const pos = graphPositions();
+        mapReach = { x: 420, y: 390 };
+        pos.forEach((p) => {
+          mapReach.x = Math.max(mapReach.x, Math.abs(p.x - MAP.cx) + p.r + 20);
+          mapReach.y = Math.max(mapReach.y, Math.abs(p.y - MAP.cy) + p.r + 20);
+        });
+        const visibleRings = Math.max(1, state.rounds.filter((r) => r.length).length);
         $("guideRings").replaceChildren(
-          ...[135, 235, 335].map((r, i) =>
-            svg("circle", {
-              cx: 420,
-              cy: 390,
-              r,
+          ...MAP.radii.slice(0, visibleRings).map((r, i) =>
+            svg("ellipse", {
+              cx: MAP.cx,
+              cy: MAP.cy,
+              rx: r * MAP.stretch,
+              ry: r,
               fill: "none",
               stroke: COLORS[i],
               "stroke-opacity": 0.14,
@@ -3367,16 +4532,18 @@
             }),
           ),
         );
+        const fresh = [];
         $("mapEdges").replaceChildren();
         $("mapNodes").replaceChildren();
         nodes.forEach((n) => {
           const p = pos.get(n.id);
           const parents =
             n.round === 0
-              ? [{ id: "seed", x: 420, y: 390, r: 59 }]
+              ? [{ id: "seed", x: MAP.cx, y: MAP.cy, r: MAP.seedR }]
               : n.parents
                   .map((id) => ({ id, ...pos.get(id) }))
                   .filter((p) => Number.isFinite(p.x));
+          const edges = [];
           parents.forEach((parent) => {
             const dx = p.x - parent.x,
               dy = p.y - parent.y,
@@ -3396,6 +4563,7 @@
               "data-to": n.id,
             });
             $("mapEdges").append(line);
+            edges.push(line);
           });
           const g = svg("g", {
             role: "button",
@@ -3460,13 +4628,15 @@
           g.addEventListener("focus", () => highlightPath(n.id));
           g.addEventListener("blur", () => highlightPath(null));
           $("mapNodes").append(g);
+          if (!renderedNodeKeys.has(n.id + "\u0000" + n.title))
+            fresh.push({ g, p, from: parents[0] || { x: MAP.cx, y: MAP.cy }, edges });
         });
         const center = $("mapCenter");
         center.replaceChildren(
           svg("circle", {
-            cx: 420,
-            cy: 390,
-            r: 59,
+            cx: MAP.cx,
+            cy: MAP.cy,
+            r: MAP.seedR,
             fill: "#1b2012",
             stroke: "#c2ed30",
             "stroke-width": 1.7,
@@ -3507,6 +4677,50 @@
           ),
         );
         updateViewport();
+        animateMapEntrance(fresh);
+        renderedNodeKeys = new Set(nodes.map((n) => n.id + "\u0000" + n.title));
+        positionTabIndicator();
+      }
+      function animateMapEntrance(fresh) {
+        const seedIsNew = !!state.seed && renderedSeed !== state.seed;
+        renderedSeed = state.seed;
+        if (!motionOK() || $("mapSvg").hasAttribute("hidden")) return;
+        if (seedIsNew)
+          $("mapCenter").animate(
+            [
+              { opacity: 0, transform: "scale(0.55)" },
+              { opacity: 1, transform: "scale(1)" },
+            ],
+            { duration: 720, easing: EASE_OUT },
+          );
+        // New ideas grow out of their source along the drawn link, in a clockwise sweep.
+        fresh
+          .sort((a, b) => ((a.p.a + Math.PI / 2 + 4 * Math.PI) % (2 * Math.PI)) - ((b.p.a + Math.PI / 2 + 4 * Math.PI) % (2 * Math.PI)))
+          .forEach(({ g, p, from, edges }, i) => {
+            const delay = (seedIsNew ? 260 : 60) + i * 46;
+            g.style.transformOrigin = `${p.x}px ${p.y}px`;
+            g.animate(
+              [
+                {
+                  opacity: 0,
+                  transform: `translate(${(from.x - p.x) * 0.72}px, ${(from.y - p.y) * 0.72}px) scale(0.3)`,
+                },
+                { opacity: 1, transform: "translate(0px, 0px) scale(1)" },
+              ],
+              { duration: 680, delay, easing: EASE_OUT, fill: "backwards" },
+            );
+            edges.forEach((line) => {
+              const length = Math.hypot(
+                line.x2.baseVal.value - line.x1.baseVal.value,
+                line.y2.baseVal.value - line.y1.baseVal.value,
+              );
+              line.style.strokeDasharray = `${length} ${length}`;
+              line.animate(
+                [{ strokeDashoffset: `${length}px` }, { strokeDashoffset: "0px" }],
+                { duration: 620, delay, easing: EASE_OUT, fill: "backwards" },
+              ).onfinish = () => (line.style.strokeDasharray = "");
+            });
+          });
       }
       function varColor(ri) {
         return ri === 2 ? "#d8f486" : "#f2eadb";
@@ -3536,15 +4750,47 @@
         }
       }
       function updateViewport() {
-        const w = 840 / state.zoom,
-          h = 780 / state.zoom;
+        const { w, h } = viewSize();
         $("mapSvg").setAttribute(
           "viewBox",
-          `${420 - w / 2 + state.pan.x} ${390 - h / 2 + state.pan.y} ${w} ${h}`,
+          `${MAP.cx - w / 2 + state.pan.x} ${MAP.cy - h / 2 + state.pan.y} ${w} ${h}`,
         );
         $("zoomLabel").textContent = Math.round(state.zoom * 100) + "%";
-        $("zoomOut").disabled = state.zoom <= 0.6;
-        $("zoomIn").disabled = state.zoom >= 2.5;
+        $("zoomOut").disabled = state.zoom <= 0.601;
+        $("zoomIn").disabled = state.zoom >= 2.499;
+      }
+      function viewSize() {
+        const rect = $("mapSvg").getBoundingClientRect(),
+          aspect = rect.width && rect.height ? rect.width / rect.height : 840 / 780;
+        let h = 2 * mapReach.y,
+          w = h * aspect;
+        if (w < 2 * mapReach.x) {
+          w = 2 * mapReach.x;
+          h = w / aspect;
+        }
+        return { w: w / state.zoom, h: h / state.zoom };
+      }
+      function tweenViewport(zoom, pan) {
+        cancelAnimationFrame(viewTween);
+        const from = { zoom: state.zoom, x: state.pan.x, y: state.pan.y };
+        if (!motionOK() || $("mapSvg").hasAttribute("hidden")) {
+          state.zoom = zoom;
+          state.pan = { ...pan };
+          updateViewport();
+          return;
+        }
+        const start = performance.now(),
+          duration = 380;
+        const step = (now) => {
+          const t = Math.min(1, (now - start) / duration),
+            e = 1 - Math.pow(1 - t, 4);
+          state.zoom = from.zoom + (zoom - from.zoom) * e;
+          state.pan = { x: from.x + (pan.x - from.x) * e, y: from.y + (pan.y - from.y) * e };
+          if (t === 1) state.zoom = zoom;
+          updateViewport();
+          if (t < 1) viewTween = requestAnimationFrame(step);
+        };
+        viewTween = requestAnimationFrame(step);
       }
       function renderList() {
         const focusedId = document.activeElement?.matches(".node-check")
@@ -3567,22 +4813,25 @@
             node("span", { class: "list-count" }, `${nodes.length} 项`),
           );
           group.append(groupTitle);
-          nodes.forEach((n) => {
-            const row = node("div", { class: "list-row" }),
+          nodes.forEach((n, ni) => {
+            const picked = state.selected.has(n.id);
+            const row = node("div", {
+                class:
+                  "list-row" +
+                  (picked ? " is-selected" : "") +
+                  (picked && lastMarkedNode === n.id ? " is-marking" : ""),
+              }),
               check = node("input", {
                 type: "checkbox",
                 class: "node-check",
                 "data-node": n.id,
                 "aria-label": "选中" + n.title,
               });
-            check.checked = state.selected.has(n.id);
+            check.checked = picked;
             check.addEventListener("change", () => toggleNode(n.id, false));
             const text = node("div"),
               title = node("button", { class: "node-title" });
-            title.append(
-              node("span", { class: "node-id" }, n.id),
-              document.createTextNode(n.title),
-            );
+            title.append(node("span", { class: "node-title-text" }, n.title));
             title.addEventListener("click", () => {
               state.activeNode = n.id;
               renderDetail();
@@ -3599,14 +4848,20 @@
                 notes,
                 "来源",
                 n.parents.length
-                  ? n.parents
-                      .map((id) => `${id} · ${byId(id)?.title || id}`)
-                      .join("、")
+                  ? n.parents.map(parentLabel).join("、")
                   : "未标注来源",
                 "source",
               );
             if (notes.children.length) text.append(notes);
-            row.append(check, text);
+            row.append(
+              check,
+              node(
+                "span",
+                { class: "list-index", "aria-hidden": "true" },
+                String(ni + 1).padStart(2, "0"),
+              ),
+              text,
+            );
             group.append(row);
           });
           $("listView").append(group);
@@ -3618,8 +4873,14 @@
       }
       function toggleNode(id, showDetail = true) {
         if (!byId(id)) return;
-        if (state.selected.has(id)) state.selected.delete(id);
-        else state.selected.add(id);
+        if (state.selected.has(id)) {
+          state.selected.delete(id);
+          if (lastMarkedNode === id) lastMarkedNode = null;
+        } else {
+          state.selected.add(id);
+          lastMarkedNode = id;
+          pulseNode(id);
+        }
         state.activeNode = id;
         for (const el of $("mapNodes").children) {
           el.classList.toggle(
@@ -3637,6 +4898,30 @@
         if (showDetail) switchTab("detail");
         else updateActions();
         setStatus(`已选 ${state.selected.size} 个联想。`);
+      }
+      function pulseNode(id) {
+        if (!motionOK()) return;
+        const g = Array.from($("mapNodes").children).find(
+            (el) => el.dataset.node === id,
+          ),
+          base = g?.querySelector("circle");
+        if (!base) return;
+        const ring = svg("circle", {
+          class: "select-ring",
+          cx: base.getAttribute("cx"),
+          cy: base.getAttribute("cy"),
+          r: base.getAttribute("r"),
+        });
+        g.insertBefore(ring, base);
+        ring
+          .animate(
+            [
+              { transform: "scale(1)", opacity: 0.9 },
+              { transform: "scale(1.32)", opacity: 0 },
+            ],
+            { duration: 560, easing: EASE_OUT },
+          )
+          .finished.finally(() => ring.remove());
       }
       function detailBlock(container, title, text) {
         if (!text) return;
@@ -3659,6 +4944,7 @@
         $("explorePanel").hidden = !canPick || !!n;
         panel.hidden = !n && canPick;
         if (!n) {
+          lastDetailId = null;
           panel.replaceChildren(
             node("div", { class: "empty-panel" }, "生成第一层图谱后，就可以在这里挑选想继续的想法。"),
           );
@@ -3679,7 +4965,7 @@
           node(
             "div",
             { class: "detail-meta" },
-            `${n.id} · 第${n.round + 1}轮 · ${ROUND_NAMES[n.round]}`,
+            `Step ${n.round + 1} · ${ROUND_NAMES[n.round]} · ${nodeOrder(n)}`,
           ),
           node("h2", { class: "detail-title" }, n.title),
         );
@@ -3702,10 +4988,13 @@
           for (const id of n.parents) {
             const parent = byId(id);
             if (!parent) continue;
-            const button = node(
-              "button",
-              { class: "parent-button" },
-              id + " · " + parent.title,
+            const button = node("button", { class: "parent-button" });
+            button.append(
+              node("i", {
+                class: "chip-dot",
+                style: "background:" + COLORS[parent.round],
+              }),
+              document.createTextNode(parentLabel(id)),
             );
             button.addEventListener("click", () => {
               state.activeNode = id;
@@ -3732,10 +5021,22 @@
         selectionState.append(badge, node("p", { class: "selection-state-hint" }, isSelected ? "再次点击图中此项可取消。" : "点击图中此项可加入选择。"));
         content.append(selectionState);
         panel.replaceChildren(content);
+        if (lastDetailId !== n.id)
+          Array.from(content.children).forEach((child, i) =>
+            enter(child, 8, Math.min(i, 6) * 40, 420),
+          );
+        lastDetailId = n.id;
       }
       function renderSelections() {
         $("referenceContextNote").hidden = !referencesStale();
         $("selectionCount").textContent = state.selected.size;
+        if (state.selected.size !== lastSelectionCount && motionOK())
+          for (const id of ["selectionCount", "exploreCount"])
+            $(id).animate(
+              [{ transform: "translateY(-3px) scale(1.18)" }, { transform: "none" }],
+              { duration: 300, easing: EASE_OUT },
+            );
+        lastSelectionCount = state.selected.size;
         $("selectedSummary").textContent = state.selected.size
           ? `已选 ${state.selected.size} 个。点击联想可取消，或继续寻找参照。`
           : "点击图谱或勾选列表中的联想，即可选中。";
@@ -3872,13 +5173,17 @@
         updateActions();
       }
       function setView(view) {
+        const changed = state.view !== view;
         state.view = view;
+        document.querySelector(".view-switch").dataset.view = view;
         $("graphButton").setAttribute("aria-pressed", String(view === "graph"));
         $("listButton").setAttribute("aria-pressed", String(view === "list"));
         $("mapViewport").hidden = view !== "graph";
         $("listView").hidden = view !== "list";
         $("zoomTools").hidden = view !== "graph";
         if (view === "list") renderList();
+        if (changed) enter(view === "list" ? $("listView") : $("mapViewport"), 10, 0, 380);
+        if (view === "graph") updateViewport();
       }
       function resetAll() {
         state.seed = "";
@@ -3920,6 +5225,13 @@
         $("seedInput").focus();
       }
       $("startButton").onclick = () => startRound(0, false, true);
+      document.querySelectorAll(".seed-example").forEach((button) =>
+        button.addEventListener("click", () => {
+          $("seedInput").value = button.textContent;
+          $("seedInput").focus();
+          enter($("seedInput"), 4, 0, 260);
+        }),
+      );
       $("seedInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") startRound(0, false, true);
       });
@@ -3972,18 +5284,17 @@
       $("graphButton").onclick = () => setView("graph");
       $("listButton").onclick = () => setView("list");
       $("zoomIn").onclick = () => {
-        state.zoom = Math.min(2.5, +(state.zoom + 0.2).toFixed(2));
-        updateViewport();
+        tweenViewport(Math.min(2.5, +(zoomTarget() + 0.2).toFixed(2)), state.pan);
       };
       $("zoomOut").onclick = () => {
-        state.zoom = Math.max(0.6, +(state.zoom - 0.2).toFixed(2));
-        updateViewport();
+        tweenViewport(Math.max(0.6, +(zoomTarget() - 0.2).toFixed(2)), state.pan);
       };
       $("zoomFit").onclick = () => {
-        state.zoom = 1;
-        state.pan = { x: 0, y: 0 };
-        updateViewport();
+        tweenViewport(1, { x: 0, y: 0 });
       };
+      function zoomTarget() {
+        return Math.round(state.zoom * 5) / 5;
+      }
       function openTask(name, focus = false) {
         if (name === "detail" && allNodes().length) {
           activateStage("explore");
@@ -4022,16 +5333,14 @@
       let drag = null;
       $("mapSvg").addEventListener("pointerdown", (e) => {
         if (e.target.closest("[role=button]") || e.button !== 0) return;
+        cancelAnimationFrame(viewTween);
         drag = { x: e.clientX, y: e.clientY, pan: { ...state.pan } };
         $("mapSvg").setPointerCapture(e.pointerId);
       });
       $("mapSvg").addEventListener("pointermove", (e) => {
         if (!drag) return;
         const rect = $("mapSvg").getBoundingClientRect(),
-          scale = Math.max(
-            840 / state.zoom / rect.width,
-            780 / state.zoom / rect.height,
-          );
+          scale = viewSize().w / rect.width;
         state.pan = {
           x: drag.pan.x - (e.clientX - drag.x) * scale,
           y: drag.pan.y - (e.clientY - drag.y) * scale,
@@ -4082,6 +5391,27 @@
       renderMap();
       renderSelections();
       renderList();
+      setView(state.view === "list" ? "list" : "graph");
+      (window.fontsReady || Promise.resolve()).then(() =>
+        requestAnimationFrame(() => drawCover(true)),
+      );
+      let coverSize = "";
+      new ResizeObserver(([entry]) => {
+        const size = Math.round(entry.contentRect.width) + "x" + Math.round(entry.contentRect.height);
+        if (size === coverSize) return;
+        const first = !coverSize || coverSize.startsWith("0x");
+        coverSize = size;
+        if (!first && !document.documentElement.classList.contains("fonts-pending"))
+          drawCover(false);
+      }).observe($("emptyState"));
+      const tabObserver = new ResizeObserver(() => positionTabIndicator());
+      document
+        .querySelectorAll(".tabs, .tabs [role=tab]")
+        .forEach((el) => tabObserver.observe(el));
+      document.fonts?.ready.then(positionTabIndicator);
+      new ResizeObserver(() => {
+        if (state.view === "graph") updateViewport();
+      }).observe($("mapViewport"));
       new ResizeObserver(([entry]) => {
         document.documentElement.style.setProperty(
           "--signature-width",
