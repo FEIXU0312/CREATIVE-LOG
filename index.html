@@ -2211,6 +2211,21 @@
         animation-delay: 420ms;
         animation-duration: 1300ms;
       }
+      .cover-mark {
+        position: relative;
+        display: inline-block;
+        padding: 0.07em 0.07em 0.05em 0.06em;
+        isolation: isolate;
+      }
+      .cover-mark::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--acid);
+        transform-origin: left center;
+        animation: cl-line 860ms var(--ease-sweep) 760ms both;
+      }
       .poster-period {
         display: inline-block;
         width: 0.17em;
@@ -2225,7 +2240,7 @@
         border-radius: 50%;
         -webkit-text-stroke: 0;
         transform-origin: 50% 50%;
-        animation: cl-period 900ms var(--ease-silk) 1000ms both;
+        animation: cl-period 900ms var(--ease-silk) 1460ms both;
       }
       .journey {
         grid-row: 4;
@@ -2780,7 +2795,8 @@
                 <span class="cover-world">A WORLD</span>
                 <span class="cover-bridge">STARTS WITH</span>
                 <span class="cover-word"
-                  >A WORD<span class="poster-period">.</span></span
+                  >A <span class="cover-mark">WORD</span
+                  ><span class="poster-period">.</span></span
                 >
               </h1>
 
@@ -3399,13 +3415,10 @@
           hub = nearest(placed[1], fanDeg),
           first = hub && nearest(placed[0], hub.deg),
           chain = first ? [[seed, first, 0], [first, hub, 1], ...fan.map((n) => [hub, n, 2])] : [];
-        const glyphs = document.createRange();
-        glyphs.setStart(word, 0);
-        glyphs.setEndBefore(period);
-        const glyphBox = glyphs.getBoundingClientRect(),
+        const glyphBox = word.querySelector(".cover-mark").getBoundingClientRect(),
           dRight = glyphBox.right - box.left,
           dTop = glyphBox.top - box.top,
-          corner = glyphBox.height * 0.32,
+          corner = 0,
           onGlyph = (p) => {
             if (p.y < dTop - 4 || p.y > cy + half || p.x > dRight + 4) return false;
             const ox = dRight - corner,
@@ -3438,7 +3451,7 @@
             const via = bend(seed, to),
               aim = via || to,
               run = Math.hypot(aim.x - seed.x, aim.y - seed.y) || 1,
-              gap = half + 4,
+              gap = half - 1,
               start = {
                 x: seed.x + ((aim.x - seed.x) / run) * gap,
                 y: seed.y + ((aim.y - seed.y) / run) * gap,
@@ -3493,7 +3506,7 @@
         coverRoute = first ? { seed, first, hub, fan, notes } : null;
         coverIdle.kick(animate && motionOK() ? COVER_INTRO_END : 1500);
         if (!animate || !motionOK()) return;
-        const base = 1100,
+        const base = 1500,
           ripple = [0, 260, 520].map((d) => base + d),
           SILK = "cubic-bezier(0.22, 0.61, 0.36, 1)",
           SWEEP = "cubic-bezier(0.65, 0, 0.35, 1)",
