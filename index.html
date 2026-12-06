@@ -644,6 +644,9 @@
       .panel:last-child {
         border-bottom: 0;
       }
+      #promptPanel:has(+ #replyPanel[hidden]) {
+        border-bottom: 0;
+      }
       .panel h2 {
         font-size: var(--type-section);
         font-weight: 700;
@@ -770,7 +773,7 @@
         padding: 10px 12px;
       }
       #promptText {
-        min-height: 184px;
+        min-height: 150px;
         height: 240px;
         max-height: 480px;
         overflow-y: auto;
@@ -844,6 +847,24 @@
       #replyInput {
         min-height: 144px;
         line-height: 1.85;
+      }
+      #replyPanel.is-cued .reply-heading label {
+        animation: replyCueLabel 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #replyPanel.is-cued #replyInput {
+        animation: replyCueField 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes replyCueLabel {
+        0%,
+        35% {
+          color: var(--acid);
+        }
+      }
+      @keyframes replyCueField {
+        0%,
+        35% {
+          border-color: var(--acid);
+        }
       }
       .inline-message {
         font-size: 13px;
@@ -1652,7 +1673,7 @@
         font-size: var(--type-body);
         line-height: 1.85;
         padding: 14px;
-        min-height: 184px;
+        min-height: 150px;
         height: 240px;
       }
       #replyInput {
@@ -2887,7 +2908,7 @@
               <details id="contextDetails" hidden>
                 <summary class="context-toggle">
                   <svg class="disclosure-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>补充项目背景</span><span class="optional-note">（可选）</span>
+                  <span>补充创意背景</span><span class="optional-note">（可选）</span>
                 </summary>
                 <div class="context-fields">
                   <label class="field"
@@ -2953,11 +2974,6 @@
                 id="replyMessage"
                 aria-live="polite"
               ></p>
-            </div>
-            <div class="panel" id="synthesisNote" hidden>
-              <p class="help">
-                复制给 AI 后，它会先找真实参考，再提出 2–3 个创意方向。接下来直接在对话里追问、比较、深化，不用再回到这里。
-              </p>
             </div>
             </div>
             <div class="panel" id="resetPanel" hidden>
@@ -3644,7 +3660,7 @@
           : "用自然、具体的中文。\n\n";
         const beginning = base + "起始词语：" + state.seed;
         const project = projectContext();
-        const projectSection = project ? "\n\n项目背景：\n" + project : "";
+        const projectSection = project ? "\n\n创意背景：\n" + project : "";
         if (state.stage === "round1")
           return beginning +
             "\n\n围绕这个词，按直觉写8个互不重复的联想，不刻意追求新奇或反差。\n每项用不超过10字的短词或短句，按1–8编号，每行一项，不加解释。";
@@ -3662,7 +3678,7 @@
         if (state.stage === "round3")
           return beginning + "\n\n前两轮联想：\n" + roundContext(2) + projectSection +
             "\n\n从这些联想中提出3–5个不同的机会假设，不必每项都依赖冲突或问题。\n说明联想之间的新联系、对人可能有什么意义、可能形成的体验，以及最需要验证的问题。没有证据的动机或效果注明是假设。短标题不超过12字，不写成广告语。" +
-            (project ? "" : "\n未提供项目背景，请保留为探索假设，不判断品牌适配或执行可行性。") +
+            (project ? "" : "\n未提供创意背景，请保留为探索假设，不判断品牌适配或执行可行性。") +
             replyExample("1. （机会假设的短标题）\n来源：（哪些已有联想）\n联系：（发现了什么联系）\n意义：（可能对人有何意义）\n体验：（人可能看见、做、感受或记住什么）\n待验证：（最需要核实的问题）\n\n……共3–5项");
         if (state.stage === "refs")
           return beginning + "\n\n已选联想或机会：\n" +
@@ -3670,7 +3686,7 @@
             "\n\n分两部分完成：先为所选线索寻找真实创意参考，再基于线索和参考提出创意方向。" +
             "\n\n一、创意参考\n寻找不超过6个真实创意参考。行业不限，以做法和机制的关联为主，不凑数。\n能联网时，优先打开原始来源，核实作品、创作者或品牌、年份和具体做法；只有实际查看且来源支持描述，才能标“已查证”。无法核实则标“待核验”，不要编造作品、效果或链接。\n每个参考写明：作品或事件名称、创作者或品牌、年份、对应哪条线索、作品实际做了什么、可借鉴的具体机制、迁移时要考虑的条件、核验状态，以及来源（网页标题和完整网址；没有可靠来源就写“未找到”）。自己的解读与作品事实分开。对应线索使用所选联想的名称，重名时注明轮次和序号。没有合适案例时，说明缺口。" +
             "\n\n二、创意方向\n基于这些线索和参考，提出2–3个核心思路不同的创意方向。每个方向说明：\n1. 面向谁，回应什么需要或机会；未证实的动机标注为假设。\n2. 核心想法及其成立理由。\n3. 人会看见什么、做什么、感受到什么、记住什么。\n4. 如何在至少两个触点中延展同一个想法。\n5. 借鉴哪个参考的什么方法，如何形成自己的表达。\n6. 关键的不确定性或执行限制，以及最小验证办法。\n资料不足时指出缺口，区分创意判断与已核实事实。写清具体的人、动作和关系，先说明想法，再考虑命名或口号。按方向分组，便于阅读和比较。" +
-            (project ? "" : "\n未提供项目背景，请把方向保留为探索假设，不判断品牌适配或执行可行性。");
+            (project ? "" : "\n未提供创意背景，请把方向保留为探索假设，不判断品牌适配或执行可行性。");
         return "";
       }
       const STAGE_INFO = {
@@ -3732,6 +3748,7 @@
             }),
           );
           $("copyButton").replaceChildren(check, document.createTextNode("已复制"));
+          revealReply();
           setStatus(
             state.stage === "refs"
               ? "提示词已复制。粘贴给 AI，在对话里继续追问、比较和深化创意方向。"
@@ -3841,7 +3858,6 @@
         $("stagePanel").hidden = !hasPrompt || state.stage === "round1";
         $("promptPanel").hidden = !hasPrompt;
         $("replyPanel").hidden = !hasPrompt || creative;
-        $("synthesisNote").hidden = !creative;
         $("routeField").hidden = state.stage !== "round2";
         $("contextDetails").hidden = !["round3", "refs"].includes(
           state.stage,
@@ -3849,6 +3865,42 @@
         renderDetail();
         renderWorkflowNavigation();
         updateActions();
+        fitPromptHeight();
+      }
+      function fitPromptHeight() {
+        const prompt = $("promptText");
+        const scroller = $("sideScroll");
+        prompt.style.height = "";
+        if (
+          matchMedia("(max-width: 760px)").matches ||
+          $("replyPanel").hidden ||
+          $("promptPanel").hidden ||
+          !scroller.clientHeight
+        )
+          return;
+        const view = scroller.getBoundingClientRect();
+        const fieldTop =
+          $("replyInput").getBoundingClientRect().top - view.top + scroller.scrollTop;
+        const overflow = fieldTop + 64 - scroller.clientHeight;
+        if (overflow > 0)
+          prompt.style.height = Math.max(150, prompt.offsetHeight - overflow) + "px";
+      }
+      function revealReply() {
+        const panel = $("replyPanel");
+        if (panel.hidden) return;
+        const behavior = motionOK() ? "smooth" : "auto";
+        if (matchMedia("(max-width: 760px)").matches) {
+          panel.scrollIntoView({ block: "center", behavior });
+        } else {
+          const scroller = $("sideScroll");
+          const view = scroller.getBoundingClientRect();
+          const box = panel.getBoundingClientRect();
+          const shift = Math.min(box.bottom - view.bottom, box.top - view.top);
+          if (shift > 0) scroller.scrollTo({ top: scroller.scrollTop + shift, behavior });
+        }
+        panel.classList.remove("is-cued");
+        void panel.offsetWidth;
+        panel.classList.add("is-cued");
       }
       function renderWorkflowNavigation() {
         const has = !!state.stage;
@@ -5587,6 +5639,14 @@
       new ResizeObserver(() => {
         if (state.view === "graph") updateViewport();
       }).observe($("mapViewport"));
+      let sideHeight = 0;
+      new ResizeObserver(([entry]) => {
+        const height = Math.round(entry.contentRect.height);
+        if (height === sideHeight) return;
+        sideHeight = height;
+        fitPromptHeight();
+      }).observe($("sideScroll"));
+      document.fonts?.ready.then(fitPromptHeight);
       new ResizeObserver(([entry]) => {
         document.documentElement.style.setProperty(
           "--signature-width",
