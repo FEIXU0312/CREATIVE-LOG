@@ -12,7 +12,7 @@ style_prompt_full: >
   selected text and opportunity nodes. The opening is a real typographic composition:
   A WORLD / STARTS WITH / A WORD.: A WORLD in solid Syne 800, STARTS WITH as small
   letter-spaced Space Grotesk with a hairline, A WORD. as the largest solid form close
-  to full canvas width. The acid full stop is the seed: a fine drafting-sheet orbit with
+  to full canvas width. The acid round full stop is the seed and the source of the one path line: a fine drafting-sheet orbit with
   the working map's three-ring geometry grows from it, cropped by the canvas edges.
   No outlined text-stroke type. Keep sentence reading order. Below it, show three
   tasks that exactly match the sidebar tabs: Generate Map, Choose Clues, Creative
@@ -82,9 +82,10 @@ layout:
   small_screen: "画布与操作栏上下排，字排按容器重排；提示词与正文不因首页风格而缩小"
 motion:
   selection: "选中填色与文字同步切换，不做造成低对比中间态的填色过渡"
-  focus: "只强调真实来源；不添加持续呼吸、漂浮和无意义入场效果"
+  focus: "只强调真实来源；不添加持续呼吸、漂浮和无意义入场效果；唯一例外是首页待机微动，见 idle"
   tokens: "--ease-out cubic-bezier(0.22,1,0.36,1)；按压120ms、状态220ms、滑移340ms、显现860ms；不用回弹"
-  opening: "字体就绪（最多等1.5s）后才播放：三行字遮罩上升→句号落下→任务墨线画出→轨道自种子画开、节点按轮次出现。每次进入首页只播一次"
+  opening: "字体就绪（最多等1.5s）后才播放，曲线 --ease-silk(0.22,0.61,0.36,1)／--ease-sweep(0.65,0,0.35,1)：三行字带轻微模糊上升（1200–1300ms）→荧光绿圆点种子落定（900ms）→任务淡入→三圈以圆点为圆心依次扩散（间隔260ms、各1900ms）、节点在水波推到时出现→唯一主线三段依次画出：圆点→01圈节点→02圈枢纽→03圈绿点。主线第一段从圆点边缘起笔，遇到 D 字形用最小弯度的二次曲线绕开；其余节点不连线；不放十字线和 SEED 字样。几何须按入场动画终态测量（量时把 CSS 入场动画跳到终点再恢复），否则圆心和起点会随上升中的字偏移。每次进入首页只播一次"
+  idle: "FEI 2026-12-06批准的例外：首页待机微动。开场后7s开始，每8s一轮：圆点明暗4次；信号沿主线走一遍，节点放大、连线加深、圈注亮起。每段动画有明确时长，不用无限循环；输入框聚焦、点 START、切走标签页时停，失焦且输入框为空时恢复；减少动态效果下关闭"
   working: "新节点从来源位置按顺时针长出、连线同步画出；选中时一圈涟漪560ms；缩放/适应平滑过渡；页签指示线与图谱/列表底块滑动；计数跳动；详情分块依次淡入；列表选中像荧光笔划过"
   reduced: "prefers-reduced-motion 下全部直接到终态"
 ---

@@ -1918,6 +1918,8 @@
       :root {
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         --ease-inout: cubic-bezier(0.7, 0, 0.3, 1);
+        --ease-silk: cubic-bezier(0.22, 0.61, 0.36, 1);
+        --ease-sweep: cubic-bezier(0.65, 0, 0.35, 1);
         --t-press: 120ms;
         --t-state: 220ms;
         --t-glide: 340ms;
@@ -1985,13 +1987,25 @@
       @keyframes cl-rise {
         from {
           opacity: 0;
-          transform: translateY(0.42em);
-          clip-path: inset(0 -4% 100% -4%);
+          transform: translateY(0.24em);
+          filter: blur(0.09em);
         }
         to {
           opacity: 1;
           transform: none;
-          clip-path: inset(-30% -4% -30% -4%);
+          filter: blur(0);
+        }
+      }
+      @keyframes cl-soft {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: blur(0);
         }
       }
       @keyframes cl-fade-up {
@@ -2015,11 +2029,13 @@
       @keyframes cl-period {
         from {
           opacity: 0;
-          transform: translateY(-0.5em) scale(0.4);
+          transform: scale(0.55);
+          filter: blur(3px);
         }
         to {
           opacity: 1;
           transform: none;
+          filter: blur(0);
         }
       }
       .empty-state {
@@ -2069,10 +2085,6 @@
         stroke: var(--ink);
         stroke-opacity: 0.55;
       }
-      .cover-orbit .cross {
-        stroke: var(--ink);
-        stroke-width: 1;
-      }
       .cover-orbit .dot {
         stroke-width: 1;
         transform-box: fill-box;
@@ -2090,15 +2102,18 @@
         fill: var(--acid);
         stroke: var(--ink);
       }
+      .cover-orbit .dot.is-path {
+        stroke: var(--ink);
+      }
+      .cover-orbit .signal {
+        fill: var(--acid);
+        stroke: var(--ink);
+        stroke-width: 1;
+      }
       .cover-orbit text {
         font: 500 10px/1 "Space Grotesk", "Noto Sans SC", sans-serif;
         letter-spacing: 0.08em;
         fill: var(--paper-muted);
-      }
-      .cover-orbit .seed-label {
-        fill: #52650e;
-        font-weight: 500;
-        letter-spacing: 0.16em;
       }
       .empty-content {
         position: absolute;
@@ -2121,7 +2136,7 @@
         font: 400 12px/1.4 var(--font-zh);
         letter-spacing: 0.12em;
         color: var(--paper-muted);
-        animation: cl-fade-up 620ms var(--ease-out) 80ms both;
+        animation: cl-soft 1000ms var(--ease-silk) 60ms both;
       }
       .cover-meta::after {
         content: "";
@@ -2132,7 +2147,7 @@
         height: 1px;
         background: var(--paper-line);
         transform-origin: left center;
-        animation: cl-line 1100ms var(--ease-out) 120ms both;
+        animation: cl-line 1500ms var(--ease-sweep) 160ms both;
       }
       .empty-content h1 {
         grid-row: 3;
@@ -2145,12 +2160,12 @@
       .cover-word {
         display: block;
         white-space: nowrap;
-        animation: cl-rise var(--t-reveal) var(--ease-out) both;
+        animation: cl-rise 1200ms var(--ease-silk) both;
       }
       .cover-world {
         font: 800 clamp(26px, 5.4cqi, 60px) / 0.92 var(--font-head);
         letter-spacing: -0.03em;
-        animation-delay: 140ms;
+        animation-delay: 120ms;
       }
       .cover-bridge {
         display: flex;
@@ -2161,7 +2176,7 @@
         letter-spacing: 0.34em;
         color: var(--paper-muted);
         animation-delay: 300ms;
-        animation-duration: 640ms;
+        animation-duration: 1000ms;
       }
       .cover-bridge::after {
         content: "";
@@ -2172,8 +2187,8 @@
       .cover-word {
         font: 800 clamp(46px, 12.2cqi, 150px) / 0.84 var(--font-head);
         letter-spacing: -0.045em;
-        animation-delay: 380ms;
-        animation-duration: 1000ms;
+        animation-delay: 420ms;
+        animation-duration: 1300ms;
       }
       .poster-period {
         display: inline-block;
@@ -2186,9 +2201,10 @@
         vertical-align: baseline;
         background: var(--acid);
         box-shadow: inset 0 0 0 max(1px, 0.012em) var(--ink);
+        border-radius: 50%;
         -webkit-text-stroke: 0;
-        transform-origin: 50% 100%;
-        animation: cl-period 520ms var(--ease-out) 1060ms both;
+        transform-origin: 50% 50%;
+        animation: cl-period 900ms var(--ease-silk) 1000ms both;
       }
       .journey {
         grid-row: 4;
@@ -2206,7 +2222,7 @@
         height: 1px;
         background: var(--ink);
         transform-origin: left center;
-        animation: cl-line 1000ms var(--ease-out) 640ms both;
+        animation: cl-line 1500ms var(--ease-sweep) 900ms both;
       }
       .journey > section {
         border-top: 0;
@@ -2217,11 +2233,11 @@
         padding-left: clamp(14px, 2cqi, 22px);
       }
       .journey > section > * {
-        animation: cl-fade-up 620ms var(--ease-out) both;
+        animation: cl-soft 1000ms var(--ease-silk) both;
       }
-      .journey > section:nth-child(1) > * { animation-delay: 820ms; }
-      .journey > section:nth-child(2) > * { animation-delay: 900ms; }
-      .journey > section:nth-child(3) > * { animation-delay: 980ms; }
+      .journey > section:nth-child(1) > * { animation-delay: 1150ms; }
+      .journey > section:nth-child(2) > * { animation-delay: 1270ms; }
+      .journey > section:nth-child(3) > * { animation-delay: 1390ms; }
       .journey h2 {
         gap: 12px;
         margin: 0 0 10px;
@@ -2762,7 +2778,7 @@
                 </section>
                 <section>
                   <h2><span class="journey-number">03</span>创意发散</h2>
-                  <p>围绕所选线索寻找参照，提炼创意方向。</p>
+                  <p>围绕所选线索寻找参考，提炼创意方向。</p>
                 </section>
               </div>
             </div>
@@ -2958,7 +2974,7 @@
             <div class="panel explore-intro" id="explorePanel" hidden>
               <h2>每一层，都有新的起点。</h2>
               <p class="explore-lead">点击图中的想法，查看并选中；可选多个，再次点击取消。</p>
-              <p class="help">选好后，为这些线索寻找参照，再提炼创意方向。</p>
+              <p class="help">选好后，为这些线索寻找参考，再提炼创意方向。</p>
               <div class="explore-selection">
                 <h3>已选 <span id="exploreCount" class="tab-count">0</span> 条线索</h3>
                 <p class="help" id="exploreEmpty">在图中点选，或切换到列表勾选。</p>
@@ -3139,12 +3155,124 @@
         if (!bar.classList.contains("is-ready"))
           requestAnimationFrame(() => bar.classList.add("is-ready"));
       }
+      let coverRoute = null;
+      const COVER_INTRO_END = 7000;
+      const quadPoint = (a, c, b, t) => ({
+        x: (1 - t) ** 2 * a.x + 2 * t * (1 - t) * c.x + t * t * b.x,
+        y: (1 - t) ** 2 * a.y + 2 * t * (1 - t) * c.y + t * t * b.y,
+      });
+      const coverIdle = (() => {
+        const CYCLE = 8000,
+          SWEEP = "cubic-bezier(0.65, 0, 0.35, 1)";
+        let timer = 0,
+          live = [];
+        const allowed = () =>
+          coverRoute &&
+          motionOK() &&
+          !document.hidden &&
+          !$("emptyState").hidden &&
+          document.activeElement !== $("seedInput") &&
+          !$("seedInput").value.trim();
+        const track = (animation) => (live.push(animation), animation);
+        function stop() {
+          clearTimeout(timer);
+          timer = 0;
+          live.forEach((animation) => animation.cancel());
+          live = [];
+          $("coverOrbit")
+            .querySelectorAll(".signal")
+            .forEach((spark) => spark.remove());
+        }
+        function kick(delay = 1500) {
+          stop();
+          timer = setTimeout(cycle, delay);
+        }
+        function travel(from, to, delay, duration, fade, via) {
+          const spark = svg("circle", { class: "signal", cx: 0, cy: 0, r: 3 });
+          $("coverOrbit").append(spark);
+          const steps = 16,
+            frames = [];
+          for (let s = 0; s <= steps; s++) {
+            const t = s / steps,
+              p = via
+                ? quadPoint(from, via, to, t)
+                : { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t };
+            frames.push({
+              offset: t,
+              transform: `translate(${p.x}px, ${p.y}px)`,
+              opacity: t < 0.14 ? t / 0.14 : fade && t > 0.78 ? (1 - t) / 0.22 : 1,
+            });
+          }
+          const animation = track(
+            spark.animate(frames, { duration, delay, easing: SWEEP, fill: "both" }),
+          );
+          animation.finished.then(
+            () => spark.remove(),
+            () => spark.remove(),
+          );
+        }
+        function accent(el, keyframes, delay, duration = 1200) {
+          if (el) track(el.animate(keyframes, { duration, delay, easing: "ease-in-out" }));
+        }
+        function cycle() {
+          if (!allowed()) return stop();
+          const route = coverRoute,
+            period = $("emptyState").querySelector(".poster-period"),
+            label = (ring) =>
+              route.notes
+                .find((note) => note.getAttribute("data-ring") === String(ring))
+                ?.querySelector("text"),
+            line = [{ stroke: "#0d0c09", strokeOpacity: 0.9, offset: 0.3 }],
+            pop = [{ transform: "scale(1.7)", offset: 0.3 }],
+            lit = [{ fill: "#0d0c09", offset: 0.3 }];
+          track(
+            period.animate(
+              [
+                { opacity: 1 },
+                { opacity: 1, offset: 0.5, easing: "ease-in-out" },
+                { opacity: 0.2, offset: 0.76, easing: "ease-in-out" },
+                { opacity: 1 },
+              ],
+              { duration: CYCLE / 4, iterations: 4 },
+            ),
+          );
+          travel(route.seed, route.first, 0, 900, false, route.first.via);
+          accent(route.first.line, line, 0);
+          accent(route.first.dot, pop, 900, 700);
+          accent(label(0), lit, 900);
+          travel(route.first, route.hub, 900, 900, !route.fan.length);
+          accent(route.hub.line, line, 900);
+          accent(route.hub.dot, pop, 1800, 700);
+          accent(label(1), lit, 1800);
+          route.fan.forEach((node) => {
+            travel(route.hub, node, 1800, 1000, true);
+            accent(node.line, line, 1800);
+            accent(node.dot, pop, 2800, 700);
+          });
+          if (route.fan.length) accent(label(2), lit, 2800);
+          timer = setTimeout(cycle, CYCLE);
+        }
+        return { kick, stop };
+      })();
       function drawCover(animate = false) {
+        const intro = $("emptyState")
+            .getAnimations({ subtree: true })
+            .filter((a) => a instanceof CSSAnimation && a.currentTime !== null),
+          progress = intro.map((a) => a.currentTime);
+        intro.forEach((a) => (a.currentTime = a.effect.getComputedTiming().endTime));
+        try {
+          layCover(animate);
+        } finally {
+          intro.forEach((a, i) => (a.currentTime = progress[i]));
+        }
+      }
+      function layCover(animate) {
         const host = $("emptyState"),
           art = $("coverOrbit"),
           marks = $("coverMarks"),
           period = host.querySelector(".poster-period"),
           title = host.querySelector("h1"),
+          word = host.querySelector(".cover-word"),
           meta = host.querySelector(".cover-meta"),
           journey = host.querySelector(".journey");
         if (host.hidden || !host.offsetWidth || !period) return;
@@ -3232,28 +3360,6 @@
           angles.forEach((deg) => {
             const p = at(radii[ri], deg);
             if (!visible(p, 12) || blocked(p)) return;
-            let from = { x: cx, y: cy };
-            if (ri > 0) {
-              const near = placed[ri - 1].reduce(
-                (best, q) =>
-                  !best || Math.abs(q.deg - deg) < Math.abs(best.deg - deg)
-                    ? q
-                    : best,
-                null,
-              );
-              if (!near) return;
-              from = near;
-            }
-            placed[ri].push({ ...p, deg });
-            const line = svg("line", {
-              class: "spoke",
-              x1: from.x,
-              y1: from.y,
-              x2: p.x,
-              y2: p.y,
-            });
-            layers.spokes.append(line);
-            spokes.push({ line, ri });
             const dot = svg("circle", {
               class: "dot dot--" + ri,
               cx: p.x,
@@ -3262,8 +3368,80 @@
             });
             layers.dots.append(dot);
             dots.push({ dot, ri });
+            placed[ri].push({ ...p, deg, dot });
           }),
         );
+        const seed = { x: cx, y: cy },
+          nearest = (list, deg) =>
+            list.reduce(
+              (best, q) =>
+                !best || Math.abs(q.deg - deg) < Math.abs(best.deg - deg) ? q : best,
+              null,
+            ),
+          fan = placed[2],
+          fanDeg = fan.length ? fan.reduce((sum, n) => sum + n.deg, 0) / fan.length : -150,
+          hub = nearest(placed[1], fanDeg),
+          first = hub && nearest(placed[0], hub.deg),
+          chain = first ? [[seed, first, 0], [first, hub, 1], ...fan.map((n) => [hub, n, 2])] : [];
+        const glyphs = document.createRange();
+        glyphs.setStart(word, 0);
+        glyphs.setEndBefore(period);
+        const glyphBox = glyphs.getBoundingClientRect(),
+          dRight = glyphBox.right - box.left,
+          dTop = glyphBox.top - box.top,
+          corner = glyphBox.height * 0.32,
+          onGlyph = (p) => {
+            if (p.y < dTop - 4 || p.y > cy + half || p.x > dRight + 4) return false;
+            const ox = dRight - corner,
+              oy = dTop + corner;
+            if (p.x > ox && p.y < oy) return Math.hypot(p.x - ox, p.y - oy) < corner + 4;
+            return true;
+          },
+          bend = (a, b) => {
+            const len = Math.hypot(b.x - a.x, b.y - a.y) || 1,
+              nx = -(b.y - a.y) / len,
+              ny = (b.x - a.x) / len,
+              side = nx >= 0 ? 1 : -1;
+            for (let k = 0; k <= 0.5; k += 0.02) {
+              const c = {
+                x: (a.x + b.x) / 2 + nx * side * k * len,
+                y: (a.y + b.y) / 2 + ny * side * k * len,
+              };
+              let clear = true;
+              for (let s = 1; s < 48 && clear; s++) {
+                const p = quadPoint(a, c, b, s / 48);
+                if (Math.hypot(p.x - seed.x, p.y - seed.y) > half + 6 && onGlyph(p)) clear = false;
+              }
+              if (clear) return k === 0 ? null : c;
+            }
+            return null;
+          };
+        chain.forEach(([from, to, ri]) => {
+          let line;
+          if (from === seed) {
+            const via = bend(seed, to),
+              aim = via || to,
+              run = Math.hypot(aim.x - seed.x, aim.y - seed.y) || 1,
+              gap = half + 4,
+              start = {
+                x: seed.x + ((aim.x - seed.x) / run) * gap,
+                y: seed.y + ((aim.y - seed.y) / run) * gap,
+              };
+            to.via = via;
+            line = via
+              ? svg("path", { class: "spoke", d: `M${start.x} ${start.y} Q${via.x} ${via.y} ${to.x} ${to.y}` })
+              : svg("line", { class: "spoke", x1: start.x, y1: start.y, x2: to.x, y2: to.y });
+          } else {
+            line = svg("line", { class: "spoke", x1: from.x, y1: from.y, x2: to.x, y2: to.y });
+          }
+          layers.spokes.append(line);
+          spokes.push({ line, ri });
+          to.line = line;
+        });
+        if (first) {
+          first.dot.classList.add("is-path");
+          hub.dot.classList.add("is-path");
+        }
         const names = ["01 生成图谱", "02 挑选线索", "03 创意发散"],
           topLimit = top + 56,
           notes = [];
@@ -3288,77 +3466,75 @@
             note.append(svg("text", { x: p.x + 12, y: p.y - 10 }, names[i]));
           } else {
             note.append(
-              svg("circle", { class: "dot dot--" + i, cx: p.x, cy: p.y, r: 2.5 }),
+              svg("circle", { class: "dot dot--" + Math.min(i, 1), cx: p.x, cy: p.y, r: 2.5 }),
               svg("text", { x: p.x + 8, y: p.y - 7 }, names[i]),
             );
           }
           layers.notes.append(note);
+          note.setAttribute("data-ring", String(i));
           notes.push(note);
         });
-        const roomRight = w - (cx + half) > 56;
-        const cross = [
-          ...(roomRight ? [[cx + half + 8, cy, cx + half + 40, cy]] : []),
-          [cx, cy - half - 8, cx, cy - half - 34],
-          [cx, cy + half + 8, cx, cy + half + 34],
-        ].map(([x1, y1, x2, y2]) => {
-          const line = svg("line", { class: "cross", x1, y1, x2, y2 });
-          marks.append(line);
-          return line;
-        });
-        const seedLabel = svg(
-          "text",
-          roomRight
-            ? { class: "seed-label", x: cx + half + 12, y: cy + half + 18 }
-            : { class: "seed-label", x: cx - half - 8, y: cy + half + 22, "text-anchor": "end" },
-          "SEED",
-        );
-        marks.append(seedLabel);
+        coverRoute = first ? { seed, first, hub, fan, notes } : null;
+        coverIdle.kick(animate && motionOK() ? COVER_INTRO_END : 1500);
         if (!animate || !motionOK()) return;
-        const base = 1080;
+        const base = 1100,
+          ripple = [0, 260, 520].map((d) => base + d),
+          SILK = "cubic-bezier(0.22, 0.61, 0.36, 1)",
+          SWEEP = "cubic-bezier(0.65, 0, 0.35, 1)",
+          origin = `${cx}px ${cy}px`,
+          spread = [
+            { transform: "scale(0.16)", opacity: 0 },
+            { opacity: 1, offset: 0.4 },
+            { transform: "scale(1)", opacity: 1 },
+          ];
         rings.forEach((ring, i) => {
-          const length = ring.getTotalLength();
-          ring.animate(
-            [
-              { strokeDasharray: `${length} ${length}`, strokeDashoffset: length, opacity: 0 },
-              { strokeDasharray: `${length} ${length}`, strokeDashoffset: 0, opacity: 1 },
-            ],
-            { duration: 1300, delay: base + i * 160, easing: EASE_OUT, fill: "backwards" },
-          );
+          ring.style.transformOrigin = origin;
+          ring.animate(spread, { duration: 1900, delay: ripple[i], easing: SILK, fill: "backwards" });
         });
-        layers.ticks.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 700,
-          delay: base + 700,
-          easing: EASE_OUT,
-          fill: "backwards",
-        });
+        layers.ticks.style.transformOrigin = origin;
+        layers.ticks.animate(
+          [
+            { transform: "scale(0.16)", opacity: 0 },
+            { opacity: 0, offset: 0.35 },
+            { transform: "scale(1)", opacity: 1 },
+          ],
+          { duration: 1900, delay: ripple[1], easing: SILK, fill: "backwards" },
+        );
+        const draw = [base + 1500, base + 2150, base + 2800],
+          drawFor = [700, 700, 800];
         spokes.forEach(({ line, ri }, i) => {
-          const length = Math.hypot(
-            line.x2.baseVal.value - line.x1.baseVal.value,
-            line.y2.baseVal.value - line.y1.baseVal.value,
-          );
+          const length = line.getTotalLength();
           line.animate(
             [
               { strokeDasharray: `${length} ${length}`, strokeDashoffset: length },
               { strokeDasharray: `${length} ${length}`, strokeDashoffset: 0 },
             ],
-            { duration: 520, delay: base + 260 + ri * 300 + (i % 8) * 36, easing: EASE_OUT, fill: "backwards" },
+            { duration: drawFor[ri], delay: draw[ri] + (ri === 2 ? (i - 2) * 90 : 0), easing: SWEEP, fill: "backwards" },
           );
         });
         dots.forEach(({ dot, ri }, i) =>
           dot.animate(
-            [{ transform: "scale(0)" }, { transform: "scale(1)" }],
-            { duration: 420, delay: base + 560 + ri * 300 + (i % 8) * 36, easing: EASE_OUT, fill: "backwards" },
+            [
+              { transform: "scale(0.4)", opacity: 0 },
+              { transform: "scale(1)", opacity: 1 },
+            ],
+            { duration: 900, delay: ripple[ri] + 900 + (i % 8) * 50, easing: SILK, fill: "backwards" },
           ),
         );
-        [...cross, seedLabel].forEach((el, i) =>
-          el.animate([{ opacity: 0 }, { opacity: 1 }], {
-            duration: 400,
-            delay: base + 80 + i * 60,
-            easing: EASE_OUT,
-            fill: "backwards",
-          }),
+        notes.forEach((note) =>
+          note.animate(
+            [
+              { opacity: 0, transform: "translateY(5px)" },
+              { opacity: 1, transform: "none" },
+            ],
+            {
+              duration: 900,
+              delay: ripple[Number(note.getAttribute("data-ring"))] + 1300,
+              easing: SILK,
+              fill: "backwards",
+            },
+          ),
         );
-        notes.forEach((note, i) => enter(note, 4, base + 1500 + i * 120, 520));
       }
       function projectContext() {
         const fields = [
@@ -4529,6 +4705,7 @@
         $("mapSvg").toggleAttribute("hidden", !state.seed);
         const coverWasHidden = $("emptyState").hidden;
         $("emptyState").hidden = !!state.seed;
+        if (state.seed) coverIdle.stop();
         if (coverWasHidden && !state.seed)
           requestAnimationFrame(() => drawCover(true));
         $("mapHint").textContent = nodes.length
@@ -5259,6 +5436,11 @@
       $("seedInput").addEventListener("keydown", (e) => {
         if (e.key === "Enter") startRound(0, false, true);
       });
+      $("seedInput").addEventListener("focus", () => coverIdle.stop());
+      $("seedInput").addEventListener("blur", () => coverIdle.kick(1800));
+      document.addEventListener("visibilitychange", () =>
+        document.hidden ? coverIdle.stop() : coverIdle.kick(1200),
+      );
       $("previousStage").onclick = () => {
         const ri = currentRound();
         if (state.stage === "explore") activateStage(state.generationStage);
