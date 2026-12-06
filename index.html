@@ -1772,6 +1772,17 @@
         line-height: 1.9;
         margin: 0 0 14px;
       }
+      .explore-intro {
+        container-type: inline-size;
+      }
+      .explore-intro p.explore-lead {
+        font-size: max(12px, min(var(--type-body), 100cqi / 26.4));
+      }
+      @container (min-width: 318px) {
+        .explore-intro p.explore-lead {
+          white-space: nowrap;
+        }
+      }
       .explore-selection {
         margin-top: 32px;
       }
@@ -2946,7 +2957,7 @@
           >
             <div class="panel explore-intro" id="explorePanel" hidden>
               <h2>每一层，都有新的起点。</h2>
-              <p>点击图中的想法，查看并选中；可选多个，再次点击取消。</p>
+              <p class="explore-lead">点击图中的想法，查看并选中；可选多个，再次点击取消。</p>
               <p class="help">选好后，为这些线索寻找参照，再提炼创意方向。</p>
               <div class="explore-selection">
                 <h3>已选 <span id="exploreCount" class="tab-count">0</span> 条线索</h3>
